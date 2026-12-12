@@ -1,7 +1,7 @@
 # Production image: only what the UI, API and MCP server need (no pytest).
 langgraph>=0.2,<2
 mcp>=1.2,<2
-streamlit>=1.46
+streamlit>=1.68.0
 flask>=3.0,<4
 gunicorn>=22
 pandas
