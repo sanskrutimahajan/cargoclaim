@@ -25,7 +25,7 @@ SLO = {
 }
 
 
-COORDINATOR_ACTIONS = ("security_notice_reviewed", "shipment_mismatch_confirmed", "document_removed")
+COORDINATOR_ACTIONS = ("security_notice_reviewed", "shipment_mismatch_confirmed", "document_removed", "requests_sent")
 
 
 def load(path):

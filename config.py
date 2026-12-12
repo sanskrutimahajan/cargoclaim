@@ -20,6 +20,9 @@ ENV = os.environ.get("CARGOCLAIM_ENV", "dev")                          # dev | s
 DATA_DIR = Path(os.environ.get("CARGOCLAIM_DATA_DIR", ROOT))           # mount a volume here in production
 LOG_LEVEL = os.environ.get("CARGOCLAIM_LOG_LEVEL", "INFO").upper()
 BUILD_SHA = os.environ.get("BUILD_SHA", "dev")                         # set by CI at image build time
+# "Today" for deadline countdowns in the UI. The synthetic claims are dated March to June 2026, so the demo pins a date
+# inside that window; set CARGOCLAIM_AS_OF=today in real use.
+AS_OF = os.environ.get("CARGOCLAIM_AS_OF", "2026-04-08")
 
 # API
 API_KEYS = {k.strip() for k in os.environ.get("CARGOCLAIM_API_KEYS", "").split(",") if k.strip()}

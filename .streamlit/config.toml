@@ -11,12 +11,12 @@ gatherUsageStats = false
 
 [theme]
 base = "light"
-primaryColor = "#1C4E80"
-backgroundColor = "#F3F4F6"
+primaryColor = "#16202B"
+backgroundColor = "#F6F7F8"
 secondaryBackgroundColor = "#EEF0F3"
-textColor = "#18212B"
-borderColor = "#E2E5EA"
-baseRadius = "8px"
+textColor = "#1D2330"
+borderColor = "#D9DEE3"
+baseRadius = "4px"
 font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
 codeFont = "IBM Plex Mono:https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
 headingFontWeights = [650, 650, 650, 600, 600, 600]
