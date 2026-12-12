@@ -2,15 +2,6 @@
 
 **An auditable claim readiness checker that tells a cargo claims coordinator what is missing, what conflicts and what to ask the customer, before a damage claim is filed with the insurer.**
 
-[![CI](https://github.com/sanskrutimahajan/cargoclaim/actions/workflows/ci.yml/badge.svg)](https://github.com/sanskrutimahajan/cargoclaim/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.12-3776AB?logo=python&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-state%20graph-1C3C3C)
-![Streamlit](https://img.shields.io/badge/Streamlit-UI-FF4B4B?logo=streamlit&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-REST%20API-000000?logo=flask&logoColor=white)
-![MCP](https://img.shields.io/badge/MCP-6%20tools-5A4FCF)
-![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-163%20passing-2E7D32)
-
 When cargo arrives damaged, the receiver files a claim with the cargo insurer. The insurer expects a specific set of documents (bill of lading, commercial invoice, packing list, signed delivery receipt, survey report, photos) and a written notice of loss within a fixed number of days. Claims are routinely sent back because a document is missing, two documents disagree on the carton count, or the notice window was missed. Each round trip adds days and puts the claim at risk.
 
 CargoClaim reads the claim documents, checks them against the chosen insurer's checklist and against each other, computes the notice deadline, and drafts plain language requests to the customer with a cited reason for each one. Every result is produced by deterministic rules, so the same documents always give the same answer, and every step is traced and logged.
@@ -251,7 +242,3 @@ The public demo runs on Streamlit Community Cloud straight from this repository 
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Deployment architecture, scaling, reliability, MLOps, metrics, observability |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 | [CargoClaim_Demo.ipynb](CargoClaim_Demo.ipynb) | Notebook walkthrough of the workflow |
-
-## Team
-
-Built by **Sanskruti Mahajan**, **Srujan Voodarla** and **Tejas Tawde** for INFO 7375, Building AI Applications, at Northeastern University.
