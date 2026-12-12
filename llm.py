@@ -34,7 +34,7 @@ def narrative_summary(packet, findings, questions=()):
     t = time.perf_counter()
     try:
         import requests
-        model = os.environ.get("GEMINI_MODEL", "gemini-2.0-flash")
+        model = config.GEMINI_MODEL
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
         payload = "<claim_data>" + json.dumps({"packet": packet, "findings": findings, "questions": list(questions)}) + "</claim_data>"
         body = {"systemInstruction": {"parts": [{"text": SYSTEM}]}, "contents": [{"parts": [{"text": payload}]}],

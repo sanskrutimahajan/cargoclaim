@@ -16,6 +16,27 @@ CSS = """
 .rail .mk{width:30px;height:30px;border-radius:6px;background:var(--teal);color:#0E2A27;font:600 12px var(--mono);display:grid;place-items:center}
 .rail .it{width:36px;height:36px;border-radius:6px;display:grid;place-items:center;background:#24313F}
 .rail .ver{margin-top:auto;font:500 10px var(--mono);color:#7F93A6}
+.rail .ai{font:600 9px var(--mono);letter-spacing:.04em;padding:3px 5px;border-radius:3px;border:1px solid #3A4A5A;color:#7F93A6}
+.rail .ai.on{border-color:var(--teal);color:var(--teal)}
+.rm td.q{font-family:var(--mono);font-size:.84rem}
+.rm td.id{white-space:nowrap;font-family:var(--mono);font-size:.84rem}
+.rm td.why{color:var(--muted)}
+.st-key-askfab{position:fixed!important;right:28px;bottom:28px;z-index:999995;width:auto!important}
+.st-key-askfab button{width:60px!important;height:60px!important;min-height:60px;border-radius:50%!important;padding:0!important;
+  background:var(--ink)!important;color:#fff!important;border:2px solid var(--teal)!important;box-shadow:0 6px 18px rgba(22,32,43,.28)}
+.st-key-askfab button p{display:none}
+.st-key-askfab button [data-testid="stIconMaterial"]{font-size:26px!important;color:var(--teal)!important;margin:0!important}
+.st-key-askfab button svg,.st-key-askfab button [aria-hidden="true"]{display:none!important}
+[data-testid="stPopoverBody"]:has(.chathead){width:420px!important;max-width:92vw;max-height:70vh}
+.chathead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.chathead .dot{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--teal);font:600 11px var(--mono);display:grid;place-items:center}
+.chathead b{font-size:.95rem}.chathead span{display:block;font-size:.74rem;color:var(--muted)}
+.chatempty{font-size:.85rem;color:var(--muted);padding:8px 0 10px}
+.chatempty i{display:block;font-style:normal;color:var(--text,#1D2330);background:#F3F5F7;padding:5px 9px;margin-top:5px;border-radius:3px}
+.cq{margin:8px 0 4px auto;max-width:85%;width:fit-content;background:var(--ink);color:#fff;padding:7px 11px;border-radius:10px 10px 2px 10px;font-size:.86rem}
+.ca{max-width:92%;background:#F3FAF9;border-left:3px solid var(--teal);padding:8px 11px;font-size:.88rem;margin-bottom:6px}
+.ca.warn{background:#FFF7EA;border-left-color:#B7791F}
+.ca .as{font:500 .7rem var(--mono);color:var(--muted);margin-top:5px}
 [data-testid="stMain"]{margin-left:56px}
 @media (max-width:700px){.rail{display:none}[data-testid="stMain"]{margin-left:0}}
 /* top bar */
@@ -174,8 +195,10 @@ def nice_date(iso):
 RAIL_ICON = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" '
              'stroke-linejoin="round"><path d="M4 13h4l1.5 3h5l1.5-3h4"/><path d="M4 13V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>')
 
-def rail(version):
-    return f'<div class="rail"><div class="mk" title="CargoClaim">CC</div><div class="ver">v{e(version)}</div></div>'
+def rail(version, ai_on=False):
+    tip = "AI reader on: Gemini reads fields the rules miss" if ai_on else "AI reader off: no Gemini key on this server"
+    ai = f'<div class="ai{" on" if ai_on else ""}" title="{e(tip)}">AI {"ON" if ai_on else "OFF"}</div>'
+    return f'<div class="rail"><div class="mk" title="CargoClaim">CC</div><div style="margin-top:auto"></div>{ai}<div class="ver" style="margin-top:0">v{e(version)}</div></div>'
 
 def topbar(title, as_of, insurer=""):
     lead = f"{e(insurer)} rules · " if insurer else ""
@@ -347,3 +370,24 @@ def report_page(s, slo_rows):
 def activity(items):
     if not items: return '<div class="small">Nothing yet.</div>'
     return '<div class="act">' + "".join(f'<div><span>{e(t)}</span>{e(what)}</div>' for t, what in reversed(items)) + "</div>"
+
+
+def table(head, rows, cls=()):
+    """Plain table in the rules-matrix style. rows: lists of already-escaped cell HTML; cls: CSS class per column."""
+    th = "".join(f"<th>{e(h)}</th>" for h in head)
+    tr = "".join("<tr>" + "".join(f'<td class="{cls[i] if i < len(cls) else ""}">{c}</td>' for i, c in enumerate(r)) + "</tr>"
+                 for r in rows)
+    return f'<table class="rm"><tr>{th}</tr>{tr}</table>'
+
+
+def chat_head():
+    return ('<div class="chathead"><div class="dot">AI</div><div><b>Desk assistant</b>'
+            '<span>Answers from the check results on this desk. Read only.</span></div></div>')
+
+def chat_empty():
+    return ('<div class="chatempty">Try asking:<i>What is the status of FF-9120?</i><i>Which claims are due this week?</i>'
+            '<i>Which claims are on hold and why?</i></div>')
+
+def chat_turn(q_html, a_html, sources_html, tone="ok"):
+    src = f'<div class="as">Looked at: {sources_html} · Gemini</div>' if sources_html else ""
+    return f'<div class="cq">{q_html}</div><div class="ca{" warn" if tone == "warn" else ""}">{a_html}{src}</div>'

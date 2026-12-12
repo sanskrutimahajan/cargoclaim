@@ -21,10 +21,11 @@ def kb_hash():
 
 @lru_cache(maxsize=1)
 def prompt_hash():
-    import llm
-    return _hash([llm.SYSTEM.encode()])
+    import ai_reader, json, llm
+    return _hash([llm.SYSTEM.encode(), ai_reader.SYSTEM.encode(), json.dumps(ai_reader.SCHEMA, sort_keys=True).encode()])
 
 
 def provenance():
     return {"app_version": APP_VERSION, "build": config.BUILD_SHA, "env": config.ENV, "prompt_hash": prompt_hash(), "kb_hash": kb_hash(),
-            "model": os.environ.get("GEMINI_MODEL", "gemini-2.0-flash"), "llm_enabled": bool(os.environ.get("GOOGLE_API_KEY"))}
+            "model": config.GEMINI_MODEL, "llm_enabled": bool(os.environ.get("GOOGLE_API_KEY")),
+            "reader_mode": config.READER_MODE}

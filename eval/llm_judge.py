@@ -66,7 +66,7 @@ def judge(packet, text, key, model):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", default="latest"); ap.add_argument("--repeats", type=int, default=3)
-    ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--model", default=os.environ.get("GEMINI_MODEL", "gemini-2.0-flash"))
+    ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--model", default=os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"))
     a = ap.parse_args()
     its = list(items())
     if a.dry_run:

@@ -1,0 +1,13 @@
+--- Bill of Lading (BOL-9120) ---
+B/L No.: FF-9120. Consignor: Lindqvist Glassworks AB. consignee: Bayview Home Goods.
+Goods: 120 ctns, glass tableware. Ship date: March 4, 2026.
+--- Commercial Invoice (INV-9120) ---
+Ref No.: FF-9120. 120 ctns glass tableware. Invoice value USD 38,400. Date: 3rd March 2026.
+--- Packing List (PL-9120) ---
+Ref: FF-9120. 120 ctns. Gross weight: 2,160 kg. Date: 3 March 2026.
+--- Delivery Receipt (POD-9120) ---
+Ref: FF-9120. Delivered on 19 March 2026. Good order: 111 ctns. Damaged: 9 ctns (crushed corners).
+--- Damage Report (SVY-9120) ---
+Ref: FF-9120. Survey date: 20 March 2026. 9 ctns inspected. Inspector: Meridian Marine Surveyors.
+--- Photos (PHOTO-9120) ---
+Ref: FF-9120. 14 photos of damaged ctns. Date: 20 March 2026.

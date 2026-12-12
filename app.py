@@ -4,7 +4,7 @@ from datetime import date, datetime
 from html import escape
 from pathlib import Path
 import streamlit as st
-import audit, config, feedback, graph, memory, security, tools, ui, versioning
+import ai_reader, assistant, audit, config, feedback, graph, memory, security, tools, ui, versioning
 
 st.set_page_config(page_title="CargoClaim", page_icon="📦", layout="wide", initial_sidebar_state="collapsed")
 st.markdown(ui.CSS, unsafe_allow_html=True)
@@ -12,7 +12,7 @@ H = lambda html: st.markdown(html, unsafe_allow_html=True)
 
 memory.seed_profile()
 SAMPLE_DIR = Path(__file__).parent / "data" / "samples"
-EXAMPLES = ["bl4471_incomplete", "bl4471_complete", "bl4471_wrong_shipment", "shortage_gl7788"]
+EXAMPLES = ["bl4471_incomplete", "bl4471_complete", "bl4471_wrong_shipment", "shortage_gl7788", "glassworks_ff9120"]
 INSURERS = {i: tools.load_checklist(i)["insurer_name"].replace("SYNTHETIC", "demo") for i in tools.CHECKLISTS}
 AS_OF = date.today().isoformat() if config.AS_OF == "today" else config.AS_OF
 NAME = lambda t: tools.DOC_NAMES.get(t, t.replace("_", " ")).capitalize()
@@ -165,16 +165,82 @@ def send_feedback(trace_id, rating):
 
 @st.cache_data(show_spinner=False)
 def queue_row(text, insurer, profile_json):
-    out = graph.run(text, insurer_id=insurer, profile=json.loads(profile_json))
+    out = graph.run(text, insurer_id=insurer, profile=json.loads(profile_json), summary=False)     # status only
     docs = tools.parse_documents(text)
     bol = next((d for d in docs if d["doc_type"] == "bill_of_lading"), None)
     goods = (re.search(r"Goods:\s*(.+?)\.", bol["text"]) or [None, ""])[1] if bol else ""
-    f = tools.extract_fields(bol) if bol else {}
+    checked = next((d for d in out.get("docs", []) if d["doc_type"] == "bill_of_lading"), None)
+    f = checked["fields"] if checked else tools.extract_fields(bol) if bol else {}      # includes verified AI-read fields
     comp = out.get("completeness", [])
     return {"shipment": f.get("shipment_id"), "goods": goods, "shipper": f.get("shipper"), "consignee": f.get("consignee"),
             "have": sum(c["status"] == "present" for c in comp), "need": len(comp), "status": status_of(out),
             "due": (out.get("packet", {}).get("notice_of_loss_due") or "")[:10], "docs": len(docs),
-            "next": next_step(out), "questions": len(out.get("questions", []))}
+            "next": next_step(out), "questions": len(out.get("questions", [])),
+            # read only by the desk assistant (structured results, never document text)
+            "missing": [tools.DOC_NAMES.get(c["item"], c["item"]) for c in comp if c["status"] == "missing"],
+            "incomplete": [f"{tools.DOC_NAMES.get(c['item'], c['item'])} ({c['source_document']}): missing "
+                           + ", ".join(tools.FIELD_NAMES.get(g, g) for g in c.get("missing_fields", [])) for c in comp if c["status"] == "incomplete"],
+            "mismatches": [f"{m['doc_id']} is for shipment {m['found']}, not {m['expected']}" for m in out.get("mismatches", [])],
+            "conflicts": [f"{x['note']}: {x['doc_a']} says {x['value_a']}, {x['doc_b']} says {x['value_b']}"
+                          for x in out.get("findings", []) if x["type"] == "conflict"],
+            "requests": [q["question"] for q in out.get("questions", [])],
+            "ai_read": len((out.get("ai_reader") or {}).get("filled", []))}
+
+
+def desk_snapshot(rows):
+    """What the desk assistant may see: one dict per claim, built from the check results (no document text)."""
+    snap = []
+    for k, r in rows.items():
+        sent = ss.sent.get(k)
+        hold = r["status"][1] == "On hold"
+        snap.append({"claim": k, "shipment": r["shipment"], "shipper": r["shipper"], "consignee": r["consignee"], "goods": r["goods"],
+                     "status": r["status"][1], "documents": f"{r['have']} of {r['need']} required documents in" if r["need"] else "",
+                     "notice_due": None if hold else r["due"] or None,
+                     "days_left": None if hold or not r["due"] else ui.days_left(r["due"], AS_OF),
+                     "next_step": f"Requests sent {sent['date']}; waiting for the reply" if sent and r["status"][1] == "Waiting on customer" else r["next"],
+                     "missing_documents": r["missing"], "incomplete_documents": r["incomplete"], "shipment_mismatches": r["mismatches"],
+                     "conflicts": r["conflicts"], "open_requests_to_customer": r["requests"],
+                     "details_read_by_ai_reader": r["ai_read"], "new_this_session": k in ss.new_ids})
+    return snap
+
+
+def ask_desk(snapshot):
+    q = ss.get("ask_q", "")
+    ans = {"q": q, **assistant.answer(q, snapshot, AS_OF)}
+    ss.chat = (ss.get("chat", []) + [ans])[-6:]                     # last few exchanges, this session only
+    actor, role = who()
+    audit.log_action("assistant_question", "", actor, role, doc_id=",".join(ans["sources"]) or "-")   # no question text kept
+
+
+ASK_MSG = {"off": "The assistant is off on this server.", "empty": "Type a question first.",
+           "too_long": f"Please keep the question under {assistant.MAX_QUESTION} characters.",
+           "busy": "I am busy right now (the free Gemini tier allows a few questions a minute). Try again shortly.",
+           "error": "I could not reach Gemini. The desk is unaffected.",
+           "no_answer": "I found no answer. Try naming the shipment number.",
+           "withheld": "My answer mentioned fault, coverage or payment, so it was held back. The insurer decides those."}
+
+
+def assistant_button(profile):
+    """Round button fixed at the bottom right of every page; opens the desk assistant."""
+    if not assistant.enabled(): return
+    rows = {k: queue_row(claim_text(k), ss.insurer, json.dumps(profile, sort_keys=True)) for k in EXAMPLES + ss.new_ids}
+    with st.container(key="askfab"):
+        with st.popover("Ask", icon=":material/forum:", help="Ask the desk assistant"):
+            H(ui.chat_head())
+            chat = ss.get("chat", [])
+            if not chat:
+                H(ui.chat_empty())
+            for a in chat:
+                if a["status"] == "ok":
+                    src = ", ".join(escape(rows[c]["shipment"] or c) for c in a["sources"] if c in rows)
+                    H(ui.chat_turn(escape(a["q"]), escape(a["answer"]), src))
+                else:
+                    H(ui.chat_turn(escape(a["q"]), escape(ASK_MSG[a["status"]]), "", tone="warn"))
+            with st.form("askform", border=False, clear_on_submit=True, enter_to_submit=True):
+                a1, a2 = st.columns([5, 1.3], vertical_alignment="center")
+                a1.text_input("Ask the desk", key="ask_q", label_visibility="collapsed", max_chars=assistant.MAX_QUESTION,
+                              placeholder="e.g. What is the status of FF-9120?")
+                a2.form_submit_button("Send", type="primary", width="stretch", on_click=ask_desk, args=(desk_snapshot(rows),))
 
 def next_step(out, sent=None):
     """One line telling the coordinator what to do next with this claim."""
@@ -192,7 +258,7 @@ def next_step(out, sent=None):
 # ---------------- navigation rail + top bar ----------------
 input_error = security.check_size(security.normalize(ss.claim)) if ss.claim.strip() else None
 docs = tools.parse_documents(ss.claim) if ss.claim.strip() and not input_error else []
-H(ui.rail(versioning.APP_VERSION))
+H(ui.rail(versioning.APP_VERSION, ai_reader.enabled()))
 with st.container(key="rail"):
     for v, label, icon in (("desk", "Claims desk", ":material/inbox:"), ("rules", "Insurer rules", ":material/rule:"),
                            ("reports", "Reports", ":material/monitoring:")):
@@ -206,6 +272,7 @@ if ss.view == "desk":
                   key=f"ins_{ss.ver}", on_change=change_insurer, args=(f"ins_{ss.ver}",), label_visibility="collapsed")
 H(ui.RULE)
 profile = memory.load_profile()
+assistant_button(profile)
 
 # =============================== INSURER RULES ===============================
 if ss.view == "rules":
@@ -229,6 +296,22 @@ if ss.view == "reports":
     H(ui.report_page(summ, ops_report.evaluate(summ)))
     st.caption("Built from this server's audit and feedback logs, which hold no document text. "
                "On Streamlit Community Cloud these logs reset when the app restarts. The same numbers come from python ops/report.py.")
+    st.write("")
+    cmp_file = Path(__file__).parent / "eval" / "results" / "reader_comparison.json"
+    st.markdown("**Rules versus AI reader**")
+    if cmp_file.exists():
+        cmp = json.loads(cmp_file.read_text())
+        label = {"rules": "Rules only", "ai": "AI only", "hybrid": "Rules + AI (used by the app)"}
+        sets = list(dict.fromkeys(r["set"] for r in cmp["summary"]))
+        cell = {(r["set"], r["mode"]): r for r in cmp["summary"]}
+        H(ui.table(["Reader"] + [x[0].upper() + x[1:] for x in sets],
+                   [[escape(label[m])] + [f"{cell[(x, m)]['pass']}/{cell[(x, m)]['of']}"
+                                          + (f" · <b>{cell[(x, m)]['false_ready']} false ready</b>" if cell[(x, m)]["false_ready"] else "")
+                                          for x in sets] for m in ("rules", "ai", "hybrid")]))
+        st.caption(f"From python eval/compare_readers.py with {cmp['model']}. A case passes only if every check is right. "
+                   "Unseen cases were written after the reader was built. False ready means a claim called ready when it is not.")
+    else:
+        st.caption("No comparison recorded yet. Run python eval/compare_readers.py --record with a Gemini key.")
     st.stop()
 
 # =============================== DESK: claims queue ===============================
@@ -310,7 +393,8 @@ if not docs:
 # =============================== CLAIM VIEW ===============================
 out = ss.out
 bol = next((d for d in docs if d["doc_type"] == "bill_of_lading"), None)
-f = tools.extract_fields(bol) if bol else {}
+checked = next((d for d in (out or {}).get("docs", []) if d["doc_type"] == "bill_of_lading"), None)
+f = checked["fields"] if checked else tools.extract_fields(bol) if bol else {}           # includes verified AI-read fields
 shipment = (out or {}).get("shipment_id") or f.get("shipment_id")
 shipper = (out or {}).get("shipper") or f.get("shipper")
 p = (out or {}).get("packet", {})
@@ -375,6 +459,11 @@ else:
     else:
         H(ui.alert("warn", "<b>Every required document is in.</b> Mark the flagged document as reviewed to finish the check."))
 
+if out and (out.get("ai_reader") or {}).get("filled"):
+    n_ai = len(out["ai_reader"]["filled"])
+    H(ui.alert("idle", f"<b>The AI reader filled {n_ai} detail{'s' if n_ai != 1 else ''} the rules could not read.</b> "
+                       "Each one was checked against the document's own words. See the AI reader tab."))
+
 main, side = st.columns([2.3, 1], gap="large")
 
 # ---------------- side: documents + shipper history + actions ----------------
@@ -431,7 +520,9 @@ with main:
             H(ui.audit(out["trace"]))
         st.stop()
 
-    tabs = st.tabs([f"Requests ({len(qs)})", "Checklist", "Cartons", "Timeline", "Summary", "Activity", "Audit log"])
+    air = out.get("ai_reader") or {}
+    tabs = st.tabs([f"Requests ({len(qs)})", "Checklist", f"AI reader ({len(air.get('filled', []))})" if air.get("filled") else "AI reader",
+                    "Cartons", "Timeline", "Summary", "Activity", "Audit log"])
     with tabs[0]:
         if not qs:
             st.success("Nothing to request. Every required document is in and the documents agree.")
@@ -458,6 +549,35 @@ with main:
         H("".join(ui.check_row(c["status"], NAME(c["item"]), c["source_document"], c["requirement"], c["note"]) for c in comp))
 
     with tabs[2]:
+        st.caption("Gemini reads the details the rules could not read, such as new wording or abbreviations. It must quote the "
+                   "exact words from the document; the code then checks those words are really there and converts them itself. "
+                   "Anything it cannot verify is refused, so the detail stays missing and the customer is asked. The model never "
+                   "decides readiness, mismatches or deadlines.")
+        stt = air.get("status", "off")
+        if stt.startswith("off"):
+            H(ui.alert("idle", "<b>The AI reader is off on this server</b> (no Gemini API key), so every detail below was read by the rules."))
+        elif stt.startswith("not needed"):
+            H(ui.alert("ok", "<b>Not needed for this claim.</b> The rules read every detail, so nothing was sent to the model."))
+        elif stt.startswith("failed") or stt.startswith("skipped"):
+            H(ui.alert("warn", f"<b>The model could not be reached</b> ({escape(stt)}). The rule-based result is shown unchanged."))
+        else:
+            H(ui.alert("ok" if air.get("filled") else "idle", f"<b>Model {escape(air.get('model', ''))}:</b> "
+                       f"{len(air.get('filled', []))} detail(s) accepted, {len(air.get('rejected', []))} refused by verification."))
+        fn = lambda k: tools.FIELD_NAMES.get(k, k.replace("_", " "))
+        if air.get("filled"):
+            st.markdown("**Read by the AI and verified**")
+            H(ui.table(["Document", "Detail", "Words quoted from the document", "Value used"],
+                       [[escape(x["doc_id"]), escape(fn(x["field"])), escape(x["text"]), escape(str(x["value"]))] for x in air["filled"]],
+                       ("id", "", "q", "")))
+        if air.get("rejected"):
+            st.markdown("**Proposed by the AI and refused**")
+            H(ui.table(["Document", "Detail", "Words the model proposed", "Why it was refused"],
+                       [[escape(x["doc_id"]), escape(fn(x["field"])), escape(x["text"]), escape(x["reason"])] for x in air["rejected"]],
+                       ("id", "", "q", "why")))
+        for x in air.get("skipped", []):
+            H(ui.alert("idle", f"<b>{escape(x['doc_id'])} was not sent to the model:</b> {escape(x['reason'])}."))
+
+    with tabs[3]:
         r = out.get("recon")
         if r: H(ui.cartons(r))
         for x in out.get("findings", []):
@@ -469,10 +589,10 @@ with main:
         if not r and not out.get("findings"):
             st.caption("The delivery receipt has no carton counts to compare.")
 
-    with tabs[3]:
+    with tabs[4]:
         H(ui.timeline(out.get("timeline", [])))
 
-    with tabs[4]:
+    with tabs[5]:
         rows = [("Shipment", escape(str(shipment or "—"))), ("Insurer", escape(INSURERS[ss.insurer])), ("Status", escape(status)),
                 ("Notice of loss due", escape(ui.nice_date(due)) if due else "—")]
         if p.get("unresolved_issues"):
@@ -504,11 +624,11 @@ with main:
                            ("packet", "completeness", "findings", "timeline", "questions")}, indent=2),
                            file_name=f"claim_{shipment or 'summary'}.json", mime="application/json")
 
-    with tabs[5]:
+    with tabs[6]:
         st.caption("What happened to this claim in this session. The permanent record is the audit log, which keeps no document text.")
         H(ui.activity(ss.activity.get(ss.current, [])))
 
-    with tabs[6]:
+    with tabs[7]:
         st.caption(f"Each step of the check: what it set out to do, the tool it used, and what it found. Engine: {graph.engine_name()}.")
         v = versioning.provenance()
         st.caption(f"Trace {out.get('trace_id')} · {out.get('latency_ms')} ms · app {v['app_version']} · prompt {v['prompt_hash']} · rules {v['kb_hash']}")

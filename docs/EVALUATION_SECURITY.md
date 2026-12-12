@@ -141,6 +141,8 @@ Limits: English-only wording and English field labels. A coordinator working in 
 |---|---|---|
 | Claim documents | Session memory only; never written to disk by CargoClaim | Not logged; cleared when the claim is closed |
 | Optional LLM call | Packet, findings and questions only | **No raw document text and no party names** (tested); enterprise or zero-retention terms required in production |
+| AI reader (Gemini) | Text of the documents whose fields the rules could not read | Never a document with unreviewed instruction-like text (tested); quoted values are verified in code; enterprise or zero-retention terms required in production |
+| Desk assistant (Gemini) | The coordinator's question and structured check results (status, missing documents, deadlines) | **No document text** (tested); read-only tools; answer passes the decision-wording guardrail; the question text is not logged |
 | Long-term memory | Shipper name → recurring missing document types | Written only on the coordinator's click; validated; no document content |
 | Audit log `logs/audit.jsonl` | Who, when, role, insurer, SHA-256 of the input, counts, outcome | No document text or names (tested); git-ignored |
 | Download (JSON) | User's own machine | Contains the claim: the user's responsibility, as with any claim file |

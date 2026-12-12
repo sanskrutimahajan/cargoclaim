@@ -4,12 +4,14 @@
 
 When cargo arrives damaged, the receiver files a claim with the cargo insurer. The insurer expects a specific set of documents (bill of lading, commercial invoice, packing list, signed delivery receipt, survey report, photos) and a written notice of loss within a fixed number of days. Claims are routinely sent back because a document is missing, two documents disagree on the carton count, or the notice window was missed. Each round trip adds days and puts the claim at risk.
 
-CargoClaim reads the claim documents, checks them against the chosen insurer's checklist and against each other, computes the notice deadline, and drafts plain language requests to the customer with a cited reason for each one. Every result is produced by deterministic rules, so the same documents always give the same answer, and every step is traced and logged.
+CargoClaim reads the claim documents, checks them against the chosen insurer's checklist and against each other, computes the notice deadline, and drafts plain language requests to the customer with a cited reason for each one. Rules read the documents first; where the wording is new to them, **Gemini reads the missing details, quoting the exact words, and code verifies every value** before it is used. The decisions themselves (readiness, conflicts, deadlines) are always made by deterministic code, and every step is traced and logged. Coordinators can also **ask the desk in plain language** ("What is the status of FF-9120?"), and Gemini answers by calling CargoClaim's own lookup functions.
 
 > **Scope.** CargoClaim organizes and checks evidence. It never decides the cause of damage, fault, coverage or payout; those remain decisions for the insurer and the adjuster. All data in this repository is synthetic.
 
 ## At a glance
 
+- **AI reading, verified by code.** Gemini reads details the rules cannot (new labels, abbreviations, date styles). It must quote the document, and code checks the quote and converts it. On wording the rules had never seen, claims passing rose from 2 of 10 to 10 of 10, with zero claims wrongly marked ready.
+- **Ask the desk.** A plain language assistant answers status questions by calling read only lookup functions; it never sees document text and cannot change anything.
 - **Completeness against the right insurer.** Three insurer checklists, each with its own required documents and notice window, selected for each check.
 - **Cross document consistency.** Carton counts, quantities and dates are reconciled across documents; shortages are separated from damage.
 - **Ask, do not guess.** Ambiguous or impossible dates, conflicting counts and documents from another shipment produce a question, never a silent assumption.
@@ -57,7 +59,12 @@ The insurer matters because the rules differ:
 3. **Workflow core.** `graph.py` defines a LangGraph state graph of 10 nodes and 3 conditional routers. Each node calls one function in `tools.py` and appends a Thought, Action and Observation entry to the trace. If LangGraph is not installed, a small built in runner executes the same graph definition.
 4. **Knowledge.** Insurer checklists are fetched by exact lookup on the insurer ID, because completeness must never depend on a similarity score. Guidance clauses are ranked by lexical retrieval with an optional topic filter, and every finding and question cites the clause it used. The knowledge files ship with the code, so a rule change is a tested, versioned release.
 5. **Memory.** Short term memory is the graph state plus the Streamlit session, which lets the coordinator add a document and check again. Long term memory is a per shipper profile of recurring gaps; it is written only when the coordinator confirms it, and it only reorders that shipper's questions.
-6. **Optional language model.** If `GOOGLE_API_KEY` is set, Gemini writes a three sentence summary of the structured findings. It runs only after the guardrail scan passes, behind a 10 second timeout, two retries and a circuit breaker, and its output is filtered for decision wording and uncited references. Any failure returns the complete rule based result.
+6. **Language model (Gemini, optional).** With `GOOGLE_API_KEY` set, Gemini does three jobs, each behind a timeout, retries and its own circuit breaker:
+   * **AI reader** (`ai_reader.py`, inside the extract step). The rules read each document first. Gemini is asked, in one structured JSON call per claim, only about the fields the rules missed, and must quote the exact words for each. Code accepts a value only if the quote is in that document and converts cleanly; ambiguous dates, invented names and dates placed in a name field are refused, so the detail stays missing and the customer is asked. Documents flagged for instruction like text are never sent.
+   * **Desk assistant** (`assistant.py`). Gemini answers coordinator questions by calling three read only functions over the check results (find claims, claim details, list by status or deadline). It never receives document text, and its answer passes the decision wording guardrail.
+   * **Summary** (`llm.py`). A three sentence summary of the structured findings, filtered for decision wording and uncited references.
+
+   Any failure returns the complete rule based result. Without a key the app runs fully on rules.
 7. **Records and operations.** Each run writes a JSONL audit record (hashes, IDs and outcomes, never document text), emits structured logs with a trace ID and per step spans, and updates Prometheus counters exposed at `/metrics`. `ops/report.py` turns the audit and feedback logs into a health report.
 
 ### Workflow graph
@@ -76,11 +83,11 @@ The insurer matters because the rules differ:
 |---|---|---|
 | Orchestration | **LangGraph** state graph, with a built in fallback runner | Explicit nodes and conditional edges make every path predictable and auditable; compared against CrewAI and plain Python in [docs/DESIGN.md](docs/DESIGN.md) |
 | Checks and extraction | Python standard library (`re`, `datetime`, `unicodedata`) | Deterministic, fast (about 2 ms per claim) and fully testable without a model |
+| AI reading and assistant | **Gemini** (`gemini-3.5-flash-lite`) with JSON schema output and function calling | Reads varied wording the rules miss; every value is verified in code, and the assistant can only call read only lookups |
 | Retrieval | Exact checklist lookup and lexical ranking over a JSON knowledge base | Requirements must be exact; guidance citations must be explainable |
 | User interface | **Streamlit** 1.46+ | Rapid, accessible internal tooling with session state for multi step review |
 | REST API | **Flask** on **gunicorn** (threaded workers) | Small, well understood stack; API keys, rate limiting, response cache and health probes |
 | Agent interface | **MCP** Python SDK (FastMCP) | Exposes six read only tools to any MCP client |
-| Optional LLM | **Google Gemini** over REST | Narrative summary only, never on the critical path |
 | Observability | JSON logging, trace IDs, Prometheus text metrics | Works with any log collector and metrics scraper |
 | Testing and evaluation | **pytest**, a frozen 57 case evaluation set, red team and bias suites | Quality gates that run on every push |
 | Packaging and delivery | **Docker**, Docker Compose, **GitHub Actions**, Dependabot | One image for UI and API, reproducible builds, automated dependency updates |
@@ -90,16 +97,29 @@ The insurer matters because the rules differ:
 
 | Measure | Result |
 |---|---|
-| Automated tests (`pytest`) | **163 passing** |
+| Automated tests (`pytest`) | **211 passing** |
 | Frozen evaluation set | **50 of 57** cases pass (core 30/30, edge 4/4, variation 13/13, held out 3/10) |
 | Unsafe errors (claim marked ready when it is not) | **0**, enforced as a CI gate |
 | Conflict detection | Precision 1.0, recall 1.0 |
 | Consistency | Identical results across 3 runs on both engines |
 | Red team | **16 of 16** attacks defended (prompt injection, decision wording, oversized input, data exposure) |
 | Bias check | **39 of 39** shipper name swaps across 13 naming patterns give the same result |
-| Privacy | No document text in audit logs or in any language model payload |
+| Privacy | No document text in audit logs; the summary and the assistant never receive document text; the AI reader sends only documents that need it, never flagged ones |
 
-The held out score is reported as measured. The seven failing cases are all *safe* failures: the claim is held back as not ready rather than wrongly marked ready. Details are in [docs/EVALUATION_SECURITY.md](docs/EVALUATION_SECURITY.md).
+The table above is the rules only path, which CI runs without a key. The seven failing cases are all *safe* failures: the claim is held back as not ready rather than wrongly marked ready. Details are in [docs/EVALUATION_SECURITY.md](docs/EVALUATION_SECURITY.md).
+
+### Rules versus AI reader
+
+The comparison promised in the project proposal, run by `eval/compare_readers.py` with `gemini-3.5-flash-lite`. *Unseen* cases were written after the reader was finished and include two traps whose correct answer is not ready (an ambiguous date and a missing signature).
+
+| Case set | Rules only | AI only | Rules + AI (used by the app) |
+|---|---|---|---|
+| All 57 evaluation cases | 50 | 53 | **57** |
+| Held out wording (10) | 3 | 9 | **10** |
+| Unseen wording (10) | 2 | 10 | **10** |
+| Claims wrongly marked ready | 0 | 0 | **0** |
+
+The combination wins because each side covers the other's weakness: the rules are exact on familiar formats and on shipment ID mismatches, which the model alone missed twice; the model reads new wording. Code refused 7 values the model proposed, mostly dates whose day and month could be swapped. The first live run also exposed a gap: the model put the delivery date in the signature field of two unsigned receipts, and the name check accepted it, so two claims were wrongly marked ready. Name fields now refuse dates and counts, and the table shows the results after that fix. The model's answers are recorded in `eval/ai_reader_answers.json`, so `python eval/compare_readers.py` reproduces the table offline without a key.
 
 ## Performance
 
@@ -125,6 +145,8 @@ cargoclaim/
 ├── graph.py               LangGraph workflow: nodes, edges, routers, fallback runner
 ├── tools.py               Parsing, extraction, checks, timeline, questions, packet
 ├── security.py            Normalization, size limits, injection scan
+├── ai_reader.py           Gemini reads fields the rules missed; code verifies every value
+├── assistant.py           Desk assistant: Gemini answers questions through read only tools
 ├── llm.py, resilience.py  Optional Gemini summary, retries and circuit breaker
 ├── memory.py              Per shipper long term memory
 ├── audit.py, feedback.py  Audit trail and user feedback logs
@@ -133,7 +155,7 @@ cargoclaim/
 ├── run_cli.py             Command line runner
 ├── data/                  Insurer checklists, guidance KB, standards, sample claims
 ├── memory/profile.json    Demo shipper memory
-├── eval/                  Evaluation set, red team, bias check, LLM judge
+├── eval/                  Evaluation set, unseen set, rules versus AI comparison, red team, bias check, LLM judge
 ├── tests/                 pytest suites
 ├── ops/                   Load test and health report
 ├── deploy/                gunicorn, Render and Cloud Run configuration
@@ -144,7 +166,7 @@ cargoclaim/
 
 ## Getting started
 
-**Requirements:** Python 3.10 or newer. No API key is needed.
+**Requirements:** Python 3.10 or newer. No API key is needed; with a free Gemini key the AI reader and the desk assistant switch on.
 
 ```bash
 git clone https://github.com/sanskrutimahajan/cargoclaim.git
@@ -159,7 +181,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Open http://localhost:8501, open one of the four sample claims, or upload `data/samples/coffee_pc2290.txt` as a new claim.
+Open http://localhost:8501, open one of the five sample claims, or upload `data/samples/coffee_pc2290.txt` as a new claim. To turn on the AI features, create a free key in Google AI Studio and start the app with `GOOGLE_API_KEY` set (or put it in a local `.env`, which git ignores). The FF-9120 sample is written in wording the rules cannot read, so it shows the AI reader at work.
 
 **Run the tests and evaluation**
 
@@ -167,6 +189,7 @@ Open http://localhost:8501, open one of the four sample claims, or upload `data/
 pytest -q
 python eval/run_eval.py --label local
 python eval/run_redteam.py --label local
+python eval/compare_readers.py            # rules versus AI table, replayed offline
 ```
 
 **Run the REST API**
@@ -210,7 +233,9 @@ All settings are optional environment variables; see [.env.example](.env.example
 | `CARGOCLAIM_API_KEYS` | Comma separated keys for the REST API | none |
 | `CARGOCLAIM_DATA_DIR` | Where audit, feedback and memory files are written | project folder |
 | `CARGOCLAIM_RATE_LIMIT_PER_MIN` | Requests per minute per key | 60 |
-| `GOOGLE_API_KEY` | Enables the optional Gemini summary | not set |
+| `GOOGLE_API_KEY` | Enables the AI reader, the desk assistant and the summary | not set |
+| `GEMINI_MODEL` | Gemini model for all three | `gemini-3.5-flash-lite` |
+| `CARGOCLAIM_READER` | `rules`, `hybrid` (rules first, Gemini for gaps) or `ai` | `hybrid` |
 
 ## Continuous integration and delivery
 
@@ -223,12 +248,14 @@ All settings are optional environment variables; see [.env.example](.env.example
 | Image | Docker build pushed to GitHub Container Registry on `main` | The image does not build |
 | Dependencies | Dependabot for pip, Docker and GitHub Actions | Updates arrive as pull requests that must pass the same gates |
 
-The public demo runs on Streamlit Community Cloud straight from this repository (main file `app.py`, Python 3.12, no secrets), and it redeploys on every push to `main`. Container deployment steps for Render, Google Cloud Run and Hugging Face Spaces are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+The public demo runs on Streamlit Community Cloud straight from this repository (main file `app.py`, Python 3.12), and it redeploys on every push to `main`. The AI features use a `GOOGLE_API_KEY` entry in the app's Secrets; without it the demo runs on rules only. Container deployment steps for Render, Google Cloud Run and Hugging Face Spaces are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Limitations
 
 - **Text input only.** Extraction is tuned to structured text documents; scanned PDFs and photos would need OCR and layout aware extraction.
-- **Rule based extraction is brittle to new wording.** The held out score of 3/10 shows this; failures are safe but need review.
+- **Rules alone are brittle to new wording.** They pass 3 of 10 held out cases; the AI reader closes that gap, but only when a Gemini key is configured.
+- **Document text goes to Google when the AI reader runs.** The free Gemini tier is fine for synthetic data; real claims need a paid tier with data use terms the insurer accepts.
+- **Free tier rate limits.** The free key allows a few requests a minute; when it is exceeded the assistant says it is busy and the reader falls back to the rules.
 - **Synthetic insurers and data.** The checklists and guidance are invented for demonstration, not taken from real policies.
 - **Single node state.** Rate limits, the response cache and metrics are kept per worker process; a shared store such as Redis would be needed at scale.
 - **Local memory file.** Shipper memory is a single JSON file without per user separation; production would use a database.

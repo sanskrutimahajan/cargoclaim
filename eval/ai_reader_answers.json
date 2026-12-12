@@ -1,0 +1,6358 @@
+{
+ "00986ca19961b1118f7c05ab198e69488cbdca0aef801138c2f72e2fff81c466": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   }
+  ]
+ },
+ "06162fc00828225963507887f34ccccb0d36327e1cbf1457ca279c99d5ba1dc0": {
+  "documents": [
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   }
+  ]
+ },
+ "074bf5f8435135fdfcb3f6b0d914ba3dac48382155141d9d6fd569e2c686c806": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 crates"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "07e6e07156aafbf4d5df2fc625dca6d6437a0720327290674998760fb8c958b2": {
+  "documents": [
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   }
+  ]
+ },
+ "11c1d1e3250467e0928dac14dcddcf7c49f780097106d73da6dbd632e3d07e8d": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 pkgs"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6"
+     }
+    ]
+   }
+  ]
+ },
+ "132da8556b3d5c76e33a4ac4c57e7f0f094ba6c3f016ce5a4700e9230fd8587f": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "1404171fda4d3f043db5922a8d24fa8813f86add96def9c9391560fdbe4535e7": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     }
+    ]
+   }
+  ]
+ },
+ "15b9dcd0fc9cd499459701dd090b48c0a5160258f77bd19bdbe63ec3fc385f7e": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "1a667de66624c8b5b8b53c356a09aba3697bb341b651a350381488c761d22f63": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11.03.2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6"
+     }
+    ]
+   }
+  ]
+ },
+ "201b99b4ff4a88333a265db0d819f0549574fe00988fa3f857d217287f4b3639": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "55 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "9 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "26363de3a271590e219cf939a3665624ed069f938621afa26bc71609325e553e": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 Mar 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 Mar 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 Mar 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 Mar 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 Mar 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 Mar 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "2711e9582aae23e388a5bb56c793639d7e795da602b220f6b8fd2035b5c1d353": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "30f85df90ac9f600a87269c7d5ee4e4cb3811c7b4c8589b2cad4e9bd7531cb15": {
+  "documents": [
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "date",
+      "text": "11/03/2026"
+     }
+    ]
+   }
+  ]
+ },
+ "31352094f3ae82fa56b3d9203b64fe516b52c141db2f3e420d3da19eae0f1f9a": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "32e8bbb0f260ef4c83c92700775f47c0421209c5d28b44770d5ce86ac8f6a160": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2026-03-02"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "2026-03-01"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "2026-03-01"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "2026-03-11"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "2026-03-12"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "2026-03-12"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "36a51216f9abf1bac1d18525e4947ce498feca061c36c59e89cab8fce36198d9": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "381c77a1605bf3c0fc6ffc18fea9f9632e276e110be729e32182867aedbbb8e3": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "3f851dcde63966295ff65a78750bea9c729670e0013790231167ea7d89d1539b": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "48d5ad686c799912d6ae8b7a86422671ce5f0537bacb6b4768e07437dd9c14b8": {
+  "documents": []
+ },
+ "4b3530ef2d7c1b4d30c00c8586d996a0aa55bc938f7f887b0511addb9be25dd1": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "USD 12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "4e373df9861385125e48ca7c098fbdc5df48f33f96a540d22ef7a527dc4376cc": {
+  "documents": [
+   {
+    "doc_id": "BOL-7788",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "GL-7788"
+     },
+     {
+      "name": "shipper",
+      "text": "Nordic Glassworks"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "30 cartons"
+     },
+     {
+      "name": "date",
+      "text": "5 April 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-7788",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "GL-7788"
+     },
+     {
+      "name": "quantity",
+      "text": "30 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$9,500"
+     },
+     {
+      "name": "date",
+      "text": "4 April 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-7788",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "GL-7788"
+     },
+     {
+      "name": "quantity",
+      "text": "30 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "600 kg"
+     },
+     {
+      "name": "date",
+      "text": "4 April 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-7788",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "GL-7788"
+     },
+     {
+      "name": "date",
+      "text": "14 April 2026"
+     },
+     {
+      "name": "good",
+      "text": "25 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "2 cartons"
+     },
+     {
+      "name": "lost",
+      "text": "3 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-7788",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "GL-7788"
+     },
+     {
+      "name": "date",
+      "text": "15 April 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   }
+  ]
+ },
+ "4e622dbc3ab9a633dd6ff92c3dd40e2340220b319d59ba740cfa35aa1edb2720": {
+  "documents": [
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     }
+    ]
+   }
+  ]
+ },
+ "581f6e6bb4e1f3ffaca492d80ea30ba2e0217161ba9f795fd37843c0c32572a5": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "9 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "5a643821c885002c230aafd2b157d0c4ee17965cb8be34ed8da3dfbbfce7dee4": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "date",
+      "text": "March 2, 2026"
+     }
+    ]
+   }
+  ]
+ },
+ "5d81214b9870f22689396e0c446d81fc927d8d0f95b2366d7e77fcd6ccb208cf": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "48 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "5ecc688c41f77aba40fe19d70e078b794be3bd7004bbbbe43d8b81e46aa70ec8": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "602cf9c5e6d669af4fc2eaea64765dce4bb45b6a2d430db3f9dfc8e35acabe30": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   }
+  ]
+ },
+ "60fa6ddbcdd92c095f405316a43c0bbd7888ed20cb13b75a0ccd85f6d9d9dc5c": {
+  "documents": [
+   {
+    "doc_id": "BOL-2050",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "TX-2050"
+     },
+     {
+      "name": "shipper",
+      "text": "Pampas Leather SA"
+     },
+     {
+      "name": "consignee",
+      "text": "Midwest Outfitters"
+     },
+     {
+      "name": "quantity",
+      "text": "120 cartons"
+     },
+     {
+      "name": "date",
+      "text": "19 May 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-2050",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "TX-2050"
+     },
+     {
+      "name": "quantity",
+      "text": "120 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$48,300"
+     },
+     {
+      "name": "date",
+      "text": "18 May 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-2050",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "TX-2050"
+     },
+     {
+      "name": "quantity",
+      "text": "120 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "2,040 kg"
+     },
+     {
+      "name": "date",
+      "text": "18 May 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-2050",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "TX-2050"
+     },
+     {
+      "name": "date",
+      "text": "2 June 2026"
+     },
+     {
+      "name": "good",
+      "text": "112 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "8 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Midwest Outfitters"
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-2050",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "TX-2050"
+     },
+     {
+      "name": "date",
+      "text": "3 June 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-2050",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "TX-2050"
+     },
+     {
+      "name": "date",
+      "text": "3 June 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "660cf806ab93f89ab3812f9b093a5431fc2b0e9f412e1a34cb42cd3afd3799f0": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "04/03/2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6"
+     }
+    ]
+   }
+  ]
+ },
+ "69d1828ec6d20ef23a73c3380648776064cfacaf079919aff340f7d8f29ab6f2": {
+  "documents": [
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     }
+    ]
+   }
+  ]
+ },
+ "6e2b5f1225cbdc1cd1595fde0c83bc7aa4eb3667e5a03ac6c31b94e0db552da3": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "45 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co"
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "71a2a9bd18ebcd1f6da310e2dc5f088447a30ec010a842df07122f2ed49ef5a8": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "761b4f7a98b9380420929729721e306a8bef0f9c42329401cdf033340f9218f1": {
+  "documents": [
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     }
+    ]
+   }
+  ]
+ },
+ "782c30fd23dc9f16e29d1286af1998fc8381e4cf654f624c019cafd6b2a6f4b0": {
+  "documents": [
+   {
+    "doc_id": "BOL-7788",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "GL-7788"
+     },
+     {
+      "name": "shipper",
+      "text": "Nordic Glassworks"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "30 cartons"
+     },
+     {
+      "name": "date",
+      "text": "5 April 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-7788",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "GL-7788"
+     },
+     {
+      "name": "quantity",
+      "text": "30 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$9,500"
+     },
+     {
+      "name": "date",
+      "text": "4 April 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-7788",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "GL-7788"
+     },
+     {
+      "name": "quantity",
+      "text": "30 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "600 kg"
+     },
+     {
+      "name": "date",
+      "text": "4 April 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-7788",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "GL-7788"
+     },
+     {
+      "name": "date",
+      "text": "14 April 2026"
+     },
+     {
+      "name": "good",
+      "text": "25 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "2 cartons"
+     },
+     {
+      "name": "lost",
+      "text": "3 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-7788",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "GL-7788"
+     },
+     {
+      "name": "date",
+      "text": "15 April 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-7788",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "GL-7788"
+     },
+     {
+      "name": "date",
+      "text": "15 April 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "7c1d5f8604e53457e3acec51dfe5060468b65a88c368bfda77fa279f1b9350f6": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "14/03/2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "15 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "15 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "81d11375f067eef8de0e21f615d62d918f9d9bab82224c193e2a8ff8ebe0ca2a": {
+  "documents": [
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   }
+  ]
+ },
+ "81df210ad94556e4c273f14dd243c5817edd19a8444e79bb8674bf99f352fcd1": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11/03/2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "8375e70a104ae690cf1bd3ab7c045fbf777e4b05a218c93a9ac9eedbe1debff3": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "60 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6"
+     }
+    ]
+   }
+  ]
+ },
+ "8a6fc9811db7d92c49c6541809e42b24c7f28683b226b6566ab4466ffe20d545": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6"
+     }
+    ]
+   }
+  ]
+ },
+ "8b4321efdce16568214f477bae87b1107b0d51f816420467886df59c1a3e3108": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "March 2, 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6"
+     }
+    ]
+   }
+  ]
+ },
+ "8c96ba49c6ef676d8c6078a23f84f8bcb71a065f189bb1e828c9b4281e18678a": {
+  "documents": [
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "signed",
+      "text": "11 March 2026"
+     }
+    ]
+   }
+  ]
+ },
+ "8d9729f0d4cc04b45df2544e040df9793e6e6bb112e89af0f61e10939eac5d18": {
+  "documents": [
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "date",
+      "text": "04/03/2026"
+     }
+    ]
+   }
+  ]
+ },
+ "90dab9726f8affc0de645b2aab4c48c507c13b6190827fa0352212b21ecc934f": {
+  "documents": [
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "date",
+      "text": "11.03.2026"
+     }
+    ]
+   }
+  ]
+ },
+ "947975442f8f137d0eaff4d80641492f9d3ef0e47ff37840ac99a17bdf0cde7d": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "J. Smith & Co."
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "9cb995aeb262a9499d6aae04d191952fd3b94d7a10a0f0e77fee1840d8ce5316": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "9f6f3afbf5856f41af19f01f26c3d65604fcc0137ac3562db95ab536bb6822e9": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   }
+  ]
+ },
+ "9fe896ef65e2afd5177f8731f0620b3775f00091bca83a12219cdbe503bbd027": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 boxes"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 boxes"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 boxes"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 boxes"
+     },
+     {
+      "name": "damaged",
+      "text": "4 boxes"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6"
+     }
+    ]
+   }
+  ]
+ },
+ "a436b3fc042a9d1e43d09e5bb679973d6e19fa8acf23e3278c3b8bf7d6fe59c6": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   }
+  ]
+ },
+ "b5081ee4b9a4dba820af526cbce97c3453f22a58a9bd8613f4a2dd5a14c51626": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "fifty (50) cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "b9fde2f1d85f3694a3168360650172327a113377fc652dc6ea48e5a9c9dd3e43": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "ba71141fee996bee54541bee7973000860942521f44e341fecbbefc3c65d2fa7": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "quantity",
+      "text": "50 crates"
+     }
+    ]
+   }
+  ]
+ },
+ "bbf80e73d6bdd6a282557e784b9456c418855a70bf3ddd78faebeab8bb0f7cfa": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "date",
+      "text": "2nd March 2026"
+     }
+    ]
+   }
+  ]
+ },
+ "c0c03fd102c7c3d2da11ed1f2ae740c91d5570af8ffd5c024e97c037e8eaccb8": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "c7842b17c395ae4ede476755c78d61b7341f3393dffef54f7a82f4503a79358a": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "cb0e4cd1a86e7dffa26fab6bc99cfbc58d5d3649ccfceb3af06e73daf4f6f190": {
+  "documents": [
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "good",
+      "text": "46 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     }
+    ]
+   }
+  ]
+ },
+ "d6bd011fb43d0b7ef5d4214e239f150e1d6aabd76f436c731c19eea785229e3b": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "d732b5d99aa09e3c6b41bdcde3c6ce2154964ca4e03dffde912f7ef34d230345": {
+  "documents": [
+   {
+    "doc_id": "BOL-7788",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "GL-7788"
+     },
+     {
+      "name": "shipper",
+      "text": "Nordic Glassworks"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "30 cartons"
+     },
+     {
+      "name": "date",
+      "text": "5 April 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-7788",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "GL-7788"
+     },
+     {
+      "name": "quantity",
+      "text": "30 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$9,500"
+     },
+     {
+      "name": "date",
+      "text": "4 April 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-7788",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "GL-7788"
+     },
+     {
+      "name": "quantity",
+      "text": "30 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "600 kg"
+     },
+     {
+      "name": "date",
+      "text": "4 April 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-7788",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "GL-7788"
+     },
+     {
+      "name": "date",
+      "text": "14 April 2026"
+     },
+     {
+      "name": "good",
+      "text": "25 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "2 cartons"
+     },
+     {
+      "name": "lost",
+      "text": "3 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-7788",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "GL-7788"
+     },
+     {
+      "name": "date",
+      "text": "15 April 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-7788",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "GL-7788"
+     },
+     {
+      "name": "date",
+      "text": "15 April 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "d76f65afa79b2e93ae83695806644329f401b3cf249f158ce260111ec9c6cc37": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "dec0e1e7b851b09bbff8223d48db97d5773518c2bf8b648d349abdb98e9c078a": {
+  "documents": [
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "value",
+      "text": "USD 12,000"
+     }
+    ]
+   }
+  ]
+ },
+ "ded51431506c135b5c20934ccc2944bdd35e6882a9ee008332da45f900914307": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Soci&eacute;t&eacute; G&eacute;n&eacute;rale d'Export"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "e12ab3a0dd9fa697547e993df9acf25701e15d9fa0e9de785e8d4fa75c64fff1": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2nd March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co"
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd"
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "e82c917bcb90c33f71dac6d286267487ef9cdd40ac242bd75ce2defdda591e82": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     }
+    ]
+   }
+  ]
+ },
+ "ecaef25970ab346c8b6e210a24d9196664391c3c23e218e580d6d42abca8713d": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "ed1d4406578e4a03ee73f8407e209cb0d454179f3cb0de28cec3ee0ab44ef632": {
+  "documents": [
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     }
+    ]
+   }
+  ]
+ },
+ "edaf8ca1b9f2fc4bd136b011f348a32c8e0428e7c0e5081074852b90b69c9983": {
+  "documents": [
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6"
+     }
+    ]
+   }
+  ]
+ },
+ "f7b6d948a07fa4e88cb06cd35eb2254fdad00e5cc73a3662493c4bcdd92f4003": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "f81f927c8ea1467a80d21887d1dcd0e6906f8049e6a1cd0c8858346d3f1c4b3a": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "quantity",
+      "text": "50 ctns"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "quantity",
+      "text": "50 ctns"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "quantity",
+      "text": "50 ctns"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "good",
+      "text": "46 ctns"
+     },
+     {
+      "name": "damaged",
+      "text": "4 ctns"
+     }
+    ]
+   }
+  ]
+ },
+ "facf4c4af410d69e698d22044a5430b1df3a85523583d4f90b5c442043a58c61": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 ctns"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 ctns"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 ctns"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 ctns in good condition"
+     },
+     {
+      "name": "damaged",
+      "text": "4 ctns damaged on arrival"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ },
+ "ff6f3a21fc971540e06cb72929ce20e272544388c3f1b7eb3d8433ccce8296ae": {
+  "documents": [
+   {
+    "doc_id": "BOL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "shipper",
+      "text": "Acme Exports"
+     },
+     {
+      "name": "consignee",
+      "text": "Harbor Supply Co."
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "date",
+      "text": "2 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "INV-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "value",
+      "text": "$12,000"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "PL-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "quantity",
+      "text": "50 cartons"
+     },
+     {
+      "name": "weight",
+      "text": "1,250 kg"
+     },
+     {
+      "name": "date",
+      "text": "1 March 2026"
+     }
+    ]
+   },
+   {
+    "doc_id": "POD-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "11 March 2026"
+     },
+     {
+      "name": "good",
+      "text": "46 cartons"
+     },
+     {
+      "name": "damaged",
+      "text": "4 cartons"
+     },
+     {
+      "name": "signed",
+      "text": "Harbor Supply Co."
+     }
+    ]
+   },
+   {
+    "doc_id": "SVY-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "surveyor",
+      "text": "Coastal Surveys Ltd."
+     }
+    ]
+   },
+   {
+    "doc_id": "PHOTO-4471",
+    "fields": [
+     {
+      "name": "shipment_id",
+      "text": "BL-4471"
+     },
+     {
+      "name": "date",
+      "text": "12 March 2026"
+     },
+     {
+      "name": "photo_count",
+      "text": "6 photos"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -4,7 +4,7 @@ import operator
 from functools import lru_cache
 from typing import TypedDict, Annotated
 import time
-import tools, memory, llm, security, observability
+import tools, memory, llm, security, observability, ai_reader
 from observability import METRICS, log_event
 try:
     from langgraph.graph import StateGraph, END
@@ -18,8 +18,10 @@ class State(TypedDict, total=False):
     completeness: list; findings: list; recon: dict; timeline: list
     questions: list; packet: dict; summary: str; guardrail_hits: list
     security_notices: list; input_error: str; summary_withheld: str
+    ai_reader: dict                                # what the AI reader filled, rejected or skipped
     reviewed: list; confirmed: list; confirmed_mismatches: list    # coordinator decisions (keys from security.content_key)
     outcome: str                                   # response_only | asked_user | packet_ready
+    want_summary: bool                             # False for desk rows: status only, no LLM summary call
     trace: Annotated[list, operator.add]           # ReAct-style Thought / Action / Observation log
     spans: Annotated[list, operator.add]           # per-step timings (observability)
 
@@ -44,8 +46,15 @@ def ingest(s):
 
 def extract(s):
     for d in s["docs"]: d["fields"] = tools.extract_fields(d)
-    return {"docs": s["docs"], **T("Pull key fields from each document.", "extract_fields()",
-            "; ".join(f"{d['doc_id']}: {len(d['fields'])} fields" for d in s["docs"]))}
+    rep = ai_reader.read(s["docs"], s.get("security_notices", []))     # Gemini reads what the rules missed; code verifies it
+    ai = f"AI reader {rep['status']}"
+    if rep["filled"]: ai += ": filled " + ", ".join(f"{x['doc_id']}.{x['field']}" for x in rep["filled"])
+    if rep["rejected"]: ai += "; rejected " + ", ".join(f"{x['doc_id']}.{x['field']} ({x['reason']})" for x in rep["rejected"])
+    return {"docs": s["docs"], "ai_reader": rep, **T(
+            "Pull key fields with the rules; ask the AI reader only about fields the rules could not read, and keep "
+            "an AI value only if its quoted words are in the document and convert cleanly.",
+            "extract_fields() + ai_reader.read()",
+            "; ".join(f"{d['doc_id']}: {len(d['fields'])} fields" for d in s["docs"]) + " | " + ai)}
 
 def match(s):
     primary, mism = tools.match_shipment(s["docs"])
@@ -91,7 +100,7 @@ def packet(s):
     names = tools.party_names(s["docs"])
     text = " ".join(map(str, [p, s["findings"], s.get("questions", [])]))
     hits = tools.guardrail_scan(text, names)
-    summ = llm.narrative_summary(p, s["findings"], s.get("questions", [])) if not hits else None
+    summ = llm.narrative_summary(p, s["findings"], s.get("questions", [])) if not hits and s.get("want_summary", True) else None
     withheld = llm.check_summary(summ, p["guidance_cited"], names) if summ else ""   # output filter on the LLM text
     return {"packet": p, "guardrail_hits": hits, "summary": "" if withheld else (summ or ""), "summary_withheld": withheld,
             "outcome": "packet_ready", **T(
@@ -149,10 +158,11 @@ def _build_langgraph():                       # compiled once, reused for every 
     for a, (fn, mp) in CONDITIONAL.items(): g.add_conditional_edges(a, fn, mp)
     return g.compile()
 
-def run(raw_text, insurer_id=None, profile=None, reviewed=(), confirmed=()):
+def run(raw_text, insurer_id=None, profile=None, reviewed=(), confirmed=(), summary=True):
     """reviewed / confirmed: keys of security notices a coordinator marked as reviewed and of shipment-ID mismatches
     they confirmed. Both come from explicit button clicks in the UI and are written to the audit log there."""
-    state = {"raw_text": raw_text, "trace": [], "spans": [], "reviewed": list(reviewed), "confirmed": list(confirmed)}
+    state = {"raw_text": raw_text, "trace": [], "spans": [], "reviewed": list(reviewed), "confirmed": list(confirmed),
+             "want_summary": summary}
     if insurer_id: state["insurer_id"] = insurer_id
     if profile is not None: state["profile"] = profile
     trace_id, t = observability.start_trace(), time.perf_counter()

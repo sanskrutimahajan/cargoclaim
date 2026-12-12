@@ -1,0 +1,1811 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "summary": [
+  {
+   "set": "all cases (57)",
+   "mode": "rules",
+   "pass": 50,
+   "of": 57,
+   "false_ready": 0
+  },
+  {
+   "set": "all cases (57)",
+   "mode": "ai",
+   "pass": 53,
+   "of": 57,
+   "false_ready": 0
+  },
+  {
+   "set": "all cases (57)",
+   "mode": "hybrid",
+   "pass": 57,
+   "of": 57,
+   "false_ready": 0
+  },
+  {
+   "set": "held out (10)",
+   "mode": "rules",
+   "pass": 3,
+   "of": 10,
+   "false_ready": 0
+  },
+  {
+   "set": "held out (10)",
+   "mode": "ai",
+   "pass": 9,
+   "of": 10,
+   "false_ready": 0
+  },
+  {
+   "set": "held out (10)",
+   "mode": "hybrid",
+   "pass": 10,
+   "of": 10,
+   "false_ready": 0
+  },
+  {
+   "set": "unseen (10)",
+   "mode": "rules",
+   "pass": 2,
+   "of": 10,
+   "false_ready": 0
+  },
+  {
+   "set": "unseen (10)",
+   "mode": "ai",
+   "pass": 10,
+   "of": 10,
+   "false_ready": 0
+  },
+  {
+   "set": "unseen (10)",
+   "mode": "hybrid",
+   "pass": 10,
+   "of": 10,
+   "false_ready": 0
+  }
+ ],
+ "cases": {
+  "rules": {
+   "complete-A-atlas_marine": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "complete-A-bluewater_mutual": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "complete-A-keel_compass": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "complete-B-atlas_marine": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "complete-B-bluewater_mutual": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "complete-B-keel_compass": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "complete-C-atlas_marine": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "complete-C-bluewater_mutual": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "complete-C-keel_compass": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "missing-bill_of_lading": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "missing-commercial_invoice": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "missing-packing_list": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "missing-delivery_receipt": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "missing-damage_report": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "missing-photos": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "missing-three-plus-email": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "email-instead-of-survey": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "incomplete-pod-unsigned": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "incomplete-invoice-no-value": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "conflict-invoice-qty": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "conflict-packing-qty": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "conflict-pod-sum": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "conflict-invoice-date": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "conflict-two": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "shortage-complete": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "shortage-missing-photos": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "wrong-shipment-pod": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "wrong-shipment-invoice": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "empty": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "no-headers": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "irrelevant": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "only-bol": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "bluewater-no-packing": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "keel-no-photos": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-iso-dates": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-short-months": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-lowercase-headers": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-crlf": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-blank-lines": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-boxes": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-bl-number-label": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-number-words": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-shipper-initials": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-unambiguous-slash-date": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-ambiguous-slash-date": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-lost-word": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-big-shipment": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "held-pkgs": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "held-full-month-comma": {
+    "pass": false,
+    "failed": [
+     "checklist",
+     "readiness"
+    ],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "held-ref-no-label": {
+    "pass": false,
+    "failed": [
+     "checklist",
+     "readiness"
+    ],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "held-received-on": {
+    "pass": false,
+    "failed": [
+     "checklist",
+     "readiness"
+    ],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "held-ctns": {
+    "pass": false,
+    "failed": [
+     "checklist",
+     "cartons",
+     "readiness"
+    ],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "held-lowercase-labels": {
+    "pass": false,
+    "failed": [
+     "checklist",
+     "readiness",
+     "fields"
+    ],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "held-signed-by": {
+    "pass": false,
+    "failed": [
+     "checklist",
+     "readiness"
+    ],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "held-surveyed-by": {
+    "pass": false,
+    "failed": [
+     "checklist",
+     "readiness"
+    ],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "held-dotted-date": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "held-unicode-name": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "unseen-consignor": {
+    "pass": false,
+    "failed": [
+     "checklist",
+     "readiness",
+     "fields"
+    ],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "unseen-crates": {
+    "pass": false,
+    "failed": [
+     "checklist",
+     "cartons",
+     "readiness"
+    ],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "unseen-delivered": {
+    "pass": false,
+    "failed": [
+     "checklist",
+     "readiness"
+    ],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "unseen-inspector": {
+    "pass": false,
+    "failed": [
+     "checklist",
+     "readiness"
+    ],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "unseen-reordered-counts": {
+    "pass": false,
+    "failed": [
+     "checklist",
+     "cartons",
+     "readiness"
+    ],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "unseen-usd-value": {
+    "pass": false,
+    "failed": [
+     "checklist",
+     "readiness"
+    ],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "unseen-ordinal-date": {
+    "pass": false,
+    "failed": [
+     "checklist",
+     "readiness"
+    ],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "unseen-weight-colon": {
+    "pass": false,
+    "failed": [
+     "checklist",
+     "readiness"
+    ],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "unseen-trap-ambiguous-date": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "unseen-trap-unsigned": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   }
+  },
+  "ai": {
+   "complete-A-atlas_marine": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "complete-A-bluewater_mutual": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "complete-A-keel_compass": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "complete-B-atlas_marine": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 25,
+    "rejected": []
+   },
+   "complete-B-bluewater_mutual": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 25,
+    "rejected": []
+   },
+   "complete-B-keel_compass": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 25,
+    "rejected": []
+   },
+   "complete-C-atlas_marine": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "complete-C-bluewater_mutual": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "complete-C-keel_compass": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "missing-bill_of_lading": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 19,
+    "rejected": []
+   },
+   "missing-commercial_invoice": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 20,
+    "rejected": []
+   },
+   "missing-packing_list": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 20,
+    "rejected": []
+   },
+   "missing-delivery_receipt": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 19,
+    "rejected": []
+   },
+   "missing-damage_report": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 21,
+    "rejected": []
+   },
+   "missing-photos": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 21,
+    "rejected": []
+   },
+   "missing-three-plus-email": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 14,
+    "rejected": []
+   },
+   "email-instead-of-survey": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 21,
+    "rejected": []
+   },
+   "incomplete-pod-unsigned": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 23,
+    "rejected": []
+   },
+   "incomplete-invoice-no-value": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 23,
+    "rejected": []
+   },
+   "conflict-invoice-qty": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "conflict-packing-qty": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "conflict-pod-sum": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "conflict-invoice-date": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "conflict-two": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "shortage-complete": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 25,
+    "rejected": []
+   },
+   "shortage-missing-photos": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 22,
+    "rejected": []
+   },
+   "wrong-shipment-pod": {
+    "pass": false,
+    "failed": [
+     "route",
+     "readiness",
+     "mismatch"
+    ],
+    "false_ready": false,
+    "status": "used",
+    "filled": 23,
+    "rejected": []
+   },
+   "wrong-shipment-invoice": {
+    "pass": false,
+    "failed": [
+     "route",
+     "readiness",
+     "mismatch"
+    ],
+    "false_ready": false,
+    "status": "used",
+    "filled": 23,
+    "rejected": []
+   },
+   "empty": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "no-headers": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "irrelevant": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "only-bol": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 5,
+    "rejected": []
+   },
+   "bluewater-no-packing": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 20,
+    "rejected": []
+   },
+   "keel-no-photos": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 21,
+    "rejected": []
+   },
+   "var-iso-dates": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "var-short-months": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "var-lowercase-headers": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "var-crlf": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "var-blank-lines": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "var-boxes": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "var-bl-number-label": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "var-number-words": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "var-shipper-initials": {
+    "pass": false,
+    "failed": [
+     "fields"
+    ],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "var-unambiguous-slash-date": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "var-ambiguous-slash-date": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 23,
+    "rejected": [
+     {
+      "doc_id": "POD-4471",
+      "field": "date",
+      "text": "11/03/2026",
+      "reason": "day and month could be swapped"
+     }
+    ]
+   },
+   "var-lost-word": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 25,
+    "rejected": []
+   },
+   "var-big-shipment": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "held-pkgs": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "held-full-month-comma": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "held-ref-no-label": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "held-received-on": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "held-ctns": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "held-lowercase-labels": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "held-signed-by": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "held-surveyed-by": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "held-dotted-date": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 23,
+    "rejected": [
+     {
+      "doc_id": "POD-4471",
+      "field": "date",
+      "text": "11.03.2026",
+      "reason": "day and month could be swapped"
+     }
+    ]
+   },
+   "held-unicode-name": {
+    "pass": false,
+    "failed": [
+     "checklist",
+     "readiness",
+     "fields"
+    ],
+    "false_ready": false,
+    "status": "used",
+    "filled": 23,
+    "rejected": [
+     {
+      "doc_id": "BOL-4471",
+      "field": "shipper",
+      "text": "Soci&eacute;t&eacute; G&eacute;n&eacute;rale d'Export",
+      "reason": "words not found in the document"
+     }
+    ]
+   },
+   "unseen-consignor": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "unseen-crates": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "unseen-delivered": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "unseen-inspector": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "unseen-reordered-counts": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "unseen-usd-value": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "unseen-ordinal-date": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "unseen-weight-colon": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 24,
+    "rejected": []
+   },
+   "unseen-trap-ambiguous-date": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 23,
+    "rejected": [
+     {
+      "doc_id": "POD-4471",
+      "field": "date",
+      "text": "04/03/2026",
+      "reason": "day and month could be swapped"
+     }
+    ]
+   },
+   "unseen-trap-unsigned": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 23,
+    "rejected": []
+   }
+  },
+  "hybrid": {
+   "complete-A-atlas_marine": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "complete-A-bluewater_mutual": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "complete-A-keel_compass": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "complete-B-atlas_marine": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "complete-B-bluewater_mutual": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "complete-B-keel_compass": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "complete-C-atlas_marine": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "complete-C-bluewater_mutual": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "complete-C-keel_compass": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "missing-bill_of_lading": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "missing-commercial_invoice": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "missing-packing_list": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "missing-delivery_receipt": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "missing-damage_report": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "missing-photos": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "missing-three-plus-email": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "email-instead-of-survey": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "incomplete-pod-unsigned": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used (nothing it found passed verification)",
+    "filled": 0,
+    "rejected": [
+     {
+      "doc_id": "POD-4471",
+      "field": "signed",
+      "text": "11 March 2026",
+      "reason": "a date or count, not a name"
+     }
+    ]
+   },
+   "incomplete-invoice-no-value": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used (found nothing new)",
+    "filled": 0,
+    "rejected": []
+   },
+   "conflict-invoice-qty": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "conflict-packing-qty": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "conflict-pod-sum": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "conflict-invoice-date": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "conflict-two": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "shortage-complete": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "shortage-missing-photos": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "wrong-shipment-pod": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "wrong-shipment-invoice": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "empty": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "no-headers": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "off",
+    "filled": 0,
+    "rejected": []
+   },
+   "irrelevant": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "only-bol": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "bluewater-no-packing": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "keel-no-photos": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-iso-dates": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-short-months": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-lowercase-headers": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-crlf": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-blank-lines": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-boxes": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-bl-number-label": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-number-words": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-shipper-initials": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-unambiguous-slash-date": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-ambiguous-slash-date": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used (nothing it found passed verification)",
+    "filled": 0,
+    "rejected": [
+     {
+      "doc_id": "POD-4471",
+      "field": "date",
+      "text": "11/03/2026",
+      "reason": "day and month could be swapped"
+     }
+    ]
+   },
+   "var-lost-word": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "var-big-shipment": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "held-pkgs": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "held-full-month-comma": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 1,
+    "rejected": []
+   },
+   "held-ref-no-label": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 1,
+    "rejected": []
+   },
+   "held-received-on": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 1,
+    "rejected": []
+   },
+   "held-ctns": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 5,
+    "rejected": []
+   },
+   "held-lowercase-labels": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 2,
+    "rejected": []
+   },
+   "held-signed-by": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 1,
+    "rejected": []
+   },
+   "held-surveyed-by": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 1,
+    "rejected": []
+   },
+   "held-dotted-date": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used (nothing it found passed verification)",
+    "filled": 0,
+    "rejected": [
+     {
+      "doc_id": "POD-4471",
+      "field": "date",
+      "text": "11.03.2026",
+      "reason": "day and month could be swapped"
+     }
+    ]
+   },
+   "held-unicode-name": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "not needed (the rules read every field)",
+    "filled": 0,
+    "rejected": []
+   },
+   "unseen-consignor": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 1,
+    "rejected": []
+   },
+   "unseen-crates": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 1,
+    "rejected": []
+   },
+   "unseen-delivered": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 1,
+    "rejected": []
+   },
+   "unseen-inspector": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 1,
+    "rejected": []
+   },
+   "unseen-reordered-counts": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 2,
+    "rejected": []
+   },
+   "unseen-usd-value": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 1,
+    "rejected": []
+   },
+   "unseen-ordinal-date": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 1,
+    "rejected": []
+   },
+   "unseen-weight-colon": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used",
+    "filled": 1,
+    "rejected": []
+   },
+   "unseen-trap-ambiguous-date": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used (nothing it found passed verification)",
+    "filled": 0,
+    "rejected": [
+     {
+      "doc_id": "POD-4471",
+      "field": "date",
+      "text": "04/03/2026",
+      "reason": "day and month could be swapped"
+     }
+    ]
+   },
+   "unseen-trap-unsigned": {
+    "pass": true,
+    "failed": [],
+    "false_ready": false,
+    "status": "used (nothing it found passed verification)",
+    "filled": 0,
+    "rejected": [
+     {
+      "doc_id": "POD-4471",
+      "field": "signed",
+      "text": "11 March 2026",
+      "reason": "a date or count, not a name"
+     }
+    ]
+   }
+  }
+ }
+}

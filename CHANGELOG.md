@@ -1,6 +1,14 @@
 # Changelog
 Every release records what changed in the prompt, rules (knowledge base) and code, and which tests gated it.
 
+## 1.1.0
+AI features (Gemini, optional, all off without `GOOGLE_API_KEY`). Gated by 211 tests; eval 50/57 rules only with zero false "ready"; rules versus AI comparison recorded.
+- **AI reader** (`ai_reader.py`): Gemini reads fields the rules missed and must quote the document; code verifies and converts every value. Rules + AI pass 57/57, held out 10/10, unseen 10/10, zero false "ready". The first live run found the model filling a signature with a date; name fields now refuse dates and counts.
+- **Desk assistant** (`assistant.py`): round button at the bottom right of every page; Gemini answers questions by calling three read-only lookup tools; never sees document text; guardrail on the answer; rate limits reported as busy.
+- New unseen evaluation set (`eval/cases_unseen.json`) and comparison script (`eval/compare_readers.py`) with recorded answers for offline replay.
+- UI: AI ON/OFF marker in the rail, "AI reader" tab on each claim, comparison table on Reports, new sample claim FF-9120.
+- Desk rows no longer call the summary model (status only), to save quota. Default model `gemini-3.5-flash-lite` (2.0 and 2.5 Flash are retired for new keys); the API key travels in a header.
+
 ## 1.0.1
 Code only (prompt and knowledge base unchanged). Gated by 163 tests, eval 50/57 with zero false "ready", red team 16/16.
 - A date that does not exist (e.g. "31 February 2026") crashed the whole check; it is now asked about, like an ambiguous date.

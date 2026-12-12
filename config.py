@@ -38,3 +38,11 @@ BREAKER_THRESHOLD = _int("CARGOCLAIM_BREAKER_THRESHOLD", 5)            # consecu
 BREAKER_COOLDOWN_S = _float("CARGOCLAIM_BREAKER_COOLDOWN_S", 60)
 PRICE_IN_PER_M = _float("CARGOCLAIM_PRICE_IN_PER_M", 0.0)              # USD per 1M input tokens (set from your provider's price list)
 PRICE_OUT_PER_M = _float("CARGOCLAIM_PRICE_OUT_PER_M", 0.0)
+
+# AI reader (Gemini reads fields the rules could not read; code verifies every value). See ai_reader.py.
+#   rules  : rules only, no model call
+#   hybrid : rules first; the model is asked only about fields the rules missed (default)
+#   ai     : the model reads every formal document; rules are not used for those fields (for the comparison)
+# Without GOOGLE_API_KEY every mode behaves as "rules", so the app and the tests run offline.
+READER_MODE = os.environ.get("CARGOCLAIM_READER", "hybrid").lower()
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")

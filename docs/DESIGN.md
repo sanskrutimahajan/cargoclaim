@@ -105,5 +105,32 @@ Install `langgraph` before the demo so it reads "LangGraph".
 | **Guidance KB** (RAG, `retrieve()`) | `consistency` cites the rule behind each finding; `questions` / `flag_and_ask` cite the clause behind each question | UI "Why we ask" / "Why this matters" captions, `packet.guidance_cited`, LLM prompt |
 | **Long-term memory** (`memory/profile.json`) | `ingest` loads it | `questions` puts this shipper's recurring gaps first; coordinator-confirmed gaps are written back from the UI |
 | **Short-term memory** (graph state + `st.session_state`) | carried between nodes; the bundle persists across UI reruns | "add a document later" re-runs the graph on the larger bundle |
+| **AI reader** (Gemini, optional) | `extract` node, after the rules | only the fields the rules missed, from documents with no unreviewed instruction-like text; every value is verified in code before it enters `docs[].fields` |
 | **LLM prompt** (optional) | `packet` node, only if the guardrail scan is clean | gets the packet, findings and questions (with KB citations) and is told to cite KB ids and never state fault, coverage, or payout |
 | **MCP** | `mcp_server.py` exposes 6 tools, including `search_claim_guidance` (RAG) and `run_claim_check` (full graph) | any MCP client |
+
+## 6. Decision record: the AI reader (rules first, model second, code verifies)
+
+**Context.** The A1 proposal argued that reading messy, varied documents is what a language model does well, and promised a rules versus ML comparison on it. The rule-based extractor is exact on the formats it knows but fails on new wording: on 10 cases reworded after it was finished, it passed only the 2 trap cases where "not ready" is the right answer.
+
+**Decision.** `ai_reader.py` adds a reading step inside `extract`. The rules run first. Gemini is asked only about the fields the rules missed, in one call per claim, with a JSON response schema. For each field it must quote the exact words from the document. Code then accepts a value only if (1) the quoted words appear in that document, (2) code can convert them (one number; a date with a month name, or a numeric date whose day and month cannot be swapped; a shipment number pattern; a name), and (3) they contain no instruction-like text. Accepted values are marked `field_sources = ai` and shown with the quoted words in the UI.
+
+**Alternatives considered.**
+* *Model reads everything and decides readiness.* Rejected: an invented value could make a claim look ready, which is the one unsafe error. The model also cannot be trusted with arithmetic or deadlines.
+* *Model returns converted values (ISO dates, integers).* Rejected: a value that is not in the text cannot be checked. Quoting, then converting in code, makes every value traceable to the page.
+* *More regular expressions.* Each new wording needs a new pattern, and the held-out results show the gap stays open.
+* *A trained classifier or NER model.* No labelled real claims exist to train it on.
+
+**Consequences.** Readiness, conflicts, deadlines and guardrails are unchanged and stay in code. Without a key, or when the model fails, the result is exactly the rules result (a circuit breaker and retries guard the call). The model sees only documents that need it, never a flagged one. Claim text is sent to Google when the reader runs, so production use needs a paid tier with data use terms the insurer accepts. The comparison is reproducible offline from recorded answers (`eval/compare_readers.py`).
+
+**Result.** On the 57 evaluation cases the rules pass 50, the model alone 53 and the combination 57; on held out wording 3, 9 and 10 of 10; on unseen wording 2, 10 and 10 of 10. No mode marks a claim ready wrongly after one fix: the first live run showed the model placing a delivery date in the signature field of two unsigned receipts, which the name check accepted. Name fields now refuse dates and counts. The model alone also missed two shipment ID mismatches the rules catch, which is why the app uses the combination.
+
+## 7. Decision record: the desk assistant (function calling over read only tools)
+
+**Context.** Coordinators ask simple questions all day ("what is the status of FF-9120?", "what is due this week?"). The answers already exist in the check results.
+
+**Decision.** A round button in the bottom right corner of every page opens a chat panel. Gemini answers by calling three read only Python functions over the desk's check results (`find_claims`, `get_claim_details`, `list_claims`), for at most four rounds per question. Days left are computed in code and passed in. The answer passes the same fault, coverage and payment guardrail as the rest of the product, and the claims it looked at are shown as its sources.
+
+**Alternatives considered.** *Give the model the documents and let it answer:* it could be instructed by text inside a customer document, and it would recompute what the checks already decided. *A fixed set of canned questions:* no language model needed, but it cannot handle how people actually phrase questions. *Retrieval over documents:* adds an index and still risks answers that disagree with the checks.
+
+**Consequences.** The model never sees document text, cannot change anything, and cannot disagree with the checks because the checks are its only source. A shipment number shared by several claims is answered for each one rather than guessed. On the free tier a burst of questions hits the rate limit; the assistant then says it is busy, without tripping its circuit breaker.
