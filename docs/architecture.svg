@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1300" width="1240" height="1300" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3F4A55"/>
+    </marker>
+    <style>
+      .t{font-size:15px;font-weight:700;fill:#1E2A36}
+      .s{font-size:12px;fill:#5B6570}
+      .ct{font-size:13px;font-weight:700;fill:#1F3A5F}
+      .cs{font-size:11px;fill:#5B6570}
+      .hn{font-size:13px;font-weight:700;fill:#FFFFFF}
+      .hl{font-size:13px;font-weight:700;letter-spacing:1.2px;fill:#1E2A36}
+      .hd{font-size:12px;fill:#6B7480}
+      .box{fill:#FFFFFF;stroke:#C9CFD6;stroke-width:1.3}
+      .ln{stroke:#3F4A55;stroke-width:1.6;fill:none}
+      .pill{font-size:14px;font-weight:700;fill:#FFFFFF}
+    </style>
+  </defs>
+  <rect width="1240" height="1300" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="620" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2A36">CargoClaim system architecture</text>
+  <text x="620" y="70" text-anchor="middle" class="hd">Read from top to bottom: claim documents enter at section 1 and leave as a claim packet after section 5.</text>
+
+  <!-- START -->
+  <rect x="460" y="88" width="320" height="38" rx="19" fill="#2E7D32"/>
+  <text x="620" y="112" text-anchor="middle" class="pill">START  ·  claim documents arrive</text>
+  <line x1="620" y1="126" x2="620" y2="148" class="ln" marker-end="url(#a)"/>
+
+  <!-- 1 CLIENTS -->
+  <rect x="40" y="150" width="1160" height="122" rx="14" fill="#FAFBFC" stroke="#9AA5B1" stroke-width="1.5"/>
+  <circle cx="70" cy="174" r="13" fill="#1F3A5F"/><text x="70" y="179" text-anchor="middle" class="hn">1</text>
+  <text x="92" y="179" class="hl">CLIENTS</text><text x="180" y="179" class="hd">who sends a claim to be checked</text>
+  <rect x="80" y="196" width="340" height="60" rx="10" class="box"/>
+  <text x="250" y="221" text-anchor="middle" class="t">Claims coordinator</text>
+  <text x="250" y="241" text-anchor="middle" class="s">web browser</text>
+  <rect x="450" y="196" width="340" height="60" rx="10" class="box"/>
+  <text x="620" y="221" text-anchor="middle" class="t">Internal systems</text>
+  <text x="620" y="241" text-anchor="middle" class="s">HTTPS with an API key</text>
+  <rect x="820" y="196" width="340" height="60" rx="10" class="box"/>
+  <text x="990" y="221" text-anchor="middle" class="t">AI agents</text>
+  <text x="990" y="241" text-anchor="middle" class="s">any Model Context Protocol client</text>
+
+
+  <!-- 2 INTERFACES -->
+  <rect x="40" y="296" width="1160" height="146" rx="14" fill="#F3F6FA" stroke="#1F3A5F" stroke-width="1.5"/>
+  <circle cx="70" cy="320" r="13" fill="#1F3A5F"/><text x="70" y="325" text-anchor="middle" class="hn">2</text>
+  <text x="92" y="325" class="hl">INTERFACES</text><text x="210" y="325" class="hd">three entry points, one shared workflow</text>
+  <rect x="80" y="344" width="340" height="80" rx="10" class="box"/>
+  <text x="250" y="370" text-anchor="middle" class="t">Streamlit claims console</text>
+  <text x="250" y="390" text-anchor="middle" class="s">app.py, ui.py  ·  port 8501</text>
+  <text x="250" y="408" text-anchor="middle" class="s">human review actions live here</text>
+  <rect x="450" y="344" width="340" height="80" rx="10" class="box"/>
+  <text x="620" y="370" text-anchor="middle" class="t">REST API</text>
+  <text x="620" y="390" text-anchor="middle" class="s">Flask on gunicorn  ·  port 8000</text>
+  <text x="620" y="408" text-anchor="middle" class="s">auth, rate limit, cache, /metrics</text>
+  <rect x="820" y="344" width="340" height="80" rx="10" class="box"/>
+  <text x="990" y="370" text-anchor="middle" class="t">MCP server</text>
+  <text x="990" y="390" text-anchor="middle" class="s">FastMCP  ·  6 read only tools</text>
+  <text x="990" y="408" text-anchor="middle" class="s">same workflow, agent friendly</text>
+
+
+  <!-- 3 INPUT SECURITY -->
+  <rect x="40" y="466" width="1160" height="112" rx="14" fill="#FFF7EC" stroke="#D9822B" stroke-width="1.5"/>
+  <circle cx="70" cy="490" r="13" fill="#D9822B"/><text x="70" y="495" text-anchor="middle" class="hn">3</text>
+  <text x="92" y="495" class="hl">INPUT SECURITY</text><text x="250" y="495" class="hd">security.py  ·  every request passes here before it is parsed</text>
+  <rect x="80" y="516" width="1080" height="46" rx="10" class="box"/>
+  <text x="620" y="544" text-anchor="middle" class="s">Unicode NFKC normalization  ·  size limits (200k characters, 40 documents, 400 KB body)  ·  prompt injection scan; flagged text is treated as data, never as an instruction</text>
+
+
+  <!-- 4 WORKFLOW CORE -->
+  <rect x="40" y="602" width="1160" height="300" rx="14" fill="#EEF3F8" stroke="#1F3A5F" stroke-width="2"/>
+  <circle cx="70" cy="626" r="13" fill="#1F3A5F"/><text x="70" y="631" text-anchor="middle" class="hn">4</text>
+  <text x="92" y="631" class="hl">WORKFLOW CORE</text><text x="246" y="631" class="hd">LangGraph state graph (graph.py, tools.py) and the services it reads from</text>
+
+  <rect x="80" y="658" width="740" height="226" rx="12" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.5"/>
+  <text x="450" y="684" text-anchor="middle" class="t">Claim check pipeline</text>
+  <rect x="104" y="700" width="156" height="50" rx="8" fill="#F3F6FA" stroke="#9FB3C8"/>
+  <text x="182" y="722" text-anchor="middle" class="ct">1  Ingest</text>
+  <text x="182" y="739" text-anchor="middle" class="cs">parse, load memory</text>
+  <rect x="284" y="700" width="156" height="50" rx="8" fill="#F3F6FA" stroke="#9FB3C8"/>
+  <text x="362" y="722" text-anchor="middle" class="ct">2  Extract</text>
+  <text x="362" y="739" text-anchor="middle" class="cs">IDs, dates, counts</text>
+  <rect x="464" y="700" width="156" height="50" rx="8" fill="#F3F6FA" stroke="#9FB3C8"/>
+  <text x="542" y="722" text-anchor="middle" class="ct">3  Match</text>
+  <text x="542" y="739" text-anchor="middle" class="cs">same shipment?</text>
+  <rect x="644" y="700" width="156" height="50" rx="8" fill="#F3F6FA" stroke="#9FB3C8"/>
+  <text x="722" y="722" text-anchor="middle" class="ct">4  Completeness</text>
+  <text x="722" y="739" text-anchor="middle" class="cs">insurer checklist</text>
+  <rect x="104" y="780" width="156" height="50" rx="8" fill="#F3F6FA" stroke="#9FB3C8"/>
+  <text x="182" y="802" text-anchor="middle" class="ct">5  Consistency</text>
+  <text x="182" y="819" text-anchor="middle" class="cs">cross document checks</text>
+  <rect x="284" y="780" width="156" height="50" rx="8" fill="#F3F6FA" stroke="#9FB3C8"/>
+  <text x="362" y="802" text-anchor="middle" class="ct">6  Timeline</text>
+  <text x="362" y="819" text-anchor="middle" class="cs">events, notice deadline</text>
+  <rect x="464" y="780" width="156" height="50" rx="8" fill="#F3F6FA" stroke="#9FB3C8"/>
+  <text x="542" y="802" text-anchor="middle" class="ct">7  Questions</text>
+  <text x="542" y="819" text-anchor="middle" class="cs">cited customer requests</text>
+  <rect x="644" y="780" width="156" height="50" rx="8" fill="#F3F6FA" stroke="#9FB3C8"/>
+  <text x="722" y="802" text-anchor="middle" class="ct">8  Packet</text>
+  <text x="722" y="819" text-anchor="middle" class="cs">readiness, guardrail scan</text>
+  <line x1="260" y1="725" x2="282" y2="725" class="ln" marker-end="url(#a)"/>
+  <line x1="440" y1="725" x2="462" y2="725" class="ln" marker-end="url(#a)"/>
+  <line x1="620" y1="725" x2="642" y2="725" class="ln" marker-end="url(#a)"/>
+  <path d="M722,750 L722,764 L182,764 L182,778" class="ln" marker-end="url(#a)"/>
+  <line x1="260" y1="805" x2="282" y2="805" class="ln" marker-end="url(#a)"/>
+  <line x1="440" y1="805" x2="462" y2="805" class="ln" marker-end="url(#a)"/>
+  <line x1="620" y1="805" x2="642" y2="805" class="ln" marker-end="url(#a)"/>
+  <text x="450" y="854" text-anchor="middle" class="cs">3 conditional routers: no documents, shipment mismatch, issues found</text>
+  <text x="450" y="872" text-anchor="middle" class="cs">Deterministic rules decide readiness  ·  about 2 ms per claim  ·  every step traced</text>
+
+  <text x="1010" y="672" text-anchor="middle" class="hd">supporting services</text>
+  <rect x="860" y="682" width="300" height="96" rx="10" class="box"/>
+  <text x="1010" y="704" text-anchor="middle" class="t">Knowledge base  (data/)</text>
+  <text x="1010" y="724" text-anchor="middle" class="s">3 insurer checklists, exact lookup</text>
+  <text x="1010" y="742" text-anchor="middle" class="s">Guidance KB, 11 clauses, lexical retrieval</text>
+  <text x="1010" y="760" text-anchor="middle" class="s">Document field standards</text>
+  <rect x="860" y="788" width="300" height="44" rx="10" class="box"/>
+  <text x="1010" y="808" text-anchor="middle" class="t">Shipper memory</text>
+  <text x="1010" y="824" text-anchor="middle" class="cs">recurring gaps, confirmed by a person</text>
+  <rect x="860" y="842" width="300" height="44" rx="10" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="1010" y="862" text-anchor="middle" class="t">Gemini  (optional)</text>
+  <text x="1010" y="878" text-anchor="middle" class="cs">summary only  ·  timeout, retries, breaker</text>
+  <line x1="822" y1="730" x2="858" y2="730" class="ln" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line x1="822" y1="810" x2="858" y2="810" class="ln" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line x1="822" y1="864" x2="858" y2="864" class="ln" stroke-dasharray="5 4" marker-end="url(#a)"/>
+
+
+  <!-- 5 RESULTS AND RECORDS -->
+  <rect x="40" y="926" width="1160" height="150" rx="14" fill="#F1F8F2" stroke="#2E7D32" stroke-width="1.5"/>
+  <circle cx="70" cy="950" r="13" fill="#2E7D32"/><text x="70" y="955" text-anchor="middle" class="hn">5</text>
+  <text x="92" y="955" class="hl">RESULTS AND RECORDS</text><text x="290" y="955" class="hd">what every check produces</text>
+  <rect x="80" y="982" width="340" height="80" rx="10" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="250" y="1006" text-anchor="middle" class="t">Claim packet</text>
+  <text x="250" y="1026" text-anchor="middle" class="s">Ready to file, Waiting on customer or On hold</text>
+  <text x="250" y="1044" text-anchor="middle" class="s">checklist, questions, citations, timeline</text>
+  <rect x="450" y="982" width="340" height="80" rx="10" class="box"/>
+  <text x="620" y="1006" text-anchor="middle" class="t">Audit and feedback logs</text>
+  <text x="620" y="1026" text-anchor="middle" class="s">JSONL records of every run and rating</text>
+  <text x="620" y="1044" text-anchor="middle" class="s">hashes and IDs only, no document text</text>
+  <rect x="820" y="982" width="340" height="80" rx="10" class="box"/>
+  <text x="990" y="1006" text-anchor="middle" class="t">Observability</text>
+  <text x="990" y="1026" text-anchor="middle" class="s">JSON logs with trace IDs, per step spans</text>
+  <text x="990" y="1044" text-anchor="middle" class="s">Prometheus /metrics, health report</text>
+
+  <!-- END -->
+  <path d="M250,1062 L250,1116 L458,1116" class="ln" marker-end="url(#a)"/>
+  <rect x="460" y="1097" width="320" height="38" rx="19" fill="#B23B3B"/>
+  <text x="620" y="1121" text-anchor="middle" class="pill">END  ·  packet returned to the client</text>
+
+  <!-- BUILD AND DEPLOYMENT -->
+  <rect x="40" y="1160" width="1160" height="122" rx="14" fill="#FAFAF7" stroke="#9AA5B1" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="70" y="1186" class="hl">BUILD AND DEPLOYMENT</text><text x="262" y="1186" class="hd">outside the request flow: how the system is tested and shipped</text>
+  <rect x="80" y="1202" width="340" height="62" rx="10" class="box"/>
+  <text x="250" y="1227" text-anchor="middle" class="t">GitHub Actions CI</text>
+  <text x="250" y="1247" text-anchor="middle" class="s">tests, evaluation, safety and speed gates</text>
+  <rect x="450" y="1202" width="340" height="62" rx="10" class="box"/>
+  <text x="620" y="1227" text-anchor="middle" class="t">Container image</text>
+  <text x="620" y="1247" text-anchor="middle" class="s">Docker, Docker Compose, GHCR</text>
+  <rect x="820" y="1202" width="340" height="62" rx="10" class="box"/>
+  <text x="990" y="1227" text-anchor="middle" class="t">Hosting</text>
+  <text x="990" y="1247" text-anchor="middle" class="s">Streamlit Cloud, Render, Cloud Run</text>
+  <line x1="420" y1="1233" x2="448" y2="1233" class="ln" marker-end="url(#a)"/>
+  <line x1="790" y1="1233" x2="818" y2="1233" class="ln" marker-end="url(#a)"/>
+
+  <!-- section to section flow arrows, drawn last so they sit on top -->
+  <line x1="250" y1="272" x2="250" y2="294" class="ln" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="250" y1="442" x2="250" y2="464" class="ln" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="250" y1="902" x2="250" y2="924" class="ln" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="620" y1="272" x2="620" y2="294" class="ln" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="620" y1="442" x2="620" y2="464" class="ln" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="620" y1="902" x2="620" y2="924" class="ln" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="990" y1="272" x2="990" y2="294" class="ln" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="990" y1="442" x2="990" y2="464" class="ln" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="990" y1="902" x2="990" y2="924" class="ln" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="450" y1="578" x2="450" y2="600" class="ln" stroke-width="2" marker-end="url(#a)"/>
+</svg>

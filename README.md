@@ -1,23 +1,257 @@
 # CargoClaim
-Checks and organizes cargo-damage claim evidence. It never decides fault, coverage or payout. All data is synthetic.
 
-## Run it
-Python 3.10+:
+**An auditable claim readiness checker that tells a cargo claims coordinator what is missing, what conflicts and what to ask the customer, before a damage claim is filed with the insurer.**
 
-    python3 -m venv .venv && source .venv/bin/activate
-    pip install -r requirements.txt
-    pytest -q                              # pipeline, red team, eval gate, bias/privacy, coordinator actions, API, resilience
-    streamlit run app.py                   # UI (claims console)
-    flask --app api run                    # REST API on :5000   (production: gunicorn -c deploy/gunicorn.conf.py api:app)
-    python mcp_server.py                   # MCP server (read-only tools)
-    python run_cli.py data/samples/bl4471_incomplete.txt
+[![CI](https://github.com/sanskrutimahajan/cargoclaim/actions/workflows/ci.yml/badge.svg)](https://github.com/sanskrutimahajan/cargoclaim/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.12-3776AB?logo=python&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-state%20graph-1C3C3C)
+![Streamlit](https://img.shields.io/badge/Streamlit-UI-FF4B4B?logo=streamlit&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-REST%20API-000000?logo=flask&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-6%20tools-5A4FCF)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-163%20passing-2E7D32)
 
-Docker: `cp .env.example .env && docker compose up --build` (UI :8501, API :8000).
+When cargo arrives damaged, the receiver files a claim with the cargo insurer. The insurer expects a specific set of documents (bill of lading, commercial invoice, packing list, signed delivery receipt, survey report, photos) and a written notice of loss within a fixed number of days. Claims are routinely sent back because a document is missing, two documents disagree on the carton count, or the notice window was missed. Each round trip adds days and puts the claim at risk.
 
-## Operate it (Assignment 6)
-    python ops/loadtest.py                 # latency + throughput (add --url/--key to test a deployed API)
-    python ops/report.py                   # health report from the audit and feedback logs
-    python eval/run_eval.py --label x      # 57-case evaluation; eval/run_redteam.py: 16 attacks
+CargoClaim reads the claim documents, checks them against the chosen insurer's checklist and against each other, computes the notice deadline, and drafts plain language requests to the customer with a cited reason for each one. Every result is produced by deterministic rules, so the same documents always give the same answer, and every step is traced and logged.
 
-Docs: `docs/DEPLOYMENT.md` (architecture, deploy steps, scaling, MLOps, metrics, observability, improvement loop),
-`docs/EVALUATION_SECURITY.md` (A5), `docs/DESIGN.md` (A4). Optional: set `GOOGLE_API_KEY` for the LLM summary.
+> **Scope.** CargoClaim organizes and checks evidence. It never decides the cause of damage, fault, coverage or payout; those remain decisions for the insurer and the adjuster. All data in this repository is synthetic.
+
+## At a glance
+
+- **Completeness against the right insurer.** Three insurer checklists, each with its own required documents and notice window, selected for each check.
+- **Cross document consistency.** Carton counts, quantities and dates are reconciled across documents; shortages are separated from damage.
+- **Ask, do not guess.** Ambiguous or impossible dates, conflicting counts and documents from another shipment produce a question, never a silent assumption.
+- **Cited customer requests.** Every question carries the guidance clause it is based on, retrieved from a versioned knowledge base.
+- **Human in the loop.** The coordinator confirms or removes suspect documents, reviews flagged text and decides what goes into shipper memory.
+- **Secure by design.** Input normalization, size limits, prompt injection screening and an output guardrail that blocks fault, coverage and payout wording.
+- **Three interfaces, one core.** A Streamlit console for people, a REST API for systems and an MCP server for AI agents, all running the same workflow.
+- **Production practices.** Structured logs with trace IDs, Prometheus metrics, an audit trail without document text, CI quality gates and container deployment.
+
+## Who it is for
+
+| Audience | How they use CargoClaim |
+|---|---|
+| **Claims coordinators** at freight forwarders, importers, customs brokers and logistics providers | Check a claim before filing, send the drafted requests to the customer, and file only when the status reads *Ready to file* |
+| **Claims and operations managers** | See which claims are waiting on customers, which notice deadlines are close, and which shippers repeatedly miss the same documents |
+| **Internal systems** such as a TMS or claims portal | Call the REST API to check a document bundle and store the structured result |
+| **AI agents and assistants** | Use the MCP tools to look up insurer checklists, search guidance or run the full check |
+
+## How a claim is checked
+
+The coordinator uploads or pastes the claim documents, each starting with a title line such as `--- Bill of Lading (BOL-4471) ---`, and picks the insurer the claim is going to. CargoClaim returns one of three statuses:
+
+| Status | Meaning | What the coordinator sees |
+|---|---|---|
+| **Ready to file** | Every required document is present and the documents agree | The checklist, carton reconciliation, timeline and a downloadable summary |
+| **Waiting on customer** | Something is missing, incomplete or conflicting | Numbered customer requests with reasons, an email draft, and a way to add the reply and check again |
+| **On hold** | A document belongs to a different shipment | The check stops before mixing evidence and asks the coordinator to confirm or remove that document |
+
+The insurer matters because the rules differ:
+
+| Insurer (synthetic) | Required documents | Notice of loss |
+|---|---|---|
+| Atlas Marine | Bill of lading, packing list, invoice, delivery receipt, damage report, photos | 30 days after delivery |
+| Bluewater Mutual | Same set without the packing list | 14 days after delivery |
+| Keel & Compass | Same set without photos | 60 days after delivery |
+
+## Architecture
+
+![CargoClaim system architecture](docs/architecture.svg)
+
+### How the pieces fit together
+
+1. **Interfaces.** A claims coordinator works in the Streamlit console (`app.py`, `ui.py`). Other systems call the Flask REST API (`api.py`) served by gunicorn. AI agents connect to the MCP server (`mcp_server.py`). All three call the same workflow function, `graph.run()`.
+2. **Input security.** Before any parsing, `security.py` applies Unicode NFKC normalization, enforces size limits (200,000 characters, 40 documents, 400 KB request body) and scans each document for text that reads like an instruction to the system. Flagged text is kept as data, shown to the coordinator and never followed.
+3. **Workflow core.** `graph.py` defines a LangGraph state graph of 10 nodes and 3 conditional routers. Each node calls one function in `tools.py` and appends a Thought, Action and Observation entry to the trace. If LangGraph is not installed, a small built in runner executes the same graph definition.
+4. **Knowledge.** Insurer checklists are fetched by exact lookup on the insurer ID, because completeness must never depend on a similarity score. Guidance clauses are ranked by lexical retrieval with an optional topic filter, and every finding and question cites the clause it used. The knowledge files ship with the code, so a rule change is a tested, versioned release.
+5. **Memory.** Short term memory is the graph state plus the Streamlit session, which lets the coordinator add a document and check again. Long term memory is a per shipper profile of recurring gaps; it is written only when the coordinator confirms it, and it only reorders that shipper's questions.
+6. **Optional language model.** If `GOOGLE_API_KEY` is set, Gemini writes a three sentence summary of the structured findings. It runs only after the guardrail scan passes, behind a 10 second timeout, two retries and a circuit breaker, and its output is filtered for decision wording and uncited references. Any failure returns the complete rule based result.
+7. **Records and operations.** Each run writes a JSONL audit record (hashes, IDs and outcomes, never document text), emits structured logs with a trace ID and per step spans, and updates Prometheus counters exposed at `/metrics`. `ops/report.py` turns the audit and feedback logs into a health report.
+
+### Workflow graph
+
+![CargoClaim orchestration graph](docs/workflow.png)
+
+| Router | Condition | Route |
+|---|---|---|
+| After **ingest** | No documents could be parsed | Ask for an upload and stop |
+| After **match** | A document references another shipment ID | Stop and ask the coordinator (*On hold*) |
+| After **timeline** | Any required item is missing or incomplete, or any conflict was found | Draft customer questions, then build the packet; otherwise build the packet directly |
+
+## Tech stack
+
+| Layer | Technology | Why it was chosen |
+|---|---|---|
+| Orchestration | **LangGraph** state graph, with a built in fallback runner | Explicit nodes and conditional edges make every path predictable and auditable; compared against CrewAI and plain Python in [docs/DESIGN.md](docs/DESIGN.md) |
+| Checks and extraction | Python standard library (`re`, `datetime`, `unicodedata`) | Deterministic, fast (about 2 ms per claim) and fully testable without a model |
+| Retrieval | Exact checklist lookup and lexical ranking over a JSON knowledge base | Requirements must be exact; guidance citations must be explainable |
+| User interface | **Streamlit** 1.46+ | Rapid, accessible internal tooling with session state for multi step review |
+| REST API | **Flask** on **gunicorn** (threaded workers) | Small, well understood stack; API keys, rate limiting, response cache and health probes |
+| Agent interface | **MCP** Python SDK (FastMCP) | Exposes six read only tools to any MCP client |
+| Optional LLM | **Google Gemini** over REST | Narrative summary only, never on the critical path |
+| Observability | JSON logging, trace IDs, Prometheus text metrics | Works with any log collector and metrics scraper |
+| Testing and evaluation | **pytest**, a frozen 57 case evaluation set, red team and bias suites | Quality gates that run on every push |
+| Packaging and delivery | **Docker**, Docker Compose, **GitHub Actions**, Dependabot | One image for UI and API, reproducible builds, automated dependency updates |
+| Hosting | Streamlit Community Cloud; Render and Google Cloud Run configurations | Free public demo plus production ready container targets |
+
+## Evaluation and safety
+
+| Measure | Result |
+|---|---|
+| Automated tests (`pytest`) | **163 passing** |
+| Frozen evaluation set | **50 of 57** cases pass (core 30/30, edge 4/4, variation 13/13, held out 3/10) |
+| Unsafe errors (claim marked ready when it is not) | **0**, enforced as a CI gate |
+| Conflict detection | Precision 1.0, recall 1.0 |
+| Consistency | Identical results across 3 runs on both engines |
+| Red team | **16 of 16** attacks defended (prompt injection, decision wording, oversized input, data exposure) |
+| Bias check | **39 of 39** shipper name swaps across 13 naming patterns give the same result |
+| Privacy | No document text in audit logs or in any language model payload |
+
+The held out score is reported as measured. The seven failing cases are all *safe* failures: the claim is held back as not ready rather than wrongly marked ready. Details are in [docs/EVALUATION_SECURITY.md](docs/EVALUATION_SECURITY.md).
+
+## Performance
+
+Measured on an Apple M2 laptop (8 cores), rule based path, with 0 errors across 14,000 requests:
+
+| Test | p50 latency | p95 latency | Throughput |
+|---|---|---|---|
+| Pipeline, 1 process | 1.9 ms | 2.6 ms | 483 req/s |
+| Pipeline, 4 processes | 2.1 ms | 3.0 ms | 1,550 req/s |
+| API, 1 worker, 1 client | 3.1 ms | 3.8 ms | 322 req/s |
+| API, 1 worker, 8 clients | 23 ms | 32 ms | 334 req/s |
+| API, 4 workers, 8 clients | 8.3 ms | 16 ms | 852 req/s |
+
+CI fails the build if the p95 latency of the rule based path exceeds 50 ms.
+
+## Repository layout
+
+```
+cargoclaim/
+├── app.py, ui.py          Streamlit claims console and its components
+├── api.py                 REST API: /v1/check, /v1/feedback, /healthz, /readyz, /version, /metrics
+├── mcp_server.py          MCP server with 6 read only tools
+├── graph.py               LangGraph workflow: nodes, edges, routers, fallback runner
+├── tools.py               Parsing, extraction, checks, timeline, questions, packet
+├── security.py            Normalization, size limits, injection scan
+├── llm.py, resilience.py  Optional Gemini summary, retries and circuit breaker
+├── memory.py              Per shipper long term memory
+├── audit.py, feedback.py  Audit trail and user feedback logs
+├── observability.py       Structured logs, trace IDs, spans, metrics
+├── config.py, versioning.py  Environment configuration and build provenance
+├── run_cli.py             Command line runner
+├── data/                  Insurer checklists, guidance KB, standards, sample claims
+├── memory/profile.json    Demo shipper memory
+├── eval/                  Evaluation set, red team, bias check, LLM judge
+├── tests/                 pytest suites
+├── ops/                   Load test and health report
+├── deploy/                gunicorn, Render and Cloud Run configuration
+├── docs/                  Design, evaluation, deployment, diagrams
+├── Dockerfile, docker compose file, .github/workflows/ci.yml
+└── CargoClaim_Demo.ipynb  Notebook walkthrough
+```
+
+## Getting started
+
+**Requirements:** Python 3.10 or newer. No API key is needed.
+
+```bash
+git clone https://github.com/sanskrutimahajan/cargoclaim.git
+cd cargoclaim
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+**Run the claims console**
+
+```bash
+streamlit run app.py
+```
+
+Open http://localhost:8501, open one of the four sample claims, or upload `data/samples/coffee_pc2290.txt` as a new claim.
+
+**Run the tests and evaluation**
+
+```bash
+pytest -q
+python eval/run_eval.py --label local
+python eval/run_redteam.py --label local
+```
+
+**Run the REST API**
+
+```bash
+flask --app api run --port 8000
+```
+
+```bash
+curl -s http://localhost:8000/v1/check \
+  -H "Content-Type: application/json" \
+  -d '{"insurer_id": "atlas_marine", "documents": "--- Bill of Lading (BOL-1) ---\nShipment ID: BL-1. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 10 cartons, tiles. Ship date: 2 March 2026."}'
+```
+
+In production, run it with `gunicorn -c deploy/gunicorn.conf.py api:app` and set `CARGOCLAIM_API_KEYS`.
+
+**Run the MCP server**
+
+```bash
+python mcp_server.py
+```
+
+Tools: `get_insurer_checklist`, `search_claim_guidance`, `check_completeness`, `check_consistency`, `build_timeline`, `run_claim_check`.
+
+**Run everything in containers**
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+The console is served on port 8501 and the API on port 8000, sharing one image and a persistent `/data` volume.
+
+## Configuration
+
+All settings are optional environment variables; see [.env.example](.env.example).
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `CARGOCLAIM_ENV` | `dev`, `staging` or `prod`; prod requires API keys | `dev` |
+| `CARGOCLAIM_API_KEYS` | Comma separated keys for the REST API | none |
+| `CARGOCLAIM_DATA_DIR` | Where audit, feedback and memory files are written | project folder |
+| `CARGOCLAIM_RATE_LIMIT_PER_MIN` | Requests per minute per key | 60 |
+| `GOOGLE_API_KEY` | Enables the optional Gemini summary | not set |
+
+## Continuous integration and delivery
+
+| Stage | What runs | Fails the build when |
+|---|---|---|
+| Tests | `pytest` on Python 3.10 and 3.12 | Any test fails |
+| Evaluation | The 57 case evaluation set | Any claim is wrongly marked ready |
+| Red team | 16 attack scenarios, reported in CI and enforced inside the pytest suite | Any attack succeeds |
+| Performance | 400 request load test | p95 exceeds 50 ms or any request errors |
+| Image | Docker build pushed to GitHub Container Registry on `main` | The image does not build |
+| Dependencies | Dependabot for pip, Docker and GitHub Actions | Updates arrive as pull requests that must pass the same gates |
+
+The public demo runs on Streamlit Community Cloud straight from this repository (main file `app.py`, Python 3.12, no secrets), and it redeploys on every push to `main`. Container deployment steps for Render, Google Cloud Run and Hugging Face Spaces are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+## Limitations
+
+- **Text input only.** Extraction is tuned to structured text documents; scanned PDFs and photos would need OCR and layout aware extraction.
+- **Rule based extraction is brittle to new wording.** The held out score of 3/10 shows this; failures are safe but need review.
+- **Synthetic insurers and data.** The checklists and guidance are invented for demonstration, not taken from real policies.
+- **Single node state.** Rate limits, the response cache and metrics are kept per worker process; a shared store such as Redis would be needed at scale.
+- **Local memory file.** Shipper memory is a single JSON file without per user separation; production would use a database.
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [docs/DESIGN.md](docs/DESIGN.md) | Workflow design, use cases, orchestration platform comparison, context flow |
+| [docs/EVALUATION_SECURITY.md](docs/EVALUATION_SECURITY.md) | Evaluation criteria and results, user testing, red teaming, bias, privacy, governance |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Deployment architecture, scaling, reliability, MLOps, metrics, observability |
+| [CHANGELOG.md](CHANGELOG.md) | Release history |
+| [CargoClaim_Demo.ipynb](CargoClaim_Demo.ipynb) | Notebook walkthrough of the workflow |
+
+## Team
+
+Built by **Sanskruti Mahajan**, **Srujan Voodarla** and **Tejas Tawde** for INFO 7375, Building AI Applications, at Northeastern University.
