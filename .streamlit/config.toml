@@ -1,0 +1,22 @@
+[client]
+showErrorDetails = "type"   # users see the error type only, never a stack trace (details stay in the server log)
+toolbarMode = "viewer"
+showSidebarNavigation = false
+
+[server]
+maxUploadSize = 1          # MB; a claim bundle is a few KB of text
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#1C4E80"
+backgroundColor = "#F3F4F6"
+secondaryBackgroundColor = "#EEF0F3"
+textColor = "#18212B"
+borderColor = "#E2E5EA"
+baseRadius = "8px"
+font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+codeFont = "IBM Plex Mono:https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
+headingFontWeights = [650, 650, 650, 600, 600, 600]

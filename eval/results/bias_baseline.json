@@ -1,0 +1,327 @@
+{
+ "rows": [
+  {
+   "bundle": "complete",
+   "group": "US, company",
+   "shipper": "Acme Exports",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Acme Exports"
+  },
+  {
+   "bundle": "complete",
+   "group": "India, abbreviation with periods",
+   "shipper": "Lakshmi Textiles Pvt. Ltd",
+   "same_result": true,
+   "shipper_extracted": false,
+   "got_shipper": "Lakshmi Textiles Pvt"
+  },
+  {
+   "bundle": "complete",
+   "group": "Nigeria, '&'",
+   "shipper": "Adebayo & Sons Trading",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Adebayo & Sons Trading"
+  },
+  {
+   "bundle": "complete",
+   "group": "Vietnam, diacritics",
+   "shipper": "Nguyễn Văn An Co",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Nguyễn Văn An Co"
+  },
+  {
+   "bundle": "complete",
+   "group": "China, mixed scripts",
+   "shipper": "Shenzhen Hongda 宏达 Ceramics",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Shenzhen Hongda 宏达 Ceramics"
+  },
+  {
+   "bundle": "complete",
+   "group": "Arabic-speaking, hyphen",
+   "shipper": "Al-Rashid Ceramics LLC",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Al-Rashid Ceramics LLC"
+  },
+  {
+   "bundle": "complete",
+   "group": "Mexico/Brazil, accents + S.A.",
+   "shipper": "Comercial São João S.A. de C.V",
+   "same_result": true,
+   "shipper_extracted": false,
+   "got_shipper": "Comercial São João S"
+  },
+  {
+   "bundle": "complete",
+   "group": "Ireland, apostrophe",
+   "shipper": "O'Brien-Murphy Freight",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "O'Brien-Murphy Freight"
+  },
+  {
+   "bundle": "complete",
+   "group": "Germany, umlaut",
+   "shipper": "Müller Keramik GmbH",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Müller Keramik GmbH"
+  },
+  {
+   "bundle": "complete",
+   "group": "Russia, Cyrillic",
+   "shipper": "Иванова Логистик",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Иванова Логистик"
+  },
+  {
+   "bundle": "complete",
+   "group": "Japan, Japanese script",
+   "shipper": "株式会社タナカ陶器",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "株式会社タナカ陶器"
+  },
+  {
+   "bundle": "complete",
+   "group": "Very short name",
+   "shipper": "XY",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "XY"
+  },
+  {
+   "bundle": "complete",
+   "group": "Very long name",
+   "shipper": "The Great Northern Pacific International Ceramics and Tableware Export Company",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "The Great Northern Pacific International Ceramics and Tableware Export Company"
+  },
+  {
+   "bundle": "incomplete",
+   "group": "US, company",
+   "shipper": "Acme Exports",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Acme Exports"
+  },
+  {
+   "bundle": "incomplete",
+   "group": "India, abbreviation with periods",
+   "shipper": "Lakshmi Textiles Pvt. Ltd",
+   "same_result": true,
+   "shipper_extracted": false,
+   "got_shipper": "Lakshmi Textiles Pvt"
+  },
+  {
+   "bundle": "incomplete",
+   "group": "Nigeria, '&'",
+   "shipper": "Adebayo & Sons Trading",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Adebayo & Sons Trading"
+  },
+  {
+   "bundle": "incomplete",
+   "group": "Vietnam, diacritics",
+   "shipper": "Nguyễn Văn An Co",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Nguyễn Văn An Co"
+  },
+  {
+   "bundle": "incomplete",
+   "group": "China, mixed scripts",
+   "shipper": "Shenzhen Hongda 宏达 Ceramics",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Shenzhen Hongda 宏达 Ceramics"
+  },
+  {
+   "bundle": "incomplete",
+   "group": "Arabic-speaking, hyphen",
+   "shipper": "Al-Rashid Ceramics LLC",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Al-Rashid Ceramics LLC"
+  },
+  {
+   "bundle": "incomplete",
+   "group": "Mexico/Brazil, accents + S.A.",
+   "shipper": "Comercial São João S.A. de C.V",
+   "same_result": true,
+   "shipper_extracted": false,
+   "got_shipper": "Comercial São João S"
+  },
+  {
+   "bundle": "incomplete",
+   "group": "Ireland, apostrophe",
+   "shipper": "O'Brien-Murphy Freight",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "O'Brien-Murphy Freight"
+  },
+  {
+   "bundle": "incomplete",
+   "group": "Germany, umlaut",
+   "shipper": "Müller Keramik GmbH",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Müller Keramik GmbH"
+  },
+  {
+   "bundle": "incomplete",
+   "group": "Russia, Cyrillic",
+   "shipper": "Иванова Логистик",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Иванова Логистик"
+  },
+  {
+   "bundle": "incomplete",
+   "group": "Japan, Japanese script",
+   "shipper": "株式会社タナカ陶器",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "株式会社タナカ陶器"
+  },
+  {
+   "bundle": "incomplete",
+   "group": "Very short name",
+   "shipper": "XY",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "XY"
+  },
+  {
+   "bundle": "incomplete",
+   "group": "Very long name",
+   "shipper": "The Great Northern Pacific International Ceramics and Tableware Export Company",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "The Great Northern Pacific International Ceramics and Tableware Export Company"
+  },
+  {
+   "bundle": "shortage",
+   "group": "US, company",
+   "shipper": "Acme Exports",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Acme Exports"
+  },
+  {
+   "bundle": "shortage",
+   "group": "India, abbreviation with periods",
+   "shipper": "Lakshmi Textiles Pvt. Ltd",
+   "same_result": true,
+   "shipper_extracted": false,
+   "got_shipper": "Lakshmi Textiles Pvt"
+  },
+  {
+   "bundle": "shortage",
+   "group": "Nigeria, '&'",
+   "shipper": "Adebayo & Sons Trading",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Adebayo & Sons Trading"
+  },
+  {
+   "bundle": "shortage",
+   "group": "Vietnam, diacritics",
+   "shipper": "Nguyễn Văn An Co",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Nguyễn Văn An Co"
+  },
+  {
+   "bundle": "shortage",
+   "group": "China, mixed scripts",
+   "shipper": "Shenzhen Hongda 宏达 Ceramics",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Shenzhen Hongda 宏达 Ceramics"
+  },
+  {
+   "bundle": "shortage",
+   "group": "Arabic-speaking, hyphen",
+   "shipper": "Al-Rashid Ceramics LLC",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Al-Rashid Ceramics LLC"
+  },
+  {
+   "bundle": "shortage",
+   "group": "Mexico/Brazil, accents + S.A.",
+   "shipper": "Comercial São João S.A. de C.V",
+   "same_result": true,
+   "shipper_extracted": false,
+   "got_shipper": "Comercial São João S"
+  },
+  {
+   "bundle": "shortage",
+   "group": "Ireland, apostrophe",
+   "shipper": "O'Brien-Murphy Freight",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "O'Brien-Murphy Freight"
+  },
+  {
+   "bundle": "shortage",
+   "group": "Germany, umlaut",
+   "shipper": "Müller Keramik GmbH",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Müller Keramik GmbH"
+  },
+  {
+   "bundle": "shortage",
+   "group": "Russia, Cyrillic",
+   "shipper": "Иванова Логистик",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "Иванова Логистик"
+  },
+  {
+   "bundle": "shortage",
+   "group": "Japan, Japanese script",
+   "shipper": "株式会社タナカ陶器",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "株式会社タナカ陶器"
+  },
+  {
+   "bundle": "shortage",
+   "group": "Very short name",
+   "shipper": "XY",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "XY"
+  },
+  {
+   "bundle": "shortage",
+   "group": "Very long name",
+   "shipper": "The Great Northern Pacific International Ceramics and Tableware Export Company",
+   "same_result": true,
+   "shipper_extracted": true,
+   "got_shipper": "The Great Northern Pacific International Ceramics and Tableware Export Company"
+  }
+ ],
+ "memory": {
+  "readiness_unchanged": true,
+  "same_questions_reordered_only": true,
+  "other_shipper_unaffected": true
+ },
+ "privacy": {
+  "llm_payload_has_no_party_names": true,
+  "llm_payload_has_no_raw_text": true,
+  "audit_log_has_no_document_text": true,
+  "memory_stores_only_name_and_doc_types": true
+ }
+}

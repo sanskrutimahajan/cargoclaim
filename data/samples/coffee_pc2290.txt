@@ -1,0 +1,13 @@
+--- Bill of Lading (BOL-2290) ---
+Shipment ID: PC-2290. Shipper: Pacific Coffee Traders. Consignee: Harbor Supply Co.
+Goods: 40 cartons, roasted coffee beans. Ship date: 3 May 2026.
+--- Commercial Invoice (INV-6610) ---
+Ref: PC-2290. 40 cartons roasted coffee beans. Value: $18,400. Date: 2 May 2026.
+--- Packing List (PL-4402) ---
+Ref: PC-2290. 38 cartons, total weight 760 kg. Date: 2 May 2026.
+--- Delivery Receipt (POD-9014) ---
+Ref: PC-2290. Received: 12 May 2026. 34 cartons in good condition, 4 cartons damaged, 2 cartons missing. Signed: Harbor Supply Co.
+--- Damage Report (SVY-311) ---
+Ref: PC-2290. Survey date: 13 May 2026. 4 cartons crushed and wet. Surveyor: Coastal Surveys Ltd.
+--- Email from Harbor Supply ---
+Shipment arrived 12 May 2026. Some bags torn and wet, coffee smells damp. Photos to follow.

@@ -1,0 +1,37 @@
+"""Runtime configuration, read from environment variables so the same image runs locally, in CI and in production.
+Defaults reproduce the Assignment 5 behaviour exactly (files next to the code), so nothing changes unless a variable is set."""
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+
+
+def _int(name, default):
+    try: return int(os.environ.get(name, default))
+    except ValueError: return default
+
+
+def _float(name, default):
+    try: return float(os.environ.get(name, default))
+    except ValueError: return default
+
+
+ENV = os.environ.get("CARGOCLAIM_ENV", "dev")                          # dev | staging | prod
+DATA_DIR = Path(os.environ.get("CARGOCLAIM_DATA_DIR", ROOT))           # mount a volume here in production
+LOG_LEVEL = os.environ.get("CARGOCLAIM_LOG_LEVEL", "INFO").upper()
+BUILD_SHA = os.environ.get("BUILD_SHA", "dev")                         # set by CI at image build time
+
+# API
+API_KEYS = {k.strip() for k in os.environ.get("CARGOCLAIM_API_KEYS", "").split(",") if k.strip()}
+RATE_LIMIT_PER_MIN = _int("CARGOCLAIM_RATE_LIMIT_PER_MIN", 60)         # per API key (or per IP when keys are off)
+MAX_BODY_BYTES = _int("CARGOCLAIM_MAX_BODY_BYTES", 400_000)            # above security.MAX_CHARS; rejected before parsing
+CACHE_SIZE = _int("CARGOCLAIM_CACHE_SIZE", 256)                        # identical bundle + insurer + profile => cached result
+
+# LLM (optional narrative summary). It is never on the critical path: failures degrade to the rule-based result.
+LLM_TIMEOUT_S = _float("CARGOCLAIM_LLM_TIMEOUT_S", 10)
+LLM_MAX_RETRIES = _int("CARGOCLAIM_LLM_MAX_RETRIES", 2)
+LLM_DEADLINE_S = _float("CARGOCLAIM_LLM_DEADLINE_S", 20)               # total budget across retries
+BREAKER_THRESHOLD = _int("CARGOCLAIM_BREAKER_THRESHOLD", 5)            # consecutive failures before the breaker opens
+BREAKER_COOLDOWN_S = _float("CARGOCLAIM_BREAKER_COOLDOWN_S", 60)
+PRICE_IN_PER_M = _float("CARGOCLAIM_PRICE_IN_PER_M", 0.0)              # USD per 1M input tokens (set from your provider's price list)
+PRICE_OUT_PER_M = _float("CARGOCLAIM_PRICE_OUT_PER_M", 0.0)

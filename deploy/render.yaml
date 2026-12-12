@@ -1,0 +1,20 @@
+# Render blueprint (free tier works for the demo). Dashboard: New + > Blueprint > pick this repo.
+services:
+  - type: web
+    name: cargoclaim-ui
+    runtime: docker
+    plan: free
+    healthCheckPath: /_stcore/health
+    envVars:
+      - { key: CARGOCLAIM_ENV, value: prod }
+      - { key: GOOGLE_API_KEY, sync: false }          # optional: paste in the dashboard, never in git
+  - type: web
+    name: cargoclaim-api
+    runtime: docker
+    plan: free
+    dockerCommand: gunicorn -c deploy/gunicorn.conf.py api:app
+    healthCheckPath: /readyz
+    envVars:
+      - { key: CARGOCLAIM_ENV, value: prod }
+      - { key: CARGOCLAIM_API_KEYS, sync: false }     # required in prod: the API refuses to run open
+      - { key: GOOGLE_API_KEY, sync: false }

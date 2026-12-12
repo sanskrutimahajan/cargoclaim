@@ -1,0 +1,26 @@
+# Local production-like stack:  docker compose up --build        UI -> http://localhost:8501   API -> http://localhost:8000
+services:
+  ui:
+    build: { context: ., args: { BUILD_SHA: "${BUILD_SHA:-local}" } }
+    image: cargoclaim:latest
+    ports: ["8501:8501"]
+    environment: { CARGOCLAIM_ENV: dev, PORT: "8501" }
+    env_file: [{ path: .env, required: false }]
+    volumes: ["cargoclaim-data:/data"]
+    restart: unless-stopped
+  api:
+    image: cargoclaim:latest
+    depends_on: [ui]
+    command: ["gunicorn", "-c", "deploy/gunicorn.conf.py", "api:app"]
+    ports: ["8000:8000"]
+    environment: { CARGOCLAIM_ENV: dev, PORT: "8000" }
+    env_file: [{ path: .env, required: false }]
+    volumes: ["cargoclaim-data:/data"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u;u.urlopen('http://127.0.0.1:8000/readyz',timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+volumes:
+  cargoclaim-data:

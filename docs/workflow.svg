@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 900" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+  </defs>
+  <rect width="860" height="900" fill="#ffffff"/>
+  <text x="430" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#222">CargoClaim orchestration graph (graph.py)</text>
+
+  <!-- spine edges -->
+  <g stroke="#444" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <line x1="260" y1="70" x2="260" y2="88"/>
+    <line x1="260" y1="138" x2="260" y2="168"/>
+    <line x1="260" y1="218" x2="260" y2="248"/>
+    <line x1="260" y1="298" x2="260" y2="328"/>
+    <line x1="260" y1="378" x2="260" y2="408"/>
+    <line x1="260" y1="458" x2="260" y2="488"/>
+    <line x1="260" y1="538" x2="260" y2="568"/>
+    <line x1="260" y1="618" x2="260" y2="648"/>
+        <line x1="260" y1="728" x2="260" y2="818"/>
+    <!-- branches -->
+    <path d="M390,113 L560,113"/>
+    <path d="M390,273 L560,273"/>
+    <path d="M390,513 L470,513 L470,688 L392,688"/>
+    <path d="M720,113 L770,113 L770,843 L302,843"/>
+    <path d="M720,273 L770,273"/>
+  </g>
+  <!-- branch labels -->
+  <g font-size="12" fill="#b45309" font-style="italic">
+    <text x="400" y="106">no documents</text>
+    <text x="400" y="266">shipment ID mismatch</text>
+    <text x="478" y="640">no missing items,</text>
+    <text x="478" y="655">no conflicts</text>
+    <text x="268" y="160">docs found</text>
+    <text x="268" y="320">all IDs match</text>
+    <text x="268" y="560">issues found</text>
+  </g>
+
+  <!-- start / end -->
+  <ellipse cx="260" cy="55" rx="45" ry="15" fill="#e5e7eb" stroke="#444"/>
+  <text x="260" y="60" text-anchor="middle">START</text>
+  <ellipse cx="260" cy="843" rx="45" ry="20" fill="#e5e7eb" stroke="#444"/>
+  <text x="260" y="848" text-anchor="middle">END</text>
+
+  <!-- router nodes (orange border) -->
+  <g stroke-width="2.5">
+    <rect x="130" y="88" width="260" height="50" rx="8" fill="#fff7ed" stroke="#ea580c"/>
+    <rect x="130" y="248" width="260" height="50" rx="8" fill="#fff7ed" stroke="#ea580c"/>
+    <rect x="130" y="488" width="260" height="50" rx="8" fill="#fff7ed" stroke="#ea580c"/>
+  </g>
+  <!-- normal nodes -->
+  <g fill="#eff6ff" stroke="#2563eb" stroke-width="1.6">
+    <rect x="130" y="168" width="260" height="50" rx="8"/>
+    <rect x="130" y="328" width="260" height="50" rx="8"/>
+    <rect x="130" y="408" width="260" height="50" rx="8"/>
+    <rect x="130" y="568" width="260" height="50" rx="8"/>
+    <rect x="130" y="648" width="260" height="80" rx="8"/>
+  </g>
+  <!-- terminal-branch nodes -->
+  <g fill="#fef2f2" stroke="#dc2626" stroke-width="1.6">
+    <rect x="560" y="88" width="160" height="50" rx="8"/>
+    <rect x="560" y="248" width="160" height="50" rx="8"/>
+  </g>
+
+  <g text-anchor="middle">
+    <text x="260" y="109" font-weight="bold">1. ingest  ◆</text><text x="260" y="126" font-size="11" fill="#555">parse_documents() + load memory profile</text>
+    <text x="260" y="189" font-weight="bold">2. extract</text><text x="260" y="206" font-size="11" fill="#555">extract_fields() per document</text>
+    <text x="260" y="269" font-weight="bold">3. match  ◆</text><text x="260" y="286" font-size="11" fill="#555">match_shipment() — same shipment?</text>
+    <text x="260" y="349" font-weight="bold">4. completeness</text><text x="260" y="366" font-size="11" fill="#555">retrieve_checklist() [KB] + check</text>
+    <text x="260" y="429" font-weight="bold">5. consistency</text><text x="260" y="446" font-size="11" fill="#555">reconcile qty + dates · retrieve() rule</text>
+    <text x="260" y="509" font-weight="bold">6. timeline  ◆</text><text x="260" y="526" font-size="11" fill="#555">build_timeline() confirmed vs unverified</text>
+    <text x="260" y="589" font-weight="bold">7. questions</text><text x="260" y="606" font-size="11" fill="#555">draft_questions() + retrieve() citations</text>
+    <text x="260" y="671" font-weight="bold">8. packet</text><text x="260" y="689" font-size="11" fill="#555">assemble_packet() + guardrail_scan()</text><text x="260" y="705" font-size="11" fill="#555">no fault / coverage / payout statements</text><text x="260" y="720" font-size="11" fill="#555">optional LLM summary (only if scan is clean)</text>
+    <text x="640" y="109" font-weight="bold">ask_no_docs</text><text x="640" y="126" font-size="11" fill="#555">outcome = response_only</text>
+    <text x="640" y="269" font-weight="bold">flag_and_ask</text><text x="640" y="286" font-size="11" fill="#555">outcome = asked_user</text>
+  </g>
+  <!-- packet->guardrail is inside the packet node in code; show as one step -->
+  <text x="268" y="780" font-size="12" fill="#b45309" font-style="italic">outcome = packet_ready</text>
+
+  <!-- legend -->
+  <g font-size="11" fill="#333">
+    <rect x="560" y="370" width="14" height="14" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/><text x="582" y="381">◆ conditional router</text>
+    <rect x="560" y="394" width="14" height="14" rx="3" fill="#eff6ff" stroke="#2563eb"/><text x="582" y="405">tool-calling step</text>
+    <rect x="560" y="418" width="14" height="14" rx="3" fill="#fef2f2" stroke="#dc2626"/><text x="582" y="429">early exit: ask, don't guess</text>
+    <text x="560" y="456">Every node appends a</text>
+    <text x="560" y="471">Thought / Action / Observation</text>
+    <text x="560" y="486">entry to state["trace"].</text>
+    <text x="560" y="516">retrieve() = TF-IDF search over</text>
+    <text x="560" y="531">data/guidance_kb.json (11 clauses);</text>
+    <text x="560" y="546">each question/finding cites one.</text>
+  </g>
+</svg>

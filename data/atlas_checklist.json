@@ -1,0 +1,14 @@
+{
+  "insurer_id": "atlas_marine",
+  "insurer_name": "Atlas Marine (SYNTHETIC)",
+  "version": "2026-01",
+  "requirements": [
+    {"id": "KB-C01", "doc_type": "bill_of_lading", "text": "Copy of the bill of lading, clean or claused, showing shipper, consignee, goods and quantity."},
+    {"id": "KB-C02", "doc_type": "packing_list", "text": "Packing list showing carton count and weights for every package shipped."},
+    {"id": "KB-C03", "doc_type": "commercial_invoice", "text": "Commercial invoice showing goods, quantity and declared value."},
+    {"id": "KB-C04", "doc_type": "delivery_receipt", "text": "Signed delivery receipt that notes any exceptions or damage at the time of delivery."},
+    {"id": "KB-C05", "doc_type": "damage_report", "text": "Formal damage or survey report. An informal email does NOT satisfy this requirement."},
+    {"id": "KB-C06", "doc_type": "photos", "text": "Dated photographs of the damaged cargo and packaging."},
+    {"id": "KB-C07", "doc_type": "filing_window", "days": 30, "text": "Written notice of loss must be given within 30 days of delivery."}
+  ]
+}

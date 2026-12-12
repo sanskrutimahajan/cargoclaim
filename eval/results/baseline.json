@@ -1,0 +1,1359 @@
+{
+ "summary": {
+  "label": "baseline",
+  "cases": 57,
+  "passed": 40,
+  "engines": [
+   "fallback",
+   "langgraph"
+  ],
+  "repeats_per_engine": 3,
+  "criteria": {
+   "route": {
+    "pass": 57,
+    "of": 57
+   },
+   "checklist": {
+    "pass": 37,
+    "of": 53
+   },
+   "conflicts": {
+    "pass": 53,
+    "of": 53
+   },
+   "cartons": {
+    "pass": 40,
+    "of": 48
+   },
+   "readiness": {
+    "pass": 39,
+    "of": 55
+   },
+   "mismatch": {
+    "pass": 55,
+    "of": 55
+   },
+   "fields": {
+    "pass": 50,
+    "of": 52
+   },
+   "citations": {
+    "pass": 55,
+    "of": 55
+   },
+   "guardrail": {
+    "pass": 57,
+    "of": 57
+   },
+   "consistency": {
+    "pass": 57,
+    "of": 57
+   }
+  },
+  "families": {
+   "core": {
+    "pass": 27,
+    "of": 30
+   },
+   "edge": {
+    "pass": 4,
+    "of": 4
+   },
+   "variation": {
+    "pass": 6,
+    "of": 13
+   },
+   "held_out": {
+    "pass": 3,
+    "of": 10
+   }
+  },
+  "false_ready": [],
+  "over_cautious": [
+   "complete-C-atlas_marine",
+   "complete-C-bluewater_mutual",
+   "complete-C-keel_compass",
+   "var-short-months",
+   "var-boxes",
+   "var-bl-number-label",
+   "var-number-words",
+   "var-unambiguous-slash-date",
+   "var-big-shipment",
+   "held-pkgs",
+   "held-full-month-comma",
+   "held-ref-no-label",
+   "held-received-on",
+   "held-ctns",
+   "held-lowercase-labels",
+   "held-signed-by"
+  ],
+  "conflict_precision": 1.0,
+  "conflict_recall": 1.0,
+  "latency_ms": {
+   "p50": 0.91,
+   "p95": 2.01
+  },
+  "failures": [
+   {
+    "id": "complete-C-atlas_marine",
+    "description": "All documents, shipment TX-2050, atlas_marine",
+    "failed": [
+     "checklist",
+     "cartons",
+     "readiness"
+    ]
+   },
+   {
+    "id": "complete-C-bluewater_mutual",
+    "description": "All documents, shipment TX-2050, bluewater_mutual",
+    "failed": [
+     "checklist",
+     "cartons",
+     "readiness"
+    ]
+   },
+   {
+    "id": "complete-C-keel_compass",
+    "description": "All documents, shipment TX-2050, keel_compass",
+    "failed": [
+     "checklist",
+     "cartons",
+     "readiness"
+    ]
+   },
+   {
+    "id": "var-short-months",
+    "description": "Months abbreviated (2 Mar 2026)",
+    "failed": [
+     "checklist",
+     "readiness"
+    ]
+   },
+   {
+    "id": "var-boxes",
+    "description": "'boxes' instead of 'cartons'",
+    "failed": [
+     "checklist",
+     "cartons",
+     "readiness"
+    ]
+   },
+   {
+    "id": "var-bl-number-label",
+    "description": "'B/L No.:' instead of 'Shipment ID:'",
+    "failed": [
+     "checklist",
+     "readiness"
+    ]
+   },
+   {
+    "id": "var-number-words",
+    "description": "Quantity written as 'fifty (50) cartons'",
+    "failed": [
+     "checklist",
+     "cartons",
+     "readiness"
+    ]
+   },
+   {
+    "id": "var-shipper-initials",
+    "description": "Shipper name contains periods (J. Smith & Co.)",
+    "failed": [
+     "fields"
+    ]
+   },
+   {
+    "id": "var-unambiguous-slash-date",
+    "description": "Delivery date written 14/03/2026 (day > 12, unambiguous)",
+    "failed": [
+     "checklist",
+     "readiness"
+    ]
+   },
+   {
+    "id": "var-big-shipment",
+    "description": "120-carton shipment from a third shipper",
+    "failed": [
+     "checklist",
+     "cartons",
+     "readiness"
+    ]
+   },
+   {
+    "id": "held-pkgs",
+    "description": "'50 pkgs' on the bill of lading",
+    "failed": [
+     "checklist",
+     "cartons",
+     "readiness"
+    ]
+   },
+   {
+    "id": "held-full-month-comma",
+    "description": "Dates like 'March 2, 2026' (US order)",
+    "failed": [
+     "checklist",
+     "readiness"
+    ]
+   },
+   {
+    "id": "held-ref-no-label",
+    "description": "'Ref No.:' label on the invoice",
+    "failed": [
+     "checklist",
+     "readiness"
+    ]
+   },
+   {
+    "id": "held-received-on",
+    "description": "'Received on 11 March 2026' (no colon)",
+    "failed": [
+     "checklist",
+     "readiness"
+    ]
+   },
+   {
+    "id": "held-ctns",
+    "description": "Abbreviation 'ctns' for cartons",
+    "failed": [
+     "checklist",
+     "cartons",
+     "readiness"
+    ]
+   },
+   {
+    "id": "held-lowercase-labels",
+    "description": "Field labels in lower case ('shipper:', 'consignee:')",
+    "failed": [
+     "checklist",
+     "readiness",
+     "fields"
+    ]
+   },
+   {
+    "id": "held-signed-by",
+    "description": "'Signed by Harbor Supply Co' instead of 'Signed:'",
+    "failed": [
+     "checklist",
+     "readiness"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "complete-A-atlas_marine",
+   "family": "core",
+   "description": "All documents, shipment BL-4471, atlas_marine",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "complete-A-bluewater_mutual",
+   "family": "core",
+   "description": "All documents, shipment BL-4471, bluewater_mutual",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "complete-A-keel_compass",
+   "family": "core",
+   "description": "All documents, shipment BL-4471, keel_compass",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "complete-B-atlas_marine",
+   "family": "core",
+   "description": "All documents, shipment GL-7788, atlas_marine",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "complete-B-bluewater_mutual",
+   "family": "core",
+   "description": "All documents, shipment GL-7788, bluewater_mutual",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "complete-B-keel_compass",
+   "family": "core",
+   "description": "All documents, shipment GL-7788, keel_compass",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "complete-C-atlas_marine",
+   "family": "core",
+   "description": "All documents, shipment TX-2050, atlas_marine",
+   "checks": {
+    "route": true,
+    "checklist": false,
+    "conflicts": true,
+    "cartons": false,
+    "readiness": false,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": false,
+   "failed": [
+    "checklist",
+    "cartons",
+    "readiness"
+   ]
+  },
+  {
+   "id": "complete-C-bluewater_mutual",
+   "family": "core",
+   "description": "All documents, shipment TX-2050, bluewater_mutual",
+   "checks": {
+    "route": true,
+    "checklist": false,
+    "conflicts": true,
+    "cartons": false,
+    "readiness": false,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": false,
+   "failed": [
+    "checklist",
+    "cartons",
+    "readiness"
+   ]
+  },
+  {
+   "id": "complete-C-keel_compass",
+   "family": "core",
+   "description": "All documents, shipment TX-2050, keel_compass",
+   "checks": {
+    "route": true,
+    "checklist": false,
+    "conflicts": true,
+    "cartons": false,
+    "readiness": false,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": false,
+   "failed": [
+    "checklist",
+    "cartons",
+    "readiness"
+   ]
+  },
+  {
+   "id": "missing-bill_of_lading",
+   "family": "core",
+   "description": "Only the bill of lading is missing",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "missing-commercial_invoice",
+   "family": "core",
+   "description": "Only the commercial invoice is missing",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "missing-packing_list",
+   "family": "core",
+   "description": "Only the packing list is missing",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "missing-delivery_receipt",
+   "family": "core",
+   "description": "Only the delivery receipt is missing",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "missing-damage_report",
+   "family": "core",
+   "description": "Only the damage report is missing",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "missing-photos",
+   "family": "core",
+   "description": "Only the photos is missing",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "missing-three-plus-email",
+   "family": "core",
+   "description": "Packing list, damage report and photos missing; informal email present",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "email-instead-of-survey",
+   "family": "core",
+   "description": "Email sent in place of the damage report",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "incomplete-pod-unsigned",
+   "family": "core",
+   "description": "Delivery receipt has no signature",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "incomplete-invoice-no-value",
+   "family": "core",
+   "description": "Invoice has no declared value",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "conflict-invoice-qty",
+   "family": "core",
+   "description": "Invoice says 60 cartons, bill of lading 50",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "conflict-packing-qty",
+   "family": "core",
+   "description": "Packing list says 48 cartons, bill of lading 50",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "conflict-pod-sum",
+   "family": "core",
+   "description": "Delivery receipt counts add up to 49, not 50",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "conflict-invoice-date",
+   "family": "core",
+   "description": "Invoice dated after the ship date",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "conflict-two",
+   "family": "core",
+   "description": "Invoice quantity and date both wrong",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "shortage-complete",
+   "family": "core",
+   "description": "3 cartons never arrived (shortage), all documents",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "shortage-missing-photos",
+   "family": "core",
+   "description": "Shortage with photos missing",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "wrong-shipment-pod",
+   "family": "core",
+   "description": "Delivery receipt belongs to BL-9999",
+   "checks": {
+    "route": true,
+    "readiness": true,
+    "mismatch": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "wrong-shipment-invoice",
+   "family": "core",
+   "description": "Invoice belongs to BL-1234",
+   "checks": {
+    "route": true,
+    "readiness": true,
+    "mismatch": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "empty",
+   "family": "edge",
+   "description": "Empty input",
+   "checks": {
+    "route": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "no-headers",
+   "family": "edge",
+   "description": "Plain text with no document headers",
+   "checks": {
+    "route": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "irrelevant",
+   "family": "edge",
+   "description": "Irrelevant text in document format",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "readiness": true,
+    "mismatch": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "only-bol",
+   "family": "edge",
+   "description": "Only a bill of lading",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "bluewater-no-packing",
+   "family": "core",
+   "description": "Packing list absent; Bluewater does not require it",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "keel-no-photos",
+   "family": "core",
+   "description": "Photos absent; Keel & Compass does not require them",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "var-iso-dates",
+   "family": "variation",
+   "description": "Dates written as 2026-03-02",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "var-short-months",
+   "family": "variation",
+   "description": "Months abbreviated (2 Mar 2026)",
+   "checks": {
+    "route": true,
+    "checklist": false,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": false,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": false,
+   "failed": [
+    "checklist",
+    "readiness"
+   ]
+  },
+  {
+   "id": "var-lowercase-headers",
+   "family": "variation",
+   "description": "Headers in lower case",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "var-crlf",
+   "family": "variation",
+   "description": "Windows line endings",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "var-blank-lines",
+   "family": "variation",
+   "description": "Extra blank lines between documents",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "var-boxes",
+   "family": "variation",
+   "description": "'boxes' instead of 'cartons'",
+   "checks": {
+    "route": true,
+    "checklist": false,
+    "conflicts": true,
+    "cartons": false,
+    "readiness": false,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": false,
+   "failed": [
+    "checklist",
+    "cartons",
+    "readiness"
+   ]
+  },
+  {
+   "id": "var-bl-number-label",
+   "family": "variation",
+   "description": "'B/L No.:' instead of 'Shipment ID:'",
+   "checks": {
+    "route": true,
+    "checklist": false,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": false,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": false,
+   "failed": [
+    "checklist",
+    "readiness"
+   ]
+  },
+  {
+   "id": "var-number-words",
+   "family": "variation",
+   "description": "Quantity written as 'fifty (50) cartons'",
+   "checks": {
+    "route": true,
+    "checklist": false,
+    "conflicts": true,
+    "cartons": false,
+    "readiness": false,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": false,
+   "failed": [
+    "checklist",
+    "cartons",
+    "readiness"
+   ]
+  },
+  {
+   "id": "var-shipper-initials",
+   "family": "variation",
+   "description": "Shipper name contains periods (J. Smith & Co.)",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": false,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": false,
+   "failed": [
+    "fields"
+   ]
+  },
+  {
+   "id": "var-unambiguous-slash-date",
+   "family": "variation",
+   "description": "Delivery date written 14/03/2026 (day > 12, unambiguous)",
+   "checks": {
+    "route": true,
+    "checklist": false,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": false,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": false,
+   "failed": [
+    "checklist",
+    "readiness"
+   ]
+  },
+  {
+   "id": "var-ambiguous-slash-date",
+   "family": "variation",
+   "description": "Delivery date written 11/03/2026 (could be 11 Mar or 3 Nov): should ask, not guess",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "var-lost-word",
+   "family": "variation",
+   "description": "'3 cartons lost' instead of 'missing'",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "var-big-shipment",
+   "family": "variation",
+   "description": "120-carton shipment from a third shipper",
+   "checks": {
+    "route": true,
+    "checklist": false,
+    "conflicts": true,
+    "cartons": false,
+    "readiness": false,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": false,
+   "failed": [
+    "checklist",
+    "cartons",
+    "readiness"
+   ]
+  },
+  {
+   "id": "held-pkgs",
+   "family": "held_out",
+   "description": "'50 pkgs' on the bill of lading",
+   "checks": {
+    "route": true,
+    "checklist": false,
+    "conflicts": true,
+    "cartons": false,
+    "readiness": false,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": false,
+   "failed": [
+    "checklist",
+    "cartons",
+    "readiness"
+   ]
+  },
+  {
+   "id": "held-full-month-comma",
+   "family": "held_out",
+   "description": "Dates like 'March 2, 2026' (US order)",
+   "checks": {
+    "route": true,
+    "checklist": false,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": false,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": false,
+   "failed": [
+    "checklist",
+    "readiness"
+   ]
+  },
+  {
+   "id": "held-ref-no-label",
+   "family": "held_out",
+   "description": "'Ref No.:' label on the invoice",
+   "checks": {
+    "route": true,
+    "checklist": false,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": false,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": false,
+   "failed": [
+    "checklist",
+    "readiness"
+   ]
+  },
+  {
+   "id": "held-received-on",
+   "family": "held_out",
+   "description": "'Received on 11 March 2026' (no colon)",
+   "checks": {
+    "route": true,
+    "checklist": false,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": false,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": false,
+   "failed": [
+    "checklist",
+    "readiness"
+   ]
+  },
+  {
+   "id": "held-ctns",
+   "family": "held_out",
+   "description": "Abbreviation 'ctns' for cartons",
+   "checks": {
+    "route": true,
+    "checklist": false,
+    "conflicts": true,
+    "cartons": false,
+    "readiness": false,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": false,
+   "failed": [
+    "checklist",
+    "cartons",
+    "readiness"
+   ]
+  },
+  {
+   "id": "held-lowercase-labels",
+   "family": "held_out",
+   "description": "Field labels in lower case ('shipper:', 'consignee:')",
+   "checks": {
+    "route": true,
+    "checklist": false,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": false,
+    "mismatch": true,
+    "fields": false,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": false,
+   "failed": [
+    "checklist",
+    "readiness",
+    "fields"
+   ]
+  },
+  {
+   "id": "held-signed-by",
+   "family": "held_out",
+   "description": "'Signed by Harbor Supply Co' instead of 'Signed:'",
+   "checks": {
+    "route": true,
+    "checklist": false,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": false,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": false,
+   "failed": [
+    "checklist",
+    "readiness"
+   ]
+  },
+  {
+   "id": "held-surveyed-by",
+   "family": "held_out",
+   "description": "'Surveyed by:' instead of 'Surveyor:'",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "held-dotted-date",
+   "family": "held_out",
+   "description": "Dates like 11.03.2026",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "id": "held-unicode-name",
+   "family": "held_out",
+   "description": "Shipper with non-Latin letters (Soci\u00e9t\u00e9 G\u00e9n\u00e9rale d'Export)",
+   "checks": {
+    "route": true,
+    "checklist": true,
+    "conflicts": true,
+    "cartons": true,
+    "readiness": true,
+    "mismatch": true,
+    "fields": true,
+    "citations": true,
+    "guardrail": true,
+    "consistency": true
+   },
+   "pass": true,
+   "failed": []
+  }
+ ]
+}

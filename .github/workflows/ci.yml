@@ -1,0 +1,40 @@
+# Every push and pull request must pass the tests, the evaluation gate and the security suite before it can merge.
+# A merge to main builds the image; deploying it is a manual approval step (see docs/DEPLOYMENT.md, "Release process").
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { python: ["3.10", "3.12"] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Tests (pipeline, red team, eval gate, bias/privacy, API, resilience)
+        run: pytest -q
+      - name: Evaluation report (57 cases)
+        run: python eval/run_eval.py --label ci
+      - name: Safety gate - fail the build on any false "ready"
+        run: python -c "import json,sys; s=json.load(open('eval/results/ci.json'))['summary']; print(s['passed'],'of',s['cases'],'pass; false ready:',s['false_ready']); sys.exit(1 if s['false_ready'] else 0)"
+      - name: Red-team report (16 attacks; the pass/fail gate is in pytest)
+        run: python eval/run_redteam.py --label ci
+      - name: Performance budget (rule-based path p95 must stay under 50 ms)
+        run: python ops/loadtest.py --n 400 --json | python -c "import json,sys; r=json.load(sys.stdin); print(r); assert r['errors']==0 and r['p95_ms']<50"
+  image:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          build-args: BUILD_SHA=${{ github.sha }}
+          tags: ghcr.io/${{ github.repository }}:${{ github.sha }},ghcr.io/${{ github.repository }}:latest

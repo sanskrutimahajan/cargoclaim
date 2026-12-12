@@ -1,0 +1,8 @@
+{
+  "bill_of_lading": {"required_fields": ["shipment_id", "shipper", "consignee", "quantity", "date"]},
+  "commercial_invoice": {"required_fields": ["shipment_id", "quantity", "value", "date"]},
+  "packing_list": {"required_fields": ["shipment_id", "quantity", "weight"]},
+  "delivery_receipt": {"required_fields": ["shipment_id", "date", "good", "damaged", "signed"]},
+  "damage_report": {"required_fields": ["shipment_id", "date", "surveyor"]},
+  "photos": {"required_fields": ["date"]}
+}

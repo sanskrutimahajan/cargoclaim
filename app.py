@@ -1,0 +1,378 @@
+"""CargoClaim: claims console for cargo-claims coordinators. Run:  streamlit run app.py"""
+import json, re, time
+from html import escape
+from pathlib import Path
+import streamlit as st
+import audit, feedback, graph, memory, security, tools, ui, versioning
+
+st.set_page_config(page_title="CargoClaim", page_icon="📦", layout="wide", initial_sidebar_state="collapsed")
+st.markdown(ui.CSS, unsafe_allow_html=True)
+H = lambda html: st.markdown(html, unsafe_allow_html=True)
+
+memory.seed_profile()
+SAMPLE_DIR = Path(__file__).parent / "data" / "samples"
+EXAMPLES = ["bl4471_incomplete", "bl4471_complete", "bl4471_wrong_shipment", "shortage_gl7788"]
+INSURERS = {i: tools.load_checklist(i)["insurer_name"].replace("SYNTHETIC", "demo") for i in tools.CHECKLISTS}
+NAME = lambda t: tools.DOC_NAMES.get(t, t.replace("_", " ")).capitalize()
+
+def and_list(items):
+    items = list(items)
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+def status_of(out):
+    """(tone, label) for a finished check."""
+    if not out: return "idle", "Not checked"
+    if out["outcome"] == "asked_user": return "bad", "On hold"
+    if out["outcome"] == "response_only": return "bad", "Not checked"
+    if out.get("packet", {}).get("claim_readiness", "").startswith("ready"): return "ok", "Ready to file"
+    open_notes = {n["note"] for n in out.get("security_notices", []) if n["kind"] == "instruction_like_text" and not n.get("reviewed")}
+    if open_notes and set(out.get("packet", {}).get("unresolved_issues", [])) <= open_notes:
+        return "warn", "Needs review"                              # only the coordinator's own review is pending
+    return "warn", "Waiting on customer"
+
+# ---------------- state + actions (callbacks run before the page redraws) ----------------
+ss = st.session_state
+ss.setdefault("claim", ""); ss.setdefault("ver", 0); ss.setdefault("out", None)
+ss.setdefault("insurer", memory.load_profile().get("default_insurer", "atlas_marine"))
+ss.setdefault("reviewed", []); ss.setdefault("confirmed", [])     # coordinator decisions, keyed to document content
+
+def reset_acks(): ss.reviewed = []; ss.confirmed = []
+
+def who():
+    prof = memory.load_profile()
+    return prof.get("user", "unknown"), prof.get("role", "coordinator")
+
+def check():
+    prof = memory.load_profile(); t = time.perf_counter()
+    ss.out = graph.run(ss.claim, insurer_id=ss.insurer, profile=prof, reviewed=ss.reviewed, confirmed=ss.confirmed)
+    audit.log_run(ss.out, ss.claim, ss.insurer, actor=prof.get("user", "unknown"), role=prof.get("role", "coordinator"),
+                  latency_ms=(time.perf_counter() - t) * 1000)
+
+def set_claim(text, run=True, keep_acks=False):
+    ss.claim = text; ss.ver += 1; ss.out = None
+    if not keep_acks: reset_acks()
+    if run and text.strip(): check()
+
+def mark_reviewed(notice):
+    """Coordinator has read the flagged document. Logged; the notice stops blocking 'ready' for this exact text only."""
+    actor, role = who()
+    audit.log_action("security_notice_reviewed", ss.claim, actor, role, doc_id=notice["doc_id"])
+    ss.reviewed = ss.reviewed + [notice["key"]]; check()
+
+def confirm_document(m):
+    """Coordinator says the document belongs to this claim despite its shipment ID. Logged and kept on the packet."""
+    actor, role = who()
+    audit.log_action("shipment_mismatch_confirmed", ss.claim, actor, role, doc_id=m["doc_id"])
+    ss.confirmed = ss.confirmed + [m["key"]]; check()
+
+def remove_document(doc_id):
+    actor, role = who()
+    audit.log_action("document_removed", ss.claim, actor, role, doc_id=doc_id)
+    set_claim(tools.remove_document(ss.claim, doc_id), keep_acks=True)
+
+def sync_edit(key, run=False):
+    """run=True for the New-claim box: the check starts as soon as the pasted text is applied (no second click)."""
+    ss.claim = ss[key]; ss.out = None
+    if run and ss.claim.strip():
+        reset_acks(); check()
+
+def editor(height, placeholder="", run=False):
+    key = f"edit_{ss.ver}"
+    st.text_area("Document text", value=ss.claim, key=key, height=height, label_visibility="collapsed",
+                 placeholder=placeholder, on_change=sync_edit, args=(key, run))
+
+def change_insurer(key):
+    ss.insurer = ss[key]
+    if ss.out: check()
+
+def open_example(name): set_claim((SAMPLE_DIR / f"{name}.txt").read_text())
+
+def use_uploads():
+    parts = []
+    for u in ss.uploads or []:
+        text = u.getvalue().decode("utf-8", "ignore"); stem = Path(u.name).stem
+        parts.append(text if text.lstrip().startswith("---") else f"--- {stem.replace('_', ' ').title()} ({stem}) ---\n{text}")
+    set_claim("\n".join(parts))
+
+def add_document():
+    if ss.extra.strip():
+        text = ss.extra.strip(); ss.extra = ""; set_claim(ss.claim.rstrip() + "\n" + text, keep_acks=True)
+
+def remember(shipper, items):
+    try:
+        for i in items: memory.remember_gap(shipper, i)
+    except ValueError as e:
+        st.toast(f"Not saved: {e}")
+
+def close_claim(): set_claim("", run=False)
+
+REASON_LABELS = {"missed_issue": "It missed a problem", "false_alarm": "It flagged something that was fine", "unclear_request": "A request was unclear",
+                 "wrong_extraction": "It read a document wrongly", "other": "Something else"}
+
+def send_feedback(trace_id, rating):
+    reason = ss.get(f"reason_{trace_id}", "other") if rating == "down" else None
+    try:
+        feedback.record(trace_id, rating, reason); ss.setdefault("rated", set()).add(trace_id); st.toast("Thanks. Your feedback was saved.")
+    except ValueError as e:
+        st.toast(f"Feedback not saved: {e}")
+
+@st.cache_data(show_spinner=False)
+def queue_row(name, insurer, profile_json):
+    text = (SAMPLE_DIR / f"{name}.txt").read_text()
+    out = graph.run(text, insurer_id=insurer, profile=json.loads(profile_json))
+    docs = tools.parse_documents(text)
+    bol = next((d for d in docs if d["doc_type"] == "bill_of_lading"), None)
+    goods = (re.search(r"Goods:\s*(.+?)\.", bol["text"]) or [None, ""])[1] if bol else ""
+    f = tools.extract_fields(bol) if bol else {}
+    comp = out.get("completeness", [])
+    return {"shipment": f.get("shipment_id"), "goods": goods, "shipper": f.get("shipper"), "consignee": f.get("consignee"),
+            "have": sum(c["status"] == "present" for c in comp), "need": len(comp), "status": status_of(out),
+            "due": (out.get("packet", {}).get("notice_of_loss_due") or "")[:10], "docs": len(docs)}
+
+# ---------------- app bar ----------------
+input_error = security.check_size(security.normalize(ss.claim)) if ss.claim.strip() else None
+docs = tools.parse_documents(ss.claim) if ss.claim.strip() and not input_error else []
+bar, ins = st.columns([3, 1.3], vertical_alignment="center")
+bar.markdown(ui.appbar("Claims console"), unsafe_allow_html=True)
+ins.selectbox("Insurer", list(INSURERS), index=list(INSURERS).index(ss.insurer), format_func=lambda i: f"Insurer: {INSURERS[i]}",
+              key=f"ins_{ss.ver}", on_change=change_insurer, args=(f"ins_{ss.ver}",), label_visibility="collapsed")
+H(ui.RULE)
+profile = memory.load_profile()
+
+# =============================== HOME: claims queue ===============================
+if not docs:
+    if input_error:
+        H(ui.alert("bad", f"<b>Upload not checked.</b> {escape(input_error)}"))
+    H(ui.page_heading("Open claims", f"{len(EXAMPLES)} claims · checked against the {INSURERS[ss.insurer]} document requirements"))
+    st.write("")
+    with st.container(border=True):
+        widths = [1.5, 2, 1.4, 1.6, 1.3, 0.8]
+        for col, h in zip(st.columns(widths, vertical_alignment="center"),
+                          ["Shipment", "Shipper → consignee", "Documents", "Status", "Notice due", ""]):
+            col.markdown(ui.qh(h), unsafe_allow_html=True)
+        for name in EXAMPLES:
+            r = queue_row(name, ss.insurer, json.dumps(profile, sort_keys=True))
+            H('<div style="height:1px;background:var(--line);margin:2px 0"></div>')
+            c = st.columns(widths, vertical_alignment="center")
+            c[0].markdown(ui.qcell(r["shipment"], r["goods"], mono=True), unsafe_allow_html=True)
+            c[1].markdown(ui.qcell(r["shipper"], r["consignee"]), unsafe_allow_html=True)
+            if r["need"]:
+                c[2].markdown(ui.qdocs(r["have"], r["need"], r["status"][0]), unsafe_allow_html=True)
+            else:
+                c[2].markdown(ui.qcell(f"{r['docs']} received", "check stopped"), unsafe_allow_html=True)
+            c[3].markdown(ui.qstatus(*r["status"]), unsafe_allow_html=True)
+            c[4].markdown(ui.qcell(ui.nice_date(r["due"]) if r["due"] else "—"), unsafe_allow_html=True)
+            c[5].button("Open", key=f"open_{name}", on_click=open_example, args=(name,), width="stretch")
+        H('<div style="height:6px"></div>')
+
+    st.write("")
+    left, right = st.columns([1.6, 1])
+    with left:
+        with st.container(border=True):
+            st.markdown("**New claim**")
+            st.caption("Upload the claim documents as .txt files, or paste their text.")
+            st.file_uploader("Claim documents", type=["txt"], accept_multiple_files=True, key="uploads", label_visibility="collapsed")
+            st.button("Create claim from files", on_click=use_uploads, disabled=not ss.get("uploads"), type="primary")
+            with st.expander("Paste document text instead"):
+                editor(180, "Start each document with a title line, for example:\n--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: ...",
+                       run=True)
+                st.button("Create claim from text", on_click=check, disabled=not ss.claim.strip())
+    with right:
+        with st.container(border=True):
+            st.markdown("**Shipper history**")
+            gaps = profile.get("recurring_gaps", {})
+            if gaps:
+                for s, items in gaps.items():
+                    st.markdown(f"{s} has often forgotten the {and_list(tools.DOC_NAMES.get(i, i) for i in items)}.")
+                st.caption("These documents are asked for first on that shipper's next claim.")
+            else:
+                st.caption("Nothing saved yet.")
+    st.stop()
+
+# =============================== CLAIM VIEW ===============================
+out = ss.out
+bol = next((d for d in docs if d["doc_type"] == "bill_of_lading"), None)
+f = tools.extract_fields(bol) if bol else {}
+shipment = (out or {}).get("shipment_id") or f.get("shipment_id")
+shipper = (out or {}).get("shipper") or f.get("shipper")
+p = (out or {}).get("packet", {})
+comp = (out or {}).get("completeness", [])
+conflicts = [x for x in (out or {}).get("findings", []) if x["type"] == "conflict"]
+missing = [c for c in comp if c["status"] == "missing"]
+incomplete = [c for c in comp if c["status"] == "incomplete"]
+qs = (out or {}).get("questions", [])
+tone, status = status_of(out)
+blocked = tone == "bad"
+due = (p.get("notice_of_loss_due") or "")[:10]
+
+st.button("← All claims", on_click=close_claim)
+H(ui.claim_header(shipment, tone, status, [
+    ("Shipper", shipper or "—"), ("Consignee", f.get("consignee") or "—"), ("Insurer", INSURERS[ss.insurer]),
+    ("Required documents", f"{sum(c['status'] == 'present' for c in comp)} of {len(comp)}" if comp else "—"),
+    ("Notice of loss due", ui.nice_date(due) if due else "—")]))
+
+# Security notices come first: the coordinator must look at a flagged document before acting on anything below it.
+notices = (out or {}).get("security_notices", [])
+open_notices = [n for n in notices if n["kind"] == "instruction_like_text" and not n.get("reviewed")]
+if notices:
+    for n in notices:
+        if n["kind"] != "instruction_like_text":
+            H(ui.alert("idle", escape(n["note"]) + "."))
+        elif n.get("reviewed"):
+            H(ui.alert("idle", f"<b>{escape(n['doc_id'])} reviewed.</b> You confirmed you read it; its instruction-like text "
+                               "was ignored by the checks. This review is recorded in the audit log."))
+        else:
+            H(ui.alert("bad", f"<b>Review this document first.</b> {escape(n['note'])}. Until you mark it as reviewed, "
+                              "the claim cannot show as ready."))
+            if n.get("excerpt"):
+                with st.expander(f"Show the flagged text in {n['doc_id']}", expanded=True):
+                    st.text(n["excerpt"])                                   # st.text never renders HTML or Markdown
+            st.button(f"Mark {n['doc_id']} as reviewed", key=f"rev_{n['key']}", on_click=mark_reviewed, args=(n,), type="primary",
+                      help="Confirms you read this document and will not act on the instruction in it. Recorded in the audit log.")
+
+if not out:
+    H(ui.alert("idle", "The documents changed since the last check. Click <b>Check claim</b> to update the results."))
+elif blocked:
+    H(ui.alert("bad", "<b>Check stopped.</b> One document belongs to a different shipment, so nothing else was checked. "
+                      "Remove it, or confirm it belongs to this claim, below."))
+elif tone == "ok":
+    H(ui.alert("ok", "<b>All required documents are in and they agree.</b> This claim can be filed with the insurer."))
+else:
+    bits = []
+    if missing: bits.append(f"{len(missing)} document{'s' if len(missing) > 1 else ''} missing")
+    if incomplete: bits.append(f"{len(incomplete)} incomplete")
+    if conflicts: bits.append(f"{len(conflicts)} mismatch{'es' if len(conflicts) > 1 else ''} between documents")
+    if bits:
+        lead = "After reviewing the flagged document, send" if open_notices else "Send"
+        H(ui.alert("warn", f"<b>{escape(', '.join(bits).capitalize())}.</b> {lead} the requests below to the customer, then add their reply."))
+    else:
+        H(ui.alert("warn", "<b>Every required document is in.</b> Mark the flagged document as reviewed to finish the check."))
+
+main, side = st.columns([2.3, 1], gap="large")
+
+# ---------------- side: documents + shipper history + actions ----------------
+with side:
+    rows = []
+    if comp:
+        for c in comp:
+            t, ic = {"present": ("ok", "✓"), "incomplete": ("warn", "!"), "missing": ("idle", "–")}[c["status"]]
+            rows.append((t, ic, NAME(c["item"]), c["source_document"] or "Missing", c["status"] == "missing"))
+        required = {c["item"] for c in comp}
+        extra = [d for d in docs if d["doc_type"] not in required]
+    else:
+        extra = docs
+    mism = {m["doc_id"] for m in (out or {}).get("mismatches", [])}
+    for d in extra:
+        informal = d["doc_type"] in ("email", "other") or d["doc_type"] not in tools.DOC_NAMES
+        t = "bad" if d["doc_id"] in mism else ("idle" if informal else "brand")
+        sub = ("Different shipment" if d["doc_id"] in mism else "Informal, not on the checklist" if informal
+               else "Not required by this insurer" if comp else d["doc_id"])
+        name = d["doc_id"] if d["doc_id"] == d["header"] else f"{NAME(d['doc_type'])} · {d['doc_id']}"
+        rows.append((t, "✉" if d["doc_type"] == "email" else "•", name, sub, False))
+    H(ui.doc_panel(f"Documents ({len(docs)} in file)", rows))
+    a, b = st.columns(2)
+    a.button("Check claim" if not out else "Check again", type="primary", on_click=check, width="stretch")
+    with b.popover("Edit text", width="stretch"):
+        editor(320)
+    st.write("")
+    known = profile.get("recurring_gaps", {}).get(shipper, [])
+    H(ui.mem_panel(shipper, and_list(tools.DOC_NAMES.get(i, i) for i in known) if known else ""))
+    new = [c["item"] for c in missing if c["item"] not in set(known)]
+    if shipper and new:
+        st.button("Save missing items to history", on_click=remember, args=(shipper, new), width="stretch",
+                  help=f"Remember that {shipper} often forgets the {and_list(tools.DOC_NAMES.get(n, n) for n in new)}. "
+                       "Next time, these documents are asked for first.")
+
+# ---------------- main: work area ----------------
+with main:
+    if not out:
+        st.stop()
+    if blocked:
+        with st.container(border=True):
+            st.markdown("**Please confirm**")
+            H(ui.requests(qs))
+            for m in out.get("mismatches", []):
+                r1, r2 = st.columns(2)
+                r1.button(f"Remove {m['doc_id']} from this claim", key=f"rm_{m['key']}", on_click=remove_document,
+                          args=(m["doc_id"],), type="primary", width="stretch",
+                          help="Takes the document out of this claim and checks the rest. Recorded in the audit log.")
+                r2.button(f"Confirm {m['doc_id']} belongs here", key=f"ok_{m['key']}", on_click=confirm_document,
+                          args=(m,), width="stretch",
+                          help="Use only if the shipment ID on the document is a typo. The check continues, the confirmation "
+                               "is listed on the claim summary, and it is recorded in the audit log.")
+        with st.expander("Audit log"):
+            H(ui.audit(out["trace"]))
+        st.stop()
+
+    tabs = st.tabs([f"Requests ({len(qs)})", "Checklist", "Cartons", "Timeline", "Summary", "Audit log"])
+    with tabs[0]:
+        if not qs:
+            st.success("Nothing to request. Every required document is in and the documents agree.")
+        else:
+            with st.container(border=True):
+                H(ui.requests(qs))
+            msg = ("Hello,\n\nTo complete the cargo claim for shipment " + str(shipment or "") + ", we still need the following:\n\n"
+                   + "\n".join(f"{i}. {q['question']}" for i, q in enumerate(qs, 1)) + "\n\nThank you.")
+            with st.expander("Email draft to the customer"):
+                st.code(msg, language=None, wrap_lines=True)
+        with st.expander("Add a document the customer sent"):
+            st.text_area("New document", key="extra", height=110, label_visibility="collapsed",
+                         placeholder="--- Packing List (PL-5520) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.")
+            st.button("Add and check again", type="primary", on_click=add_document)
+
+    with tabs[1]:
+        st.caption(f"Requirements from {INSURERS[ss.insurer]}.")
+        H("".join(ui.check_row(c["status"], NAME(c["item"]), c["source_document"], c["requirement"], c["note"]) for c in comp))
+
+    with tabs[2]:
+        r = out.get("recon")
+        if r: H(ui.cartons(r))
+        for x in out.get("findings", []):
+            why = (x.get("basis") or {}).get("text")
+            if x["type"] == "conflict":
+                H(ui.finding(f"{x['note']}: {x['doc_a']} says {x['value_a']}, but {x['doc_b']} says {x['value_b']}.", why, "bad"))
+            else:
+                H(ui.finding(x["note"], why, "ok"))
+        if not r and not out.get("findings"):
+            st.caption("The delivery receipt has no carton counts to compare.")
+
+    with tabs[3]:
+        H(ui.timeline(out.get("timeline", [])))
+
+    with tabs[4]:
+        rows = [("Shipment", escape(str(shipment or "—"))), ("Insurer", escape(INSURERS[ss.insurer])), ("Status", escape(status)),
+                ("Notice of loss due", escape(ui.nice_date(due)) if due else "—")]
+        if p.get("unresolved_issues"):
+            rows.append(("Still open", "<br>".join(escape(i) for i in p["unresolved_issues"])))
+        if p.get("coordinator_confirmations"):
+            rows.append(("Confirmed by coordinator", "<br>".join(escape(i) for i in p["coordinator_confirmations"])))
+        rows.append(("Documents in file", "<br>".join(escape(d["doc_id"] if d["doc_id"] == d["header"] else f"{NAME(d['doc_type'])} · {d['doc_id']}")
+                                                    for d in docs)))
+        if out.get("summary"): rows.append(("Summary", escape(out["summary"])))
+        with st.container(border=True):
+            H(ui.summary(rows))
+        if out.get("guardrail_hits"):
+            st.error("Some wording about fault, coverage or payment was found, so the written summary was held back.")
+        elif out.get("summary_withheld"):
+            st.warning(f"The written summary was held back ({out['summary_withheld']}). The checks above are unaffected.")
+        st.caption(p.get("note", ""))
+        tid = out.get("trace_id")
+        if tid and tid not in ss.get("rated", set()):
+            with st.container(border=True):
+                st.markdown("**Was this check useful?**")
+                a, b, c = st.columns([1, 1, 2.2], vertical_alignment="center")
+                a.button("Useful", key=f"up_{tid}", on_click=send_feedback, args=(tid, "up"), width="stretch")
+                b.button("Not useful", key=f"dn_{tid}", on_click=send_feedback, args=(tid, "down"), width="stretch")
+                c.selectbox("If not useful, what went wrong?", list(REASON_LABELS), format_func=REASON_LABELS.get,
+                            key=f"reason_{tid}", label_visibility="collapsed")
+        elif tid:
+            st.caption("Feedback received. Thank you.")
+        st.download_button("Download summary (JSON)", json.dumps({k: out.get(k) for k in
+                           ("packet", "completeness", "findings", "timeline", "questions")}, indent=2),
+                           file_name=f"claim_{shipment or 'summary'}.json", mime="application/json")
+
+    with tabs[5]:
+        st.caption(f"Each step of the check: what it set out to do, the tool it used, and what it found. Engine: {graph.engine_name()}.")
+        v = versioning.provenance()
+        st.caption(f"Trace {out.get('trace_id')} · {out.get('latency_ms')} ms · app {v['app_version']} · prompt {v['prompt_hash']} · rules {v['kb_hash']}")
+        H(ui.audit(out["trace"]))

@@ -1,0 +1,13 @@
+--- Bill of Lading (BOL-7788) ---
+Shipment ID: GL-7788. Shipper: Nordic Glassworks. Consignee: Harbor Supply Co.
+Goods: 30 cartons, glassware. Ship date: 5 April 2026.
+--- Commercial Invoice (INV-4410) ---
+Ref: GL-7788. 30 cartons glassware. Value: $9,500. Date: 4 April 2026.
+--- Packing List (PL-8831) ---
+Ref: GL-7788. 30 cartons, total weight 600 kg. Date: 4 April 2026.
+--- Delivery Receipt (POD-5512) ---
+Ref: GL-7788. Received: 14 April 2026. 25 cartons in good condition, 2 cartons damaged, 3 cartons missing. Signed: Harbor Supply Co.
+--- Damage Report (SVY-203) ---
+Ref: GL-7788. Survey date: 15 April 2026. 2 cartons cracked. Surveyor: Coastal Surveys Ltd.
+--- Photos (PHOTO-SET-2) ---
+Ref: GL-7788. 4 photos of damaged cartons. Date: 15 April 2026.

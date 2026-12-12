@@ -1,0 +1,7 @@
+{
+  "user": "coordinator_demo",
+  "role": "coordinator",
+  "default_insurer": "atlas_marine",
+  "question_style": "short",
+  "recurring_gaps": {"Acme Exports": ["packing_list"]}
+}

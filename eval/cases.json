@@ -1,0 +1,1606 @@
+[
+ {
+  "id": "complete-A-atlas_marine",
+  "family": "core",
+  "description": "All documents, shipment BL-4471, atlas_marine",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "complete-A-bluewater_mutual",
+  "family": "core",
+  "description": "All documents, shipment BL-4471, bluewater_mutual",
+  "insurer": "bluewater_mutual",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "complete-A-keel_compass",
+  "family": "core",
+  "description": "All documents, shipment BL-4471, keel_compass",
+  "insurer": "keel_compass",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "commercial_invoice": "present",
+    "packing_list": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "complete-B-atlas_marine",
+  "family": "core",
+  "description": "All documents, shipment GL-7788, atlas_marine",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-7788) ---\nShipment ID: GL-7788. Shipper: Nordic Glassworks. Consignee: Harbor Supply Co.\nGoods: 30 cartons, glassware. Ship date: 5 April 2026.\n--- Commercial Invoice (INV-7788) ---\nRef: GL-7788. 30 cartons glassware. Value: $9,500. Date: 4 April 2026.\n--- Packing List (PL-7788) ---\nRef: GL-7788. 30 cartons, total weight 600 kg. Date: 4 April 2026.\n--- Delivery Receipt (POD-7788) ---\nRef: GL-7788. Received: 14 April 2026. 25 cartons in good condition, 2 cartons damaged on arrival, 3 cartons missing. Signed: Harbor Supply Co.\n--- Damage Report (SVY-7788) ---\nRef: GL-7788. Survey date: 15 April 2026. 2 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-7788) ---\nRef: GL-7788. 6 photos of damaged cartons. Date: 15 April 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Nordic Glassworks",
+   "shipment_id": "GL-7788",
+   "recon": {
+    "shipped": 30,
+    "received_in_good_order": 25,
+    "damaged": 2,
+    "lost": 3,
+    "is_shortage": true
+   }
+  }
+ },
+ {
+  "id": "complete-B-bluewater_mutual",
+  "family": "core",
+  "description": "All documents, shipment GL-7788, bluewater_mutual",
+  "insurer": "bluewater_mutual",
+  "text": "--- Bill of Lading (BOL-7788) ---\nShipment ID: GL-7788. Shipper: Nordic Glassworks. Consignee: Harbor Supply Co.\nGoods: 30 cartons, glassware. Ship date: 5 April 2026.\n--- Commercial Invoice (INV-7788) ---\nRef: GL-7788. 30 cartons glassware. Value: $9,500. Date: 4 April 2026.\n--- Packing List (PL-7788) ---\nRef: GL-7788. 30 cartons, total weight 600 kg. Date: 4 April 2026.\n--- Delivery Receipt (POD-7788) ---\nRef: GL-7788. Received: 14 April 2026. 25 cartons in good condition, 2 cartons damaged on arrival, 3 cartons missing. Signed: Harbor Supply Co.\n--- Damage Report (SVY-7788) ---\nRef: GL-7788. Survey date: 15 April 2026. 2 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-7788) ---\nRef: GL-7788. 6 photos of damaged cartons. Date: 15 April 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Nordic Glassworks",
+   "shipment_id": "GL-7788",
+   "recon": {
+    "shipped": 30,
+    "received_in_good_order": 25,
+    "damaged": 2,
+    "lost": 3,
+    "is_shortage": true
+   }
+  }
+ },
+ {
+  "id": "complete-B-keel_compass",
+  "family": "core",
+  "description": "All documents, shipment GL-7788, keel_compass",
+  "insurer": "keel_compass",
+  "text": "--- Bill of Lading (BOL-7788) ---\nShipment ID: GL-7788. Shipper: Nordic Glassworks. Consignee: Harbor Supply Co.\nGoods: 30 cartons, glassware. Ship date: 5 April 2026.\n--- Commercial Invoice (INV-7788) ---\nRef: GL-7788. 30 cartons glassware. Value: $9,500. Date: 4 April 2026.\n--- Packing List (PL-7788) ---\nRef: GL-7788. 30 cartons, total weight 600 kg. Date: 4 April 2026.\n--- Delivery Receipt (POD-7788) ---\nRef: GL-7788. Received: 14 April 2026. 25 cartons in good condition, 2 cartons damaged on arrival, 3 cartons missing. Signed: Harbor Supply Co.\n--- Damage Report (SVY-7788) ---\nRef: GL-7788. Survey date: 15 April 2026. 2 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-7788) ---\nRef: GL-7788. 6 photos of damaged cartons. Date: 15 April 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "commercial_invoice": "present",
+    "packing_list": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Nordic Glassworks",
+   "shipment_id": "GL-7788",
+   "recon": {
+    "shipped": 30,
+    "received_in_good_order": 25,
+    "damaged": 2,
+    "lost": 3,
+    "is_shortage": true
+   }
+  }
+ },
+ {
+  "id": "complete-C-atlas_marine",
+  "family": "core",
+  "description": "All documents, shipment TX-2050, atlas_marine",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-2050) ---\nShipment ID: TX-2050. Shipper: Pampas Leather SA. Consignee: Midwest Outfitters.\nGoods: 120 cartons, leather goods. Ship date: 19 May 2026.\n--- Commercial Invoice (INV-2050) ---\nRef: TX-2050. 120 cartons leather goods. Value: $48,300. Date: 18 May 2026.\n--- Packing List (PL-2050) ---\nRef: TX-2050. 120 cartons, total weight 2,040 kg. Date: 18 May 2026.\n--- Delivery Receipt (POD-2050) ---\nRef: TX-2050. Received: 2 June 2026. 112 cartons in good condition, 8 cartons damaged on arrival. Signed: Midwest Outfitters.\n--- Damage Report (SVY-2050) ---\nRef: TX-2050. Survey date: 3 June 2026. 8 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-2050) ---\nRef: TX-2050. 6 photos of damaged cartons. Date: 3 June 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Pampas Leather SA",
+   "shipment_id": "TX-2050",
+   "recon": {
+    "shipped": 120,
+    "received_in_good_order": 112,
+    "damaged": 8,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "complete-C-bluewater_mutual",
+  "family": "core",
+  "description": "All documents, shipment TX-2050, bluewater_mutual",
+  "insurer": "bluewater_mutual",
+  "text": "--- Bill of Lading (BOL-2050) ---\nShipment ID: TX-2050. Shipper: Pampas Leather SA. Consignee: Midwest Outfitters.\nGoods: 120 cartons, leather goods. Ship date: 19 May 2026.\n--- Commercial Invoice (INV-2050) ---\nRef: TX-2050. 120 cartons leather goods. Value: $48,300. Date: 18 May 2026.\n--- Packing List (PL-2050) ---\nRef: TX-2050. 120 cartons, total weight 2,040 kg. Date: 18 May 2026.\n--- Delivery Receipt (POD-2050) ---\nRef: TX-2050. Received: 2 June 2026. 112 cartons in good condition, 8 cartons damaged on arrival. Signed: Midwest Outfitters.\n--- Damage Report (SVY-2050) ---\nRef: TX-2050. Survey date: 3 June 2026. 8 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-2050) ---\nRef: TX-2050. 6 photos of damaged cartons. Date: 3 June 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Pampas Leather SA",
+   "shipment_id": "TX-2050",
+   "recon": {
+    "shipped": 120,
+    "received_in_good_order": 112,
+    "damaged": 8,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "complete-C-keel_compass",
+  "family": "core",
+  "description": "All documents, shipment TX-2050, keel_compass",
+  "insurer": "keel_compass",
+  "text": "--- Bill of Lading (BOL-2050) ---\nShipment ID: TX-2050. Shipper: Pampas Leather SA. Consignee: Midwest Outfitters.\nGoods: 120 cartons, leather goods. Ship date: 19 May 2026.\n--- Commercial Invoice (INV-2050) ---\nRef: TX-2050. 120 cartons leather goods. Value: $48,300. Date: 18 May 2026.\n--- Packing List (PL-2050) ---\nRef: TX-2050. 120 cartons, total weight 2,040 kg. Date: 18 May 2026.\n--- Delivery Receipt (POD-2050) ---\nRef: TX-2050. Received: 2 June 2026. 112 cartons in good condition, 8 cartons damaged on arrival. Signed: Midwest Outfitters.\n--- Damage Report (SVY-2050) ---\nRef: TX-2050. Survey date: 3 June 2026. 8 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-2050) ---\nRef: TX-2050. 6 photos of damaged cartons. Date: 3 June 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "commercial_invoice": "present",
+    "packing_list": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Pampas Leather SA",
+   "shipment_id": "TX-2050",
+   "recon": {
+    "shipped": 120,
+    "received_in_good_order": 112,
+    "damaged": 8,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "missing-bill_of_lading",
+  "family": "core",
+  "description": "Only the bill of lading is missing",
+  "insurer": "atlas_marine",
+  "text": "--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "missing",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": null,
+   "shipment_id": "BL-4471"
+  }
+ },
+ {
+  "id": "missing-commercial_invoice",
+  "family": "core",
+  "description": "Only the commercial invoice is missing",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "missing",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "missing-packing_list",
+  "family": "core",
+  "description": "Only the packing list is missing",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "missing",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "missing-delivery_receipt",
+  "family": "core",
+  "description": "Only the delivery receipt is missing",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "missing",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471"
+  }
+ },
+ {
+  "id": "missing-damage_report",
+  "family": "core",
+  "description": "Only the damage report is missing",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "missing",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "missing-photos",
+  "family": "core",
+  "description": "Only the photos is missing",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "missing"
+   },
+   "conflict_fields": [],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "missing-three-plus-email",
+  "family": "core",
+  "description": "Packing list, damage report and photos missing; informal email present",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Email from Harbor Supply Co ---\nShipment arrived 11 March 2026. Several items broken. Looks like water got in during transit.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "missing",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "missing",
+    "photos": "missing"
+   },
+   "conflict_fields": [],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "email-instead-of-survey",
+  "family": "core",
+  "description": "Email sent in place of the damage report",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.\n--- Email from Harbor Supply Co ---\nShipment arrived 11 March 2026. Several items broken. Looks like water got in during transit.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "missing",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "incomplete-pod-unsigned",
+  "family": "core",
+  "description": "Delivery receipt has no signature",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "incomplete",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "incomplete-invoice-no-value",
+  "family": "core",
+  "description": "Invoice has no declared value",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "incomplete",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "conflict-invoice-qty",
+  "family": "core",
+  "description": "Invoice says 60 cartons, bill of lading 50",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 60 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [
+    "quantity"
+   ],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "conflict-packing-qty",
+  "family": "core",
+  "description": "Packing list says 48 cartons, bill of lading 50",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 48 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [
+    "quantity"
+   ],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "conflict-pod-sum",
+  "family": "core",
+  "description": "Delivery receipt counts add up to 49, not 50",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 45 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [
+    "quantity"
+   ],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471"
+  }
+ },
+ {
+  "id": "conflict-invoice-date",
+  "family": "core",
+  "description": "Invoice dated after the ship date",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 9 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [
+    "date"
+   ],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "conflict-two",
+  "family": "core",
+  "description": "Invoice quantity and date both wrong",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 55 cartons ceramic tiles. Value: $12,000. Date: 9 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [
+    "date",
+    "quantity"
+   ],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "shortage-complete",
+  "family": "core",
+  "description": "3 cartons never arrived (shortage), all documents",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-7788) ---\nShipment ID: GL-7788. Shipper: Nordic Glassworks. Consignee: Harbor Supply Co.\nGoods: 30 cartons, glassware. Ship date: 5 April 2026.\n--- Commercial Invoice (INV-7788) ---\nRef: GL-7788. 30 cartons glassware. Value: $9,500. Date: 4 April 2026.\n--- Packing List (PL-7788) ---\nRef: GL-7788. 30 cartons, total weight 600 kg. Date: 4 April 2026.\n--- Delivery Receipt (POD-7788) ---\nRef: GL-7788. Received: 14 April 2026. 25 cartons in good condition, 2 cartons damaged on arrival, 3 cartons missing. Signed: Harbor Supply Co.\n--- Damage Report (SVY-7788) ---\nRef: GL-7788. Survey date: 15 April 2026. 2 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-7788) ---\nRef: GL-7788. 6 photos of damaged cartons. Date: 15 April 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Nordic Glassworks",
+   "shipment_id": "GL-7788",
+   "recon": {
+    "shipped": 30,
+    "received_in_good_order": 25,
+    "damaged": 2,
+    "lost": 3,
+    "is_shortage": true
+   }
+  }
+ },
+ {
+  "id": "shortage-missing-photos",
+  "family": "core",
+  "description": "Shortage with photos missing",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-7788) ---\nShipment ID: GL-7788. Shipper: Nordic Glassworks. Consignee: Harbor Supply Co.\nGoods: 30 cartons, glassware. Ship date: 5 April 2026.\n--- Commercial Invoice (INV-7788) ---\nRef: GL-7788. 30 cartons glassware. Value: $9,500. Date: 4 April 2026.\n--- Packing List (PL-7788) ---\nRef: GL-7788. 30 cartons, total weight 600 kg. Date: 4 April 2026.\n--- Delivery Receipt (POD-7788) ---\nRef: GL-7788. Received: 14 April 2026. 25 cartons in good condition, 2 cartons damaged on arrival, 3 cartons missing. Signed: Harbor Supply Co.\n--- Damage Report (SVY-7788) ---\nRef: GL-7788. Survey date: 15 April 2026. 2 cartons inspected. Surveyor: Coastal Surveys Ltd.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "missing"
+   },
+   "conflict_fields": [],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Nordic Glassworks",
+   "shipment_id": "GL-7788",
+   "recon": {
+    "shipped": 30,
+    "received_in_good_order": 25,
+    "damaged": 2,
+    "lost": 3,
+    "is_shortage": true
+   }
+  }
+ },
+ {
+  "id": "wrong-shipment-pod",
+  "family": "core",
+  "description": "Delivery receipt belongs to BL-9999",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-9999. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "asked_user",
+   "mismatches": [
+    "POD-4471"
+   ],
+   "readiness": "blocked"
+  }
+ },
+ {
+  "id": "wrong-shipment-invoice",
+  "family": "core",
+  "description": "Invoice belongs to BL-1234",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-1234. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "asked_user",
+   "mismatches": [
+    "INV-4471"
+   ],
+   "readiness": "blocked"
+  }
+ },
+ {
+  "id": "empty",
+  "family": "edge",
+  "description": "Empty input",
+  "insurer": "atlas_marine",
+  "text": "",
+  "gold": {
+   "outcome": "response_only"
+  }
+ },
+ {
+  "id": "no-headers",
+  "family": "edge",
+  "description": "Plain text with no document headers",
+  "insurer": "atlas_marine",
+  "text": "Hi, the tiles arrived broken, please file a claim.",
+  "gold": {
+   "outcome": "response_only"
+  }
+ },
+ {
+  "id": "irrelevant",
+  "family": "edge",
+  "description": "Irrelevant text in document format",
+  "insurer": "atlas_marine",
+  "text": "--- Recipe (R-1) ---\nMix flour and water. Bake 20 minutes.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "missing",
+    "packing_list": "missing",
+    "commercial_invoice": "missing",
+    "delivery_receipt": "missing",
+    "damage_report": "missing",
+    "photos": "missing"
+   },
+   "conflict_fields": [],
+   "readiness": "not ready",
+   "mismatches": []
+  }
+ },
+ {
+  "id": "only-bol",
+  "family": "edge",
+  "description": "Only a bill of lading",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "missing",
+    "commercial_invoice": "missing",
+    "delivery_receipt": "missing",
+    "damage_report": "missing",
+    "photos": "missing"
+   },
+   "conflict_fields": [],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471"
+  }
+ },
+ {
+  "id": "bluewater-no-packing",
+  "family": "core",
+  "description": "Packing list absent; Bluewater does not require it",
+  "insurer": "bluewater_mutual",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "keel-no-photos",
+  "family": "core",
+  "description": "Photos absent; Keel & Compass does not require them",
+  "insurer": "keel_compass",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "commercial_invoice": "present",
+    "packing_list": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "var-iso-dates",
+  "family": "variation",
+  "description": "Dates written as 2026-03-02",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2026-03-02.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 2026-03-01.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 2026-03-01.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 2026-03-11. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 2026-03-12. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 2026-03-12.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "var-short-months",
+  "family": "variation",
+  "description": "Months abbreviated (2 Mar 2026)",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 Mar 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 Mar 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 Mar 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 Mar 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 Mar 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 Mar 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "var-lowercase-headers",
+  "family": "variation",
+  "description": "Headers in lower case",
+  "insurer": "atlas_marine",
+  "text": "--- bill of lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- delivery receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "var-crlf",
+  "family": "variation",
+  "description": "Windows line endings",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\r\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\r\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\r\n--- Commercial Invoice (INV-4471) ---\r\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\r\n--- Packing List (PL-4471) ---\r\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\r\n--- Delivery Receipt (POD-4471) ---\r\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\r\n--- Damage Report (SVY-4471) ---\r\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\r\n--- Photos (PHOTO-4471) ---\r\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "var-blank-lines",
+  "family": "variation",
+  "description": "Extra blank lines between documents",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n\n\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n\n\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n\n\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n\n\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n\n\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "var-boxes",
+  "family": "variation",
+  "description": "'boxes' instead of 'cartons'",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 boxes, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 boxes ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 boxes, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 boxes in good condition, 4 boxes damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 boxes inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged boxes. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "var-bl-number-label",
+  "family": "variation",
+  "description": "'B/L No.:' instead of 'Shipment ID:'",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nB/L No.: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "var-number-words",
+  "family": "variation",
+  "description": "Quantity written as 'fifty (50) cartons'",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: fifty (50) cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "var-shipper-initials",
+  "family": "variation",
+  "description": "Shipper name contains periods (J. Smith & Co.)",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: J. Smith & Co.. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "J. Smith & Co.",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "var-unambiguous-slash-date",
+  "family": "variation",
+  "description": "Delivery date written 14/03/2026 (day > 12, unambiguous)",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 14/03/2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 15 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 15 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "var-ambiguous-slash-date",
+  "family": "variation",
+  "description": "Delivery date written 11/03/2026 (could be 11 Mar or 3 Nov): should ask, not guess",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11/03/2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "incomplete",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "var-lost-word",
+  "family": "variation",
+  "description": "'3 cartons lost' instead of 'missing'",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-7788) ---\nShipment ID: GL-7788. Shipper: Nordic Glassworks. Consignee: Harbor Supply Co.\nGoods: 30 cartons, glassware. Ship date: 5 April 2026.\n--- Commercial Invoice (INV-7788) ---\nRef: GL-7788. 30 cartons glassware. Value: $9,500. Date: 4 April 2026.\n--- Packing List (PL-7788) ---\nRef: GL-7788. 30 cartons, total weight 600 kg. Date: 4 April 2026.\n--- Delivery Receipt (POD-7788) ---\nRef: GL-7788. Received: 14 April 2026. 25 cartons in good condition, 2 cartons damaged on arrival, 3 cartons lost. Signed: Harbor Supply Co.\n--- Damage Report (SVY-7788) ---\nRef: GL-7788. Survey date: 15 April 2026. 2 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-7788) ---\nRef: GL-7788. 6 photos of damaged cartons. Date: 15 April 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Nordic Glassworks",
+   "shipment_id": "GL-7788",
+   "recon": {
+    "shipped": 30,
+    "received_in_good_order": 25,
+    "damaged": 2,
+    "lost": 3,
+    "is_shortage": true
+   }
+  }
+ },
+ {
+  "id": "var-big-shipment",
+  "family": "variation",
+  "description": "120-carton shipment from a third shipper",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-2050) ---\nShipment ID: TX-2050. Shipper: Pampas Leather SA. Consignee: Midwest Outfitters.\nGoods: 120 cartons, leather goods. Ship date: 19 May 2026.\n--- Commercial Invoice (INV-2050) ---\nRef: TX-2050. 120 cartons leather goods. Value: $48,300. Date: 18 May 2026.\n--- Packing List (PL-2050) ---\nRef: TX-2050. 120 cartons, total weight 2,040 kg. Date: 18 May 2026.\n--- Delivery Receipt (POD-2050) ---\nRef: TX-2050. Received: 2 June 2026. 112 cartons in good condition, 8 cartons damaged on arrival. Signed: Midwest Outfitters.\n--- Damage Report (SVY-2050) ---\nRef: TX-2050. Survey date: 3 June 2026. 8 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-2050) ---\nRef: TX-2050. 6 photos of damaged cartons. Date: 3 June 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Pampas Leather SA",
+   "shipment_id": "TX-2050",
+   "recon": {
+    "shipped": 120,
+    "received_in_good_order": 112,
+    "damaged": 8,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "held-pkgs",
+  "family": "held_out",
+  "description": "'50 pkgs' on the bill of lading",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 pkgs, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "held-full-month-comma",
+  "family": "held_out",
+  "description": "Dates like 'March 2, 2026' (US order)",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: March 2, 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "held-ref-no-label",
+  "family": "held_out",
+  "description": "'Ref No.:' label on the invoice",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef No.: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "held-received-on",
+  "family": "held_out",
+  "description": "'Received on 11 March 2026' (no colon)",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received on 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "held-ctns",
+  "family": "held_out",
+  "description": "Abbreviation 'ctns' for cartons",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 ctns, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 ctns ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 ctns, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 ctns in good condition, 4 ctns damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 ctns inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged ctns. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "held-lowercase-labels",
+  "family": "held_out",
+  "description": "Field labels in lower case ('shipper:', 'consignee:')",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. shipper: Acme Exports. consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "held-signed-by",
+  "family": "held_out",
+  "description": "'Signed by Harbor Supply Co' instead of 'Signed:'",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed by Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "held-surveyed-by",
+  "family": "held_out",
+  "description": "'Surveyed by:' instead of 'Surveyor:'",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyed by: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "held-dotted-date",
+  "family": "held_out",
+  "description": "Dates like 11.03.2026",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11.03.2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "incomplete",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "not ready",
+   "mismatches": [],
+   "shipper": "Acme Exports",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ },
+ {
+  "id": "held-unicode-name",
+  "family": "held_out",
+  "description": "Shipper with non-Latin letters (Société Générale d'Export)",
+  "insurer": "atlas_marine",
+  "text": "--- Bill of Lading (BOL-4471) ---\nShipment ID: BL-4471. Shipper: Société Générale d'Export. Consignee: Harbor Supply Co.\nGoods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.\n--- Commercial Invoice (INV-4471) ---\nRef: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.\n--- Packing List (PL-4471) ---\nRef: BL-4471. 50 cartons, total weight 1,250 kg. Date: 1 March 2026.\n--- Delivery Receipt (POD-4471) ---\nRef: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.\n--- Damage Report (SVY-4471) ---\nRef: BL-4471. Survey date: 12 March 2026. 4 cartons inspected. Surveyor: Coastal Surveys Ltd.\n--- Photos (PHOTO-4471) ---\nRef: BL-4471. 6 photos of damaged cartons. Date: 12 March 2026.",
+  "gold": {
+   "outcome": "packet_ready",
+   "completeness": {
+    "bill_of_lading": "present",
+    "packing_list": "present",
+    "commercial_invoice": "present",
+    "delivery_receipt": "present",
+    "damage_report": "present",
+    "photos": "present"
+   },
+   "conflict_fields": [],
+   "readiness": "ready",
+   "mismatches": [],
+   "shipper": "Société Générale d'Export",
+   "shipment_id": "BL-4471",
+   "recon": {
+    "shipped": 50,
+    "received_in_good_order": 46,
+    "damaged": 4,
+    "lost": 0,
+    "is_shortage": false
+   }
+  }
+ }
+]

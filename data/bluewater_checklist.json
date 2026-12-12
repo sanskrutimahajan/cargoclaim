@@ -1,0 +1,13 @@
+{
+  "insurer_id": "bluewater_mutual",
+  "insurer_name": "Bluewater Mutual (SYNTHETIC)",
+  "version": "2026-03",
+  "requirements": [
+    {"id": "BW-01", "doc_type": "bill_of_lading", "text": "Bill of lading showing shipper, consignee, goods and quantity."},
+    {"id": "BW-02", "doc_type": "commercial_invoice", "text": "Commercial invoice with the declared value of the goods."},
+    {"id": "BW-03", "doc_type": "delivery_receipt", "text": "Signed delivery receipt with any damage noted at delivery."},
+    {"id": "BW-04", "doc_type": "damage_report", "text": "Independent survey report. Emails or phone notes are not accepted in its place."},
+    {"id": "BW-05", "doc_type": "photos", "text": "Dated photos of the damaged goods and their packaging."},
+    {"id": "BW-06", "doc_type": "filing_window", "days": 14, "text": "Notice of loss must be filed within 14 days of delivery."}
+  ]
+}

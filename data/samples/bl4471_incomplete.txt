@@ -1,0 +1,9 @@
+--- Bill of Lading (BOL-4471) ---
+Shipment ID: BL-4471. Shipper: Acme Exports. Consignee: Harbor Supply Co.
+Goods: 50 cartons, ceramic tiles. Ship date: 2 March 2026.
+--- Commercial Invoice (INV-9920) ---
+Ref: BL-4471. 50 cartons ceramic tiles. Value: $12,000. Date: 1 March 2026.
+--- Delivery Receipt (POD-3301) ---
+Ref: BL-4471. Received: 11 March 2026. 46 cartons in good condition, 4 cartons damaged on arrival. Signed: Harbor Supply Co.
+--- Email from Harbor Supply ---
+Shipment arrived 11 March 2026. Several tiles broken. Looks like water got in during transit. No photos attached.

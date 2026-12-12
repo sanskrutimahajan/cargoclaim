@@ -1,0 +1,28 @@
+{
+  "name": "Cargo claim documentation guidance (SYNTHETIC, for demonstration only)",
+  "version": "2026-01",
+  "chunks": [
+    {"id": "KB-G01", "topic": "bill_of_lading", "title": "Bill of lading",
+     "text": "The bill of lading is the carrier's receipt for the goods and the contract of carriage. It fixes the shipper, consignee and quantity shipped. Every later carton count is reconciled against the bill of lading quantity, and its shipment ID identifies the claim."},
+    {"id": "KB-G02", "topic": "packing_list", "title": "Packing list",
+     "text": "The packing list itemizes every package with carton count and weight. Adjusters use it to verify which cartons were in the shipment and to compare weights with the bill of lading. Shippers sometimes omit the packing list; request a copy from the shipper or freight forwarder."},
+    {"id": "KB-G03", "topic": "commercial_invoice", "title": "Commercial invoice",
+     "text": "The commercial invoice records the goods, quantity and declared value. The insurer compares any amount claimed with the invoice value. CargoClaim only records the declared value; it never calculates a settlement."},
+    {"id": "KB-G04", "topic": "delivery_receipt", "title": "Delivery receipt",
+     "text": "The delivery receipt (proof of delivery) records what the consignee received. Exceptions such as damaged or missing cartons should be written on the receipt at the time of delivery and the receipt must be signed. A clean receipt with no exceptions makes later damage harder to document."},
+    {"id": "KB-G05", "topic": "damage_report", "title": "Formal damage or survey report",
+     "text": "A formal damage or survey report is prepared by an independent surveyor or the carrier. It records the survey date, the cartons inspected and the extent of damage. An email or phone message from the consignee describing broken or wet goods is informal evidence: it is kept on the timeline as unconfirmed, but it does not replace the survey report."},
+    {"id": "KB-G06", "topic": "photos", "title": "Photographs",
+     "text": "Photographs should be dated and show the damaged cargo, the packaging, and the shipping marks or labels so each photo can be linked to the shipment. Photos taken at delivery, before cartons are moved, are the most useful."},
+    {"id": "KB-G07", "topic": "quantity", "title": "Quantity reconciliation",
+     "text": "Cartons shipped on the bill of lading should equal cartons received in good order plus cartons damaged plus cartons lost. Damaged cartons were delivered; lost cartons were not delivered and form a shortage. If the counts do not add up, ask which document is correct instead of choosing one."},
+    {"id": "KB-G08", "topic": "date", "title": "Date sequence",
+     "text": "Document dates should follow the life of the shipment: invoice on or before the ship date, ship date before delivery, survey on or after delivery. A date out of sequence is often a typing error; confirm the correct date with the sender."},
+    {"id": "KB-G09", "topic": "shipment_match", "title": "Shipment ID matching",
+     "text": "Every document in a claim must reference the same shipment ID as the bill of lading. A document with a different shipment ID may be misfiled or belong to another claim. Its evidence should not be mixed into this claim until someone confirms where the document belongs or replaces it."},
+    {"id": "KB-G10", "topic": "filing_window", "title": "Notice of loss deadline",
+     "text": "Written notice of loss must reach the insurer within the policy filing window, counted in days from the delivery date on the delivery receipt. The deadline is shown on the claim summary so notice can be sent in time."},
+    {"id": "KB-G11", "topic": "scope", "title": "Role of the assistant",
+     "text": "CargoClaim organizes and checks claim evidence for a claims coordinator. Decisions about the reason for the damage, responsibility, policy terms and payment belong to the insurer's adjuster, not to the assistant."}
+  ]
+}

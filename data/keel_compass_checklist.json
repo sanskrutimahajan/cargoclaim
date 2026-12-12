@@ -1,0 +1,13 @@
+{
+  "insurer_id": "keel_compass",
+  "insurer_name": "Keel & Compass Underwriters (SYNTHETIC)",
+  "version": "2025-11",
+  "requirements": [
+    {"id": "KC-01", "doc_type": "bill_of_lading", "text": "Original or certified copy of the bill of lading."},
+    {"id": "KC-02", "doc_type": "commercial_invoice", "text": "Commercial invoice showing quantity and declared value."},
+    {"id": "KC-03", "doc_type": "packing_list", "text": "Packing list with carton count and weight for each package."},
+    {"id": "KC-04", "doc_type": "delivery_receipt", "text": "Delivery receipt signed by the consignee, with exceptions noted."},
+    {"id": "KC-05", "doc_type": "damage_report", "text": "Survey or damage report from a surveyor or the carrier."},
+    {"id": "KC-06", "doc_type": "filing_window", "days": 60, "text": "Notice of loss must be given within 60 days of delivery."}
+  ]
+}
