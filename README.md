@@ -2,6 +2,8 @@
 
 **An auditable claim readiness checker that tells a cargo claims coordinator what is missing, what conflicts and what to ask the customer, before a damage claim is filed with the insurer.**
 
+**Live app:** [cargoclaim.streamlit.app](https://cargoclaim.streamlit.app) · **Release:** 1.1.0 · **Course:** INFO 7375 Building AI Applications, Northeastern University
+
 When cargo arrives damaged, the receiver files a claim with the cargo insurer. The insurer expects a specific set of documents (bill of lading, commercial invoice, packing list, signed delivery receipt, survey report, photos) and a written notice of loss within a fixed number of days. Claims are routinely sent back because a document is missing, two documents disagree on the carton count, or the notice window was missed. Each round trip adds days and puts the claim at risk.
 
 CargoClaim reads the claim documents, checks them against the chosen insurer's checklist and against each other, computes the notice deadline, and drafts plain language requests to the customer with a cited reason for each one. Rules read the documents first; where the wording is new to them, **Gemini reads the missing details, quoting the exact words, and code verifies every value** before it is used. The decisions themselves (readiness, conflicts, deadlines) are always made by deterministic code, and every step is traced and logged. Coordinators can also **ask the desk in plain language** ("What is the status of FF-9120?"), and Gemini answers by calling CargoClaim's own lookup functions.
@@ -119,7 +121,7 @@ The comparison promised in the project proposal, run by `eval/compare_readers.py
 | Unseen wording (10) | 2 | 10 | **10** |
 | Claims wrongly marked ready | 0 | 0 | **0** |
 
-The combination wins because each side covers the other's weakness: the rules are exact on familiar formats and on shipment ID mismatches, which the model alone missed twice; the model reads new wording. Code refused 7 values the model proposed, mostly dates whose day and month could be swapped. The first live run also exposed a gap: the model put the delivery date in the signature field of two unsigned receipts, and the name check accepted it, so two claims were wrongly marked ready. Name fields now refuse dates and counts, and the table shows the results after that fix. The model's answers are recorded in `eval/ai_reader_answers.json`, so `python eval/compare_readers.py` reproduces the table offline without a key.
+The combination wins because each side covers the other's weakness: the rules are exact on familiar formats and on shipment ID mismatches, which the model alone missed twice; the model reads new wording. In hybrid mode code refused 5 values the model proposed (4 in AI only mode), mostly dates whose day and month could be swapped. The first live run also exposed a gap: the model put the delivery date in the signature field of two unsigned receipts, and the name check accepted it, so two claims were wrongly marked ready. Name fields now refuse dates and counts, and the table shows the results after that fix. The model's answers are recorded in `eval/ai_reader_answers.json`, so `python eval/compare_readers.py` reproduces the table offline without a key.
 
 ## Performance
 
@@ -248,7 +250,7 @@ All settings are optional environment variables; see [.env.example](.env.example
 | Image | Docker build pushed to GitHub Container Registry on `main` | The image does not build |
 | Dependencies | Dependabot for pip, Docker and GitHub Actions | Updates arrive as pull requests that must pass the same gates |
 
-The public demo runs on Streamlit Community Cloud straight from this repository (main file `app.py`, Python 3.12), and it redeploys on every push to `main`. The AI features use a `GOOGLE_API_KEY` entry in the app's Secrets; without it the demo runs on rules only. Container deployment steps for Render, Google Cloud Run and Hugging Face Spaces are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+The public demo at [cargoclaim.streamlit.app](https://cargoclaim.streamlit.app) runs on Streamlit Community Cloud straight from this repository (main file `app.py`, Python 3.12), and it redeploys on every push to `main`. The AI features use a `GOOGLE_API_KEY` entry in the app's Secrets; without it the demo runs on rules only. Container deployment steps for Render, Google Cloud Run and Hugging Face Spaces are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Limitations
 

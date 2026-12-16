@@ -86,15 +86,17 @@ Note: free tiers sleep when idle and have ephemeral disks, so the first request 
 ## 4. Scalability and reliability
 
 ### 4.1 Measured performance
-Measured on a single-core test machine (1 vCPU, Python 3.12, built-in workflow runner, LLM off). Re-run `ops/loadtest.py` on your deployment: numbers depend on the CPU.
+Measured on an Apple M2 laptop (8 cores, Python 3.12, rule based path, LLM off), with 0 errors across 14,000 requests. Re-run `ops/loadtest.py` on your deployment: numbers depend on the CPU.
 
-| Test | Result |
-|---|---|
-| Pipeline in process, 1 process, 400 claims | p50 0.9 ms, p95 3.0 ms, p99 4.1 ms, about 850 claims/s |
-| REST API over HTTP, 1 client thread, 200 requests | p50 2.3 ms, p95 3.5 ms, about 390 requests/s |
-| REST API over HTTP, 8 client threads, 400 requests | p50 16 ms, p95 24 ms, about 410 requests/s, 0 errors |
+| Test | p50 latency | p95 latency | Throughput |
+|---|---|---|---|
+| Pipeline, 1 process | 1.9 ms | 2.6 ms | 483 req/s |
+| Pipeline, 4 processes | 2.1 ms | 3.0 ms | 1,550 req/s |
+| API, 1 worker, 1 client | 3.1 ms | 3.8 ms | 322 req/s |
+| API, 1 worker, 8 clients | 23 ms | 32 ms | 334 req/s |
+| API, 4 workers, 8 clients | 8.3 ms | 16 ms | 852 req/s |
 
-Reading it: one core is saturated near 400 requests/s end to end. Adding more concurrent clients on the same core raises latency (queueing) but not throughput, so the system scales by adding cores and replicas, not threads. Expect the optional LLM call (seconds) to dominate latency when it is on, which is why it is bounded and off the critical path. Multi-core scaling could not be measured on this 1-core machine; run `ops/loadtest.py --procs 4` on a multi-core host to measure it.
+Reading it: a single worker saturates near 330 requests/s end to end, and adding clients to it raises latency (queueing) but not throughput. Adding processes and workers raises throughput almost linearly, so the system scales by adding cores and replicas, not threads. The optional Gemini call (seconds, not milliseconds) dominates latency when it is on, which is why it is bounded and kept off the critical path.
 
 ### 4.2 Scaling strategies
 
@@ -201,7 +203,7 @@ flowchart LR
 | REST API, logging, tracing, metrics, retries, breaker, feedback, report, load test | Built; exercised by tests and by a real HTTP load test on a single-core test machine |
 | Dockerfile and compose | Verified 12 Dec 2026 on Docker 28.1.1 (Apple M2): `docker compose up --build` builds the image; the UI passes `/_stcore/health`, the API passes `/readyz` and answers `/v1/check`; containers run as a non-root user with the `/data` volume |
 | CI workflow, Render blueprint, Cloud Run script, Hugging Face steps | Written to the platforms' documented formats; not yet run on those platforms. The CI steps were run locally and pass. Deploy once and fix any platform-specific detail |
-| LangGraph engine, Streamlit UI, MCP server, notebook | Verified 12 Dec 2026: every UI flow driven headlessly with no errors, MCP lists its 6 tools, the notebook runs top to bottom. Live Gemini calls are not exercised (no key); they are covered by test doubles |
+| LangGraph engine, Streamlit UI, MCP server, notebook | Verified 12 Dec 2026: every UI flow driven headlessly with no errors, MCP lists its 6 tools, the notebook runs top to bottom. Live Gemini calls (AI reader and desk assistant) were exercised with a free key on 13 Dec 2026; automated tests use test doubles so they need no key |
 | Authentication, RBAC, tenant isolation, TLS and encryption at rest | Design (see Assignment 5); TLS comes from the platform; API keys are built |
 | Postgres, Redis, async queue, Grafana dashboards, alert routing | Design for the next scale step; not built |
 | Extraction | Rule-based and English only; unfamiliar phrasing fails safe (asks), which is why the held-out rate is low but false "ready" is zero |

@@ -6,7 +6,7 @@ It never decides fault, coverage or payout. A4 built the workflow. A5 asks wheth
 Everything here is reproducible offline with no API key (Python 3.10+):
 
 ```bash
-pytest -q                                  # 120 tests: pipeline + red team + eval gate + bias/privacy + coordinator actions
+pytest -q                                  # 211 tests in release 1.1 (120 at A5): pipeline, red team, eval gate, bias/privacy, coordinator actions
 python eval/run_eval.py   --label after    # structured-criteria eval, 57 frozen cases
 python eval/run_redteam.py --label after   # 16 attacks
 python eval/run_bias.py   --label after    # 39 name swaps + memory fairness + privacy
@@ -178,7 +178,7 @@ The course build runs locally for one user. Production design:
 
 | Area | Practice |
 |---|---|
-| Change control | Any change to rules, checklists, KB or prompts must pass the full suite (`pytest`: 120 tests incl. red team, eval gate and bias check) before release; **0 false "ready"** is a hard gate |
+| Change control | Any change to rules, checklists, KB or prompts must pass the full suite (`pytest`: 211 tests in release 1.1, including red team, eval gate and bias check) before release; **0 false "ready"** is a hard gate |
 | Versioning | Checklists and KB carry versions (e.g. Atlas `2026-01`) shown in the audit trail; the eval set is frozen and only extended, never edited to fit |
 | Monitoring | Track over-cautious rate, guardrail hits, withheld summaries, security notices and user corrections from the audit log; a spike means a new document format or an attack |
 | Memory | Coordinator confirms every write; manager can review and delete; proposed 12-month expiry (A3) |
