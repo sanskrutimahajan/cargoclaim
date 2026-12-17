@@ -18,13 +18,12 @@ Roles and scopes (the role comes from the token; its scopes are the role's scope
 
 Local mode token:  CARGOCLAIM_MCP_JWT_SECRET=... python mcp_auth.py issue --sub acme-tms --role integration --ttl 3600
 """
-import argparse, os, threading, time, uuid
-from collections import deque
+import argparse, os, time, uuid
 
 import jwt
 from mcp.server.auth.provider import AccessToken
 
-import config
+import config, ratelimit
 
 ROLES = {
     "viewer": ("kb:read",),
@@ -142,21 +141,10 @@ class JWTVerifier:
 LOCAL = {"sub": "local-stdio", "role": "integration", "scopes": ROLES["integration"]}
 
 
-class RateLimiter:
-    """Sliding one-minute window per caller, the same rule as the REST API."""
-    def __init__(self, per_min=None):
-        self.per_min, self._hits, self._lock = per_min, {}, threading.Lock()
-
-    def check(self, caller):
-        """0 if allowed, else the seconds to wait."""
-        limit = self.per_min if self.per_min is not None else config.MCP_RATE_LIMIT_PER_MIN
-        now = time.monotonic()
-        with self._lock:
-            q = self._hits.setdefault(caller, deque())
-            while q and now - q[0] > 60: q.popleft()
-            if len(q) >= limit: return max(1, int(60 - (now - q[0])))
-            q.append(now)
-        return 0
+class RateLimiter(ratelimit.RateLimiter):
+    """The MCP server's per-caller limit (see ratelimit.py; shared through Redis when CARGOCLAIM_REDIS_URL is set)."""
+    def __init__(self, per_min=None, redis_url=None):
+        super().__init__("mcp", per_min, redis_url)
 
 
 def _cli():

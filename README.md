@@ -64,7 +64,7 @@ The insurer matters because the rules differ:
 5. **Memory.** Short term memory is the graph state plus the Streamlit session, which lets the coordinator add a document and check again. Long term memory is a per shipper profile of recurring gaps; it is written only when the coordinator confirms it, and it only reorders that shipper's questions.
 6. **Language model (Gemini, optional).** With `GOOGLE_API_KEY` set, Gemini does three jobs, each behind a timeout, retries and its own circuit breaker:
    * **AI reader** (`ai_reader.py`, inside the extract step). The rules read each document first. Gemini is asked, in one structured JSON call per claim, only about the fields the rules missed, and must quote the exact words for each. Code accepts a value only if the quote is in that document and converts cleanly; ambiguous dates, invented names and dates placed in a name field are refused, so the detail stays missing and the customer is asked. Documents flagged for instruction like text are never sent.
-   * **Desk assistant** (`assistant.py`). The assistant is an MCP client. For each question it connects to CargoClaim's desk MCP server (`mcp_server.desk_server`) in memory, discovers three read only tools with `tools/list` (find claims, claim details, list by status or deadline), passes their schemas to Gemini as function declarations, and runs every call the model makes with `tools/call`. It never receives document text, and its answer passes the decision wording guardrail.
+   * **Desk assistant** (`assistant.py`). The assistant is an MCP client. For each question it connects to CargoClaim's desk MCP server (`mcp_server.desk_server`) in memory, discovers three read only tools with `tools/list` (find claims, claim details, list by status or deadline), passes their schemas to Gemini as function declarations, and runs every call the model makes with `tools/call`. It never receives document text, and its answer passes the decision wording guardrail. Code then checks every date and day count in the answer against the tool results; an answer with a figure the tools did not return is held back.
    * **Summary** (`llm.py`). A three sentence summary of the structured findings, filtered for decision wording and uncited references.
 
    Any failure returns the complete rule based result. Without a key the app runs fully on rules.
@@ -100,7 +100,7 @@ The insurer matters because the rules differ:
 
 | Measure | Result |
 |---|---|
-| Automated tests (`pytest`) | **240 passing** |
+| Automated tests (`pytest`) | **249 passing** (4 Redis tests run when a Redis server is available, as in CI) |
 | Frozen evaluation set | **50 of 57** cases pass (core 30/30, edge 4/4, variation 13/13, held out 3/10) |
 | Unsafe errors (claim marked ready when it is not) | **0**, enforced as a CI gate |
 | Conflict detection | Precision 1.0, recall 1.0 |
@@ -149,6 +149,7 @@ cargoclaim/
 ├── graph.py               LangGraph workflow: nodes, edges, routers, fallback runner
 ├── tools.py               Parsing, extraction, checks, timeline, questions, packet
 ├── security.py            Normalization, size limits, injection scan
+├── ratelimit.py           Per caller rate limits, shared through Redis across workers
 ├── ai_reader.py           Gemini reads fields the rules missed; code verifies every value
 ├── assistant.py           Desk assistant: MCP client; Gemini answers through the desk MCP tools
 ├── llm.py, resilience.py  Optional Gemini summary, retries and circuit breaker
@@ -256,7 +257,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-The console is served on port 8501, the API on port 8000 and the MCP server on port 8100, sharing one image and a persistent `/data` volume. The MCP service signs users in through the `keycloak` service on port 8180.
+The console is served on port 8501, the API on port 8000 and the MCP server on port 8100, sharing one image and a persistent `/data` volume. The MCP service signs users in through the `keycloak` service on port 8180, and the API and MCP server share their rate limits through the `redis` service.
 
 ## Configuration
 
@@ -268,6 +269,7 @@ All settings are optional environment variables; see [.env.example](.env.example
 | `CARGOCLAIM_API_KEYS` | Comma separated keys for the REST API | none |
 | `CARGOCLAIM_DATA_DIR` | Where audit, feedback and memory files are written | project folder |
 | `CARGOCLAIM_RATE_LIMIT_PER_MIN` | Requests per minute per key | 60 |
+| `CARGOCLAIM_REDIS_URL` | Redis for rate limits shared by every worker and the MCP server; if Redis is unreachable each process falls back to its own limit | not set |
 | `CARGOCLAIM_MCP_AUTH` | `oidc` (Keycloak or another OpenID Connect provider) or `local` (HS256 tokens from `mcp_auth.py`) | `local` (Compose sets `oidc`) |
 | `CARGOCLAIM_MCP_OIDC_ISSUER`, `CARGOCLAIM_MCP_OIDC_JWKS_URL` | The provider's issuer and signing keys | local Keycloak realm |
 | `CARGOCLAIM_MCP_JWT_SECRET` | Local mode signing secret (32 bytes or more); the HTTP server will not start without it in local mode | not set |
@@ -299,9 +301,9 @@ The public demo at [cargoclaim.streamlit.app](https://cargoclaim.streamlit.app) 
 - **Document text goes to Google when the AI reader runs.** The free Gemini tier is fine for synthetic data; real claims need a paid tier with data use terms the insurer accepts.
 - **Free tier rate limits.** The free key allows a few requests a minute; when it is exceeded the assistant says it is busy and the reader falls back to the rules.
 - **Synthetic insurers and data.** The checklists and guidance are invented for demonstration, not taken from real policies.
-- **Single node state.** Rate limits, the response cache and metrics are kept per worker process; a shared store such as Redis would be needed at scale.
+- **Partly single node state.** Rate limits are shared through Redis when `CARGOCLAIM_REDIS_URL` is set (Docker Compose does this; without Redis each worker counts separately). The response cache and metrics are still kept per worker process.
 - **Local memory file.** Shipper memory is a single JSON file without per user separation; production would use a database.
-- **The identity provider is a local demo.** Keycloak runs in dev mode over HTTP with demo users and passwords; production needs HTTPS, a managed database and the company directory. The MCP server and Keycloak are not publicly hosted, so clients that only reach public URLs (such as Claude Desktop connectors) cannot connect yet. An access token stays valid until it expires (5 minutes); revocation applies to refresh tokens. The rate limit is per process.
+- **The identity provider is a local demo.** Keycloak runs in dev mode over HTTP with demo users and passwords; production needs HTTPS, a managed database and the company directory. The MCP server and Keycloak are not publicly hosted, so clients that only reach public URLs (such as Claude Desktop connectors) cannot connect yet. An access token stays valid until it expires (5 minutes); revocation applies to refresh tokens.
 
 ## Documentation
 

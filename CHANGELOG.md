@@ -2,7 +2,7 @@
 Every release records what changed in the prompt, rules (knowledge base) and code, and which tests gated it.
 
 ## Unreleased
-Code only (prompt and knowledge base unchanged). Gated by 240 tests, red team 16/16.
+Code only (prompt and knowledge base unchanged). Gated by 249 tests, red team 16/16.
 - The desk assistant is now an MCP client. It connects in memory to a new desk MCP server (`mcp_server.desk_server`), discovers its three read-only tools with `tools/list` and runs every model call through `tools/call`. The Gemini function declarations are built from the MCP tool schemas.
 - All MCP tools carry the `readOnlyHint` annotation. Three new tests cover the MCP layer.
 - **Secured MCP server.** Streamable HTTP transport (`mcp_server.py --http`) with JWT bearer auth (resource server side of the MCP authorization spec): HS256 JWTs from `mcp_auth.py issue`, bound to the server URL, at most a day long, refused without a 32 byte secret. Roles viewer, integration and coordinator map to scopes checked on every tool and resource.
@@ -10,7 +10,9 @@ Code only (prompt and knowledge base unchanged). Gated by 240 tests, red team 16
 - Tools declare output schemas; insurer checklists and guidance clauses are MCP resources. `run_claim_check` fields that did not run are null.
 - Docker Compose gains an `mcp` service on port 8100. Requirements: `mcp>=1.30`, `PyJWT`.
 - 13 new tests start the real HTTP server and a stdio subprocess.
-- **OAuth 2.1 with Keycloak.** Docker Compose runs Keycloak 26.4 with a versioned realm (roles, scopes, audience mapper, PKCE client, dynamic client registration with consent). The MCP server (`CARGOCLAIM_MCP_AUTH=oidc`) validates RS256 access tokens against Keycloak's JWKS (pinned algorithm, issuer, audience, 5 minute lifetime) and maps realm roles to scopes. Audit records name the user and the OAuth client. `ops/oauth_demo.py` runs the full sign in flow. The HS256 issuer stays as local mode. 13 new offline tests (240 passing).
+- **OAuth 2.1 with Keycloak.** Docker Compose runs Keycloak 26.4 with a versioned realm (roles, scopes, audience mapper, PKCE client, dynamic client registration with consent). The MCP server (`CARGOCLAIM_MCP_AUTH=oidc`) validates RS256 access tokens against Keycloak's JWKS (pinned algorithm, issuer, audience, 5 minute lifetime) and maps realm roles to scopes. Audit records name the user and the OAuth client. `ops/oauth_demo.py` runs the full sign in flow. The HS256 issuer stays as local mode. 13 new offline tests.
+- **Desk assistant fact check.** Fixes the invented deadline for an on hold claim seen in a live test: on hold claims carry a `deadline_note`, and code checks every date and day count in an answer against the tool results, arguments, question and today's date; an answer with any other figure is withheld (status `unverified`). Regression tests replay the bad answer and the two good live answers.
+- **Shared rate limiter** (`ratelimit.py`): the REST API and the MCP server count per caller in Redis (atomic Lua sliding window on Redis time, hashed keys) when `CARGOCLAIM_REDIS_URL` is set, and fall back to the in-process window if Redis is down. Docker Compose adds a `redis` service; CI runs Redis for the tests. With 4 API workers and a limit of 10, 25 requests gave 10 successes (14 without Redis). 249 tests passing.
 
 ## 1.1.0
 AI features (Gemini, optional, all off without `GOOGLE_API_KEY`). Gated by 211 tests; eval 50/57 rules only with zero false "ready"; rules versus AI comparison recorded.

@@ -10,12 +10,14 @@ Design:
     (status, missing documents, open requests, deadline), so a sentence hidden in a customer's document cannot
     instruct it, and it has nothing to answer from except the desk.
   * It cannot change anything: every tool is read-only.
-  * Dates are counted in code (days_left), never by the model.
+  * Dates are counted in code (days_left), never by the model. After the model answers, code checks every date and
+    day count in the answer against the tool results it was given (and the question); an answer with a figure that
+    does not come from them is withheld (status "unverified"). On-hold claims carry a deadline_note instead of a date.
   * The answer passes the same fault / coverage / payment guardrail as the rest of the product; if it trips, the
     answer is withheld. The claims it looked at are returned so the UI can show its sources.
   * Without GOOGLE_API_KEY, or on any model failure, it returns a status instead of an answer; the desk is unaffected.
 """
-import json, logging, os, time
+import json, logging, os, re, time
 import anyio
 import config, resilience, tools
 from observability import METRICS, log_event
@@ -45,7 +47,13 @@ def enabled(): return bool(os.environ.get("GOOGLE_API_KEY"))
 
 
 # ---------------------------------------------------------------- read-only tools over the desk
-def _summary(c): return {k: c.get(k) for k in SUMMARY_KEYS}
+HOLD_NOTE = ("No notice of loss deadline is set while the claim is on hold; the flagged document must be resolved "
+             "first, then the deadline is calculated.")
+
+def _note(c):
+    return {"deadline_note": HOLD_NOTE} if c.get("status") == "On hold" and not c.get("notice_due") else {}
+
+def _summary(c): return {**{k: c.get(k) for k in SUMMARY_KEYS}, **_note(c)}
 
 def find_claims(desk, query=""):
     q = (query or "").strip().lower()
@@ -60,7 +68,7 @@ def get_claim_details(desk, claim=""):
         if len(same) > 1:
             return {"error": "several claims have this shipment number; use a claim id", "claims": [_summary(c) for c in same]}
         c = same[0] if same else None
-    return c if c is not None else {"error": f"no claim '{claim}' on the desk"}
+    return {**c, **_note(c)} if c is not None else {"error": f"no claim '{claim}' on the desk"}
 
 def list_claims(desk, status="any", due_within_days=None):
     out = [c for c in desk if status in (None, "", "any") or c.get("status") == status]
@@ -68,6 +76,47 @@ def list_claims(desk, status="any", due_within_days=None):
         out = [c for c in out if c.get("days_left") is not None and c["days_left"] <= int(due_within_days)]
     out.sort(key=lambda c: (c.get("days_left") is None, c.get("days_left") or 0))
     return {"claims": [_summary(c) for c in out], "count": len(out)}
+
+# ---------------------------------------------------------------- facts in the answer must come from the tools
+_MON = "jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec"
+_MONTH_NO = {m: i + 1 for i, m in enumerate(_MON.split("|"))}
+_ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+_DMY = re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({_MON})[a-z]*\.?,?(?:\s+(\d{{4}}))?", re.I)
+_MDY = re.compile(rf"\b({_MON})[a-z]*\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?\b(?:,?\s+(\d{{4}}))?", re.I)
+_DAYS = re.compile(r"\b(\d+)\s+(?:calendar\s+|more\s+)?days?\b", re.I)
+
+
+def _dates(text):
+    """(text, year or None, month, day) for every date written in the text."""
+    out = [(m.group(0), int(m.group(1)), int(m.group(2)), int(m.group(3))) for m in _ISO.finditer(text)]
+    rest = _ISO.sub(" ", text)
+    out += [(m.group(0).strip(), int(m.group(3)) if m.group(3) else None, _MONTH_NO[m.group(2)[:3].lower()], int(m.group(1)))
+            for m in _DMY.finditer(rest)]
+    out += [(m.group(0).strip(), int(m.group(3)) if m.group(3) else None, _MONTH_NO[m.group(1)[:3].lower()], int(m.group(2)))
+            for m in _MDY.finditer(_DMY.sub(" ", rest))]
+    return out
+
+
+def _days_left(x):
+    if isinstance(x, dict):
+        own = [x["days_left"]] if isinstance(x.get("days_left"), int) else []
+        return own + [d for v in x.values() for d in _days_left(v)]
+    if isinstance(x, list): return [d for v in x for d in _days_left(v)]
+    return []
+
+
+def unsupported_facts(answer, evidence, question="", today=""):
+    """Dates and day counts in the answer that appear in none of the tool results, the question or today's date."""
+    src = json.dumps(evidence) + " " + question + " " + today
+    known = {(y, mo, d) for _, y, mo, d in _dates(src)}
+    args = [v for e in evidence if isinstance(e, dict) for v in (e.get("args") or {}).values()]
+    days = ({int(n) for n in _DAYS.findall(src)} | set(_days_left(evidence)) | {int(n) for n in re.findall(r"\d+", question)}
+            | {int(v) for v in args if isinstance(v, (int, float)) and not isinstance(v, bool)})    # e.g. due_within_days
+    bad = [t for t, y, mo, d in _dates(answer)
+           if not any((y is None or y == ky) and (mo, d) == (km, kd) for ky, km, kd in known)]
+    bad += [m.group(0) for m in _DAYS.finditer(answer) if int(m.group(1)) not in days]
+    return bad
+
 
 # ---------------------------------------------------------------- MCP client side
 logging.getLogger("mcp").setLevel(logging.WARNING)      # the SDK logs every request at INFO
@@ -151,7 +200,7 @@ def _post(body):
     return resilience.call_with_retries(once)
 
 
-async def _converse(question, desk, today, res):
+async def _converse(question, desk, today, res, evidence):
     """The model <-> MCP tool loop. The tool list Gemini sees comes from tools/list on the desk MCP server."""
     async with _session(desk) as session:
         mcp_tools = (await session.list_tools()).tools
@@ -173,6 +222,7 @@ async def _converse(question, desk, today, res):
             replies = []
             for c in calls:
                 out = await _call(session, listed, c.get("name"), c.get("args"))
+                evidence.append({"args": c.get("args"), "result": out})
                 res["tools"].append(c.get("name")); res["sources"] += _claims_in(out)
                 fr = {"name": c.get("name"), "response": {"result": out}}
                 if c.get("id"): fr["id"] = c["id"]                    # pair each answer with its call
@@ -183,7 +233,7 @@ async def _converse(question, desk, today, res):
 def answer(question, desk, today):
     """desk: list of claim dicts (see app.desk_snapshot). Returns
     {"status": ok|off|empty|too_long|busy|error|withheld|no_answer, "answer": str, "sources": [claim ids], "tools": [names]}."""
-    res = {"status": "ok", "answer": "", "sources": [], "tools": []}
+    res, evidence = {"status": "ok", "answer": "", "sources": [], "tools": []}, []
     question = (question or "").strip()
     if not enabled(): res["status"] = "off"; return res
     if not question: res["status"] = "empty"; return res
@@ -191,7 +241,7 @@ def answer(question, desk, today):
     if not BREAKER.allow(): res["status"] = "error"; return res
     t = time.perf_counter()
     try:
-        anyio.run(_converse, question, desk, today, res)
+        anyio.run(_converse, question, desk, today, res, evidence)
         BREAKER.success()
     except Exception as e:
         while getattr(e, "exceptions", None): e = e.exceptions[0]    # the MCP session's task group wraps errors in a group
@@ -210,5 +260,8 @@ def answer(question, desk, today):
         names = [c.get(k) for c in desk for k in ("shipper", "consignee") if c.get(k)]
         if tools.guardrail_scan(res["answer"], names):
             res["status"], res["answer"] = "withheld", ""
+        elif bad := unsupported_facts(res["answer"], evidence, question, today):
+            log_event("assistant_unverified", level=30, unsupported=bad)          # the figures only, no question text
+            res["status"], res["answer"], res["unsupported"] = "unverified", "", bad
     METRICS.inc("cargoclaim_assistant_calls_total", result=res["status"])
     return res

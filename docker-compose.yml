@@ -9,12 +9,24 @@ services:
     env_file: [{ path: .env, required: false }]
     volumes: ["cargoclaim-data:/data"]
     restart: unless-stopped
+  # Shared rate-limit store, so every API worker and the MCP server count against one limit per caller.
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]     # counters only: nothing to persist
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
   api:
     image: cargoclaim:latest
-    depends_on: [ui]
+    depends_on:
+      ui: { condition: service_started }
+      redis: { condition: service_healthy }
     command: ["gunicorn", "-c", "deploy/gunicorn.conf.py", "api:app"]
     ports: ["8000:8000"]
-    environment: { CARGOCLAIM_ENV: dev, PORT: "8000" }
+    environment: { CARGOCLAIM_ENV: dev, PORT: "8000", CARGOCLAIM_REDIS_URL: "redis://redis:6379/0" }
     env_file: [{ path: .env, required: false }]
     volumes: ["cargoclaim-data:/data"]
     healthcheck:
@@ -47,11 +59,13 @@ services:
     depends_on:
       ui: { condition: service_started }
       keycloak: { condition: service_healthy }
+      redis: { condition: service_healthy }
     command: ["python", "mcp_server.py", "--http"]
     ports: ["8100:8100"]
     environment:
       CARGOCLAIM_ENV: dev
       CARGOCLAIM_MCP_AUTH: oidc
+      CARGOCLAIM_REDIS_URL: redis://redis:6379/0
       CARGOCLAIM_MCP_OIDC_ISSUER: http://localhost:8180/realms/cargoclaim
       CARGOCLAIM_MCP_OIDC_JWKS_URL: http://keycloak:8080/realms/cargoclaim/protocol/openid-connect/certs
       CARGOCLAIM_MCP_HOST: 0.0.0.0

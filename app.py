@@ -217,6 +217,8 @@ ASK_MSG = {"off": "The assistant is off on this server.", "empty": "Type a quest
            "busy": "I am busy right now (the free Gemini tier allows a few questions a minute). Try again shortly.",
            "error": "I could not reach Gemini. The desk is unaffected.",
            "no_answer": "I found no answer. Try naming the shipment number.",
+           "unverified": "My answer mentioned a date or day count I could not confirm from the desk, so I held it back. "
+                         "Open the claim to see its deadline.",
            "withheld": "My answer mentioned fault, coverage or payment, so it was held back. The insurer decides those."}
 
 

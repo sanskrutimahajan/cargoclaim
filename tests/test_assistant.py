@@ -148,3 +148,35 @@ def test_rate_limit_is_reported_as_busy_and_does_not_trip_the_breaker(model):
     requests.post = lambda *a, **k: Busy()
     for _ in range(3): assert assistant.answer("FF-9120?", DESK, "2026-04-08")["status"] == "busy"
     assert assistant.BREAKER.state == "closed"
+
+
+# ---------------------------------------------------------------- facts in the answer must come from the tools
+def test_invented_deadline_for_an_on_hold_claim_is_withheld(model):
+    """Regression: asked why an on-hold claim was on hold, the live model once invented '2026-05-15 (37 days left)'."""
+    model(call("get_claim_details", claim="bl4471_wrong_shipment"),
+          say("BL-4471 is on hold. The notice of loss is due on 2026-05-15 (37 days left)."))
+    r = assistant.answer("Why is BL-4471 on hold?", DESK, "2026-04-08")
+    assert r["status"] == "unverified" and r["answer"] == "" and r["unsupported"] == ["2026-05-15", "37 days"]
+
+def test_on_hold_claims_say_why_there_is_no_deadline():
+    d = assistant.get_claim_details(DESK, "bl4471_wrong_shipment")
+    assert d["notice_due"] is None and "on hold" in d["deadline_note"].lower()
+
+def test_dates_and_day_counts_from_the_tools_pass_in_any_format(model):
+    model(call("get_claim_details", claim="FF-9120"),
+          say("FF-9120 is waiting on the customer; the notice is due on 18 April 2026 (April 18), in 10 days."))
+    assert assistant.answer("When is FF-9120 due?", DESK, "2026-04-08")["status"] == "ok"
+    model(call("list_claims", due_within_days=7), say("Two BL-4471 claims are due within 7 days, with 2 days left."))
+    assert assistant.answer("What is due in the next 7 days?", DESK, "2026-04-08")["status"] == "ok"
+
+def test_a_date_from_another_claim_is_not_enough(model):
+    model(call("get_claim_details", claim="FF-9120"), say("FF-9120 is due on 2026-04-10."))     # BL-4471's date
+    assert assistant.answer("When is FF-9120 due?", DESK, "2026-04-08")["status"] == "unverified"
+
+def test_answers_the_live_model_gave_on_13_dec_pass_unchanged(model):
+    model(call("list_claims", due_within_days=7),
+          say("Claim BL-4471 (ID: bl4471_incomplete) and claim BL-4471 (ID: bl4471_complete) are due within 7 days, with 2 days left."))
+    assert assistant.answer("Which claims are due this week?", DESK, "2026-04-08")["status"] == "ok"
+    model(call("find_claims", query="FF-9120"), call("get_claim_details", claim="glassworks_ff9120"),
+          say("Shipment FF-9120 is currently waiting on the customer. The notice of loss deadline is 2026-04-18."))
+    assert assistant.answer("What is still needed on FF-9120?", DESK, "2026-04-08")["status"] == "ok"

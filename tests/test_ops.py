@@ -23,7 +23,7 @@ def client(monkeypatch, tmp_path):
     monkeypatch.setattr(config, "DATA_DIR", tmp_path)
     monkeypatch.setattr(config, "API_KEYS", {"secret-key"})
     monkeypatch.setattr(config, "ENV", "test")
-    api._hits.clear(); api._cache.clear()
+    api.LIMITER.reset(); api._cache.clear()
     return api.app.test_client()
 
 H = {"X-API-Key": "secret-key"}

@@ -16,9 +16,9 @@ Security: API key (constant-time compare), fail-closed in prod when no key is co
 limit before parsing, no stack traces or document text in errors, the user's memory profile is never read or returned.
 """
 import hashlib, hmac, os, threading, time, uuid
-from collections import OrderedDict, deque
+from collections import OrderedDict
 from flask import Flask, Response, jsonify, request
-import config, feedback, graph, observability, tools, versioning, audit
+import config, feedback, graph, observability, ratelimit, tools, versioning, audit
 from observability import METRICS, log_event
 
 app = Flask(__name__)
@@ -27,7 +27,7 @@ RESULT_KEYS = ("outcome", "completeness", "findings", "timeline", "questions", "
 
 # ---------------------------------------------------------------- helpers
 _cache, _cache_lock = OrderedDict(), threading.Lock()
-_hits, _hits_lock = {}, threading.Lock()
+LIMITER = ratelimit.RateLimiter("api")          # shared across workers when CARGOCLAIM_REDIS_URL is set
 
 
 def _err(status, code, message, **extra):
@@ -48,14 +48,7 @@ def _caller():
 
 
 def _rate_limited(caller):
-    now = time.monotonic()
-    with _hits_lock:
-        q = _hits.setdefault(caller, deque())
-        while q and now - q[0] > 60: q.popleft()
-        if len(q) >= config.RATE_LIMIT_PER_MIN:
-            return max(1, int(60 - (now - q[0])))
-        q.append(now)
-    return 0
+    return LIMITER.check(caller)
 
 
 def _cache_get(k):
