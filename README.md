@@ -21,7 +21,7 @@ CargoClaim reads the claim documents, checks them against the chosen insurer's c
 - **Human in the loop.** The coordinator confirms or removes suspect documents, reviews flagged text and decides what goes into shipper memory.
 - **Secure by design.** Input normalization, size limits, prompt injection screening and an output guardrail that blocks fault, coverage and payout wording.
 - **Three interfaces, one core.** A Streamlit console for people, a REST API for systems and an MCP server for AI agents, all running the same workflow.
-- **Secured MCP server.** Served over streamable HTTP with signed, expiring bearer tokens, role based scopes, a per caller rate limit and an audit record for every call; tools return typed results and checklists and guidance are readable as MCP resources.
+- **Secured MCP server.** Served over streamable HTTP with OAuth 2.1 through Keycloak (dynamic client registration, authorization code with PKCE, RS256 tokens checked against published keys), role based scopes, a per caller rate limit and an audit record for every call; tools return typed results and checklists and guidance are readable as MCP resources.
 - **Production practices.** Structured logs with trace IDs, Prometheus metrics, an audit trail without document text, CI quality gates and container deployment.
 
 ## Who it is for
@@ -90,7 +90,7 @@ The insurer matters because the rules differ:
 | Retrieval | Exact checklist lookup and lexical ranking over a JSON knowledge base | Requirements must be exact; guidance citations must be explainable |
 | User interface | **Streamlit** 1.46+ | Rapid, accessible internal tooling with session state for multi step review |
 | REST API | **Flask** on **gunicorn** (threaded workers) | Small, well understood stack; API keys, rate limiting, response cache and health probes |
-| Agent interface | **MCP** Python SDK (FastMCP), streamable HTTP, **PyJWT** | Eight read only workflow tools and four resources behind JWT bearer tokens with role based scopes; three desk tools that the desk assistant uses as an MCP client |
+| Agent interface | **MCP** Python SDK (FastMCP), streamable HTTP, **Keycloak** (OAuth 2.1 / OpenID Connect), **PyJWT** | Eight read only workflow tools and four resources behind OAuth access tokens with role based scopes; three desk tools that the desk assistant uses as an MCP client |
 | Observability | JSON logging, trace IDs, Prometheus text metrics | Works with any log collector and metrics scraper |
 | Testing and evaluation | **pytest**, a frozen 57 case evaluation set, red team and bias suites | Quality gates that run on every push |
 | Packaging and delivery | **Docker**, Docker Compose, **GitHub Actions**, Dependabot | One image for UI and API, reproducible builds, automated dependency updates |
@@ -100,7 +100,7 @@ The insurer matters because the rules differ:
 
 | Measure | Result |
 |---|---|
-| Automated tests (`pytest`) | **227 passing** |
+| Automated tests (`pytest`) | **240 passing** |
 | Frozen evaluation set | **50 of 57** cases pass (core 30/30, edge 4/4, variation 13/13, held out 3/10) |
 | Unsafe errors (claim marked ready when it is not) | **0**, enforced as a CI gate |
 | Conflict detection | Precision 1.0, recall 1.0 |
@@ -145,7 +145,7 @@ cargoclaim/
 ├── app.py, ui.py          Streamlit claims console and its components
 ├── api.py                 REST API: /v1/check, /v1/feedback, /healthz, /readyz, /version, /metrics
 ├── mcp_server.py          MCP servers: 8 workflow tools and 4 resources (HTTP or stdio), 3 desk tools for the assistant
-├── mcp_auth.py            MCP bearer tokens: issuer CLI, verifier, roles and scopes, rate limiter
+├── mcp_auth.py            MCP auth: Keycloak (RS256, JWKS) and local token verifiers, roles and scopes, rate limiter
 ├── graph.py               LangGraph workflow: nodes, edges, routers, fallback runner
 ├── tools.py               Parsing, extraction, checks, timeline, questions, packet
 ├── security.py            Normalization, size limits, injection scan
@@ -161,8 +161,8 @@ cargoclaim/
 ├── memory/profile.json    Demo shipper memory
 ├── eval/                  Evaluation set, unseen set, rules versus AI comparison, red team, bias check, LLM judge
 ├── tests/                 pytest suites
-├── ops/                   Load test and health report
-├── deploy/                gunicorn, Render and Cloud Run configuration
+├── ops/                   Load test, health report, OAuth sign in demo (oauth_demo.py)
+├── deploy/                gunicorn, Render and Cloud Run configuration, Keycloak realm (keycloak/)
 ├── docs/                  Design, evaluation, deployment, diagrams
 ├── Dockerfile, docker compose file, .github/workflows/ci.yml
 └── CargoClaim_Demo.ipynb  Notebook walkthrough
@@ -218,19 +218,26 @@ Locally over stdio, for a client on the same machine (identity `local-stdio`, in
 python mcp_server.py
 ```
 
-Over streamable HTTP with authentication. Set a signing secret of at least 32 bytes, start the server, then issue a token per client:
+Over streamable HTTP with OAuth 2.1, using Keycloak as the authorization server (free and open source, runs locally in Docker):
 
 ```bash
-export CARGOCLAIM_MCP_JWT_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
-python mcp_server.py --http                      # http://127.0.0.1:8100/mcp
-python mcp_auth.py issue --sub acme-tms --role integration --ttl 3600
+docker compose up -d keycloak mcp                # Keycloak on :8180, MCP server on :8100
+python ops/oauth_demo.py --user integration1 --register
 ```
 
-Connect Claude Code to it as an outside client:
+`ops/oauth_demo.py` walks the flow an MCP client follows:
+1. A request without a token gets 401 with a pointer to the protected resource metadata, which names Keycloak.
+2. The client registers itself dynamically (RFC 7591).
+3. The user signs in with authorization code and PKCE, and accepts the consent screen.
+4. Keycloak issues an RS256 access token for this server, and the client calls the tools with it.
+
+Demo users in the local realm: `viewer1`, `integration1` and `coordinator1`, with the passwords in [deploy/keycloak/cargoclaim-realm.json](deploy/keycloak/cargoclaim-realm.json). An MCP client that supports OAuth, such as Claude Code, follows the same steps and opens the Keycloak sign in page in the browser (the scripted flow above is what has been tested):
 
 ```bash
-claude mcp add --transport http cargoclaim http://127.0.0.1:8100/mcp --header "Authorization: Bearer <token>"
+claude mcp add --transport http cargoclaim http://127.0.0.1:8100/mcp
 ```
+
+For tests and offline use there is also a local mode (`CARGOCLAIM_MCP_AUTH=local`) with HS256 tokens from `python mcp_auth.py issue --sub acme-tms --role integration`, which needs `CARGOCLAIM_MCP_JWT_SECRET` and has no login flow.
 
 | Role | Scopes | Can do |
 |---|---|---|
@@ -240,7 +247,7 @@ claude mcp add --transport http cargoclaim http://127.0.0.1:8100/mcp --header "A
 
 Tools: `get_insurer_checklist`, `search_claim_guidance`, `check_completeness`, `check_consistency`, `build_timeline`, `run_claim_check`, `list_my_checks`, `list_all_checks`. Resources: `cargoclaim://insurers`, `cargoclaim://insurers/{insurer_id}/checklist`, `cargoclaim://guidance`, `cargoclaim://guidance/{clause_id}`.
 
-Tokens are HS256 JWTs bound to this server's URL (audience), with a lifetime of at most one day. A token's scopes come from its role, so a token cannot grant itself more. A missing or invalid token gets HTTP 401 with a pointer to the server's OAuth protected resource metadata (`/.well-known/oauth-protected-resource/mcp`). Every tool and resource call is rate limited per caller (60 a minute by default) and audited with the caller, role, tool and result, never document text.
+Keycloak puts the user's role in the token, and the server maps the role to scopes, so a token cannot grant itself more. The server accepts only RS256 access tokens whose issuer is Keycloak and whose audience is this server, so ID tokens, refresh tokens and tokens for other services are refused. Signing keys come from Keycloak's JWKS endpoint, so a key rotation needs no restart. Access tokens live 5 minutes and refresh tokens can be revoked in Keycloak. A missing or invalid token gets HTTP 401 with a pointer to the protected resource metadata (`/.well-known/oauth-protected-resource/mcp`). Every tool and resource call is rate limited per caller (60 a minute by default) and audited with the caller, role, tool and result, never document text.
 
 **Run everything in containers**
 
@@ -249,7 +256,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-The console is served on port 8501, the API on port 8000 and the MCP server on port 8100, sharing one image and a persistent `/data` volume. The MCP service needs `CARGOCLAIM_MCP_JWT_SECRET` in `.env`.
+The console is served on port 8501, the API on port 8000 and the MCP server on port 8100, sharing one image and a persistent `/data` volume. The MCP service signs users in through the `keycloak` service on port 8180.
 
 ## Configuration
 
@@ -261,7 +268,9 @@ All settings are optional environment variables; see [.env.example](.env.example
 | `CARGOCLAIM_API_KEYS` | Comma separated keys for the REST API | none |
 | `CARGOCLAIM_DATA_DIR` | Where audit, feedback and memory files are written | project folder |
 | `CARGOCLAIM_RATE_LIMIT_PER_MIN` | Requests per minute per key | 60 |
-| `CARGOCLAIM_MCP_JWT_SECRET` | Signing secret for MCP tokens (32 bytes or more); the HTTP server will not start without it | not set |
+| `CARGOCLAIM_MCP_AUTH` | `oidc` (Keycloak or another OpenID Connect provider) or `local` (HS256 tokens from `mcp_auth.py`) | `local` (Compose sets `oidc`) |
+| `CARGOCLAIM_MCP_OIDC_ISSUER`, `CARGOCLAIM_MCP_OIDC_JWKS_URL` | The provider's issuer and signing keys | local Keycloak realm |
+| `CARGOCLAIM_MCP_JWT_SECRET` | Local mode signing secret (32 bytes or more); the HTTP server will not start without it in local mode | not set |
 | `CARGOCLAIM_MCP_HOST`, `CARGOCLAIM_MCP_PORT` | Where the HTTP MCP server listens | `127.0.0.1`, `8100` |
 | `CARGOCLAIM_MCP_PUBLIC_URL` | The server's public base URL; tokens are issued for this URL plus `/mcp` | `http://127.0.0.1:8100` |
 | `CARGOCLAIM_MCP_ALLOWED_HOSTS` | Host headers accepted (DNS rebinding protection), comma separated | localhost only |
@@ -292,7 +301,7 @@ The public demo at [cargoclaim.streamlit.app](https://cargoclaim.streamlit.app) 
 - **Synthetic insurers and data.** The checklists and guidance are invented for demonstration, not taken from real policies.
 - **Single node state.** Rate limits, the response cache and metrics are kept per worker process; a shared store such as Redis would be needed at scale.
 - **Local memory file.** Shipper memory is a single JSON file without per user separation; production would use a database.
-- **MCP tokens are issued by an operator.** The MCP server checks OAuth style bearer tokens but has no login flow of its own, so clients that need a browser sign in (such as Claude Desktop connectors) cannot connect yet; a company identity provider would replace `mcp_auth.py issue`. Tokens cannot be revoked early, so their lifetime is capped at one day. The MCP server is not publicly hosted.
+- **The identity provider is a local demo.** Keycloak runs in dev mode over HTTP with demo users and passwords; production needs HTTPS, a managed database and the company directory. The MCP server and Keycloak are not publicly hosted, so clients that only reach public URLs (such as Claude Desktop connectors) cannot connect yet. An access token stays valid until it expires (5 minutes); revocation applies to refresh tokens. The rate limit is per process.
 
 ## Documentation
 

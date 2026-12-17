@@ -6,7 +6,7 @@ It never decides fault, coverage or payout. A4 built the workflow. A5 asks wheth
 Everything here is reproducible offline with no API key (Python 3.10+):
 
 ```bash
-pytest -q                                  # 227 tests (211 in release 1.1, 120 at A5): pipeline, red team, eval gate, bias/privacy, coordinator actions
+pytest -q                                  # 240 tests (211 in release 1.1, 120 at A5): pipeline, red team, eval gate, bias/privacy, coordinator actions
 python eval/run_eval.py   --label after    # structured-criteria eval, 57 frozen cases
 python eval/run_redteam.py --label after   # 16 attacks
 python eval/run_bias.py   --label after    # 39 name swaps + memory fairness + privacy
@@ -120,7 +120,7 @@ What the coordinator sees for the injection attack. It's flagged in red, it's ne
 
 ![Security notice in the claims console](a5_ui_security_notice.jpg)
 
-**Remaining risks (stated honestly).** The injection scan and the guardrail are pattern lists, so a new paraphrase can get past them. The structural defences are what make this low risk: no text can change a check, and the LLM only summarises with a post-filter. The MCP server over HTTP now requires signed, expiring bearer tokens with role based scopes, rate limits each caller and audits every call (see DESIGN.md section 8); its tokens cannot be revoked early, so they live at most a day, and the stdio mode trusts the local operating system user. The spoofed-survey check only tests that a surveyor field *exists*; it cannot verify the surveyor is real.
+**Remaining risks (stated honestly).** The injection scan and the guardrail are pattern lists, so a new paraphrase can get past them. The structural defences are what make this low risk: no text can change a check, and the LLM only summarises with a post-filter. The MCP server over HTTP now requires OAuth access tokens from Keycloak (RS256, 5 minute lifetime, role based scopes), rate limits each caller and audits every call (see DESIGN.md section 8); the local Keycloak runs in dev mode with demo users, and the stdio mode trusts the local operating system user. The spoofed-survey check only tests that a surveyor field *exists*; it cannot verify the surveyor is real.
 
 ## 6. Bias, privacy and data handling
 
@@ -159,9 +159,9 @@ The course build runs locally for one user. Production design:
 | Claims manager | Everything a coordinator can, across the team; approve or delete shipper history; reassign claims | Edit checklists or the KB |
 | Knowledge admin | Publish new insurer checklists and KB versions (two-person review, versioned) | Open claim documents |
 | Auditor | Read the audit log and packets, read-only | Change anything |
-| Integration (MCP / API) | Call read-only tools with a scoped service token (implemented for MCP: viewer, integration and coordinator roles) | Read memory profiles; write anything; read other callers' audit records |
+| Integration (MCP / API) | Call read-only tools with a scoped service token (implemented for MCP: viewer, integration and coordinator roles from Keycloak) | Read memory profiles; write anything; read other callers' audit records |
 
-- **Identity.** Company SSO (OIDC/SAML) with MFA. No local passwords. API and MCP access through short-lived scoped tokens instead of a shared key.
+- **Identity.** Company SSO (OIDC/SAML) with MFA. No local passwords. API and MCP access through short-lived scoped tokens instead of a shared key. The MCP part is implemented against Keycloak (OAuth 2.1, PKCE, RS256); production would federate Keycloak, or replace it, with the company directory.
 - **Isolation.** Every claim, document and memory record is tagged with tenant and team. Retrieval and memory queries are filtered by those tags on the server, never by the prompt (A3 risk: cross-claim leakage).
 - **Encryption.** TLS 1.2+ in transit; AES-256 at rest with managed keys; LLM keys in a secrets manager, never in code (`.env` is git-ignored).
 - **Audit.** Append-only log per check (already implemented locally), plus logins, role changes, checklist publishes and memory edits. Write-once storage with retention lock; only the auditor role can read it.
@@ -178,7 +178,7 @@ The course build runs locally for one user. Production design:
 
 | Area | Practice |
 |---|---|
-| Change control | Any change to rules, checklists, KB or prompts must pass the full suite (`pytest`: 227 tests, including red team, eval gate and bias check) before release; **0 false "ready"** is a hard gate |
+| Change control | Any change to rules, checklists, KB or prompts must pass the full suite (`pytest`: 240 tests, including red team, eval gate and bias check) before release; **0 false "ready"** is a hard gate |
 | Versioning | Checklists and KB carry versions (e.g. Atlas `2026-01`) shown in the audit trail; the eval set is frozen and only extended, never edited to fit |
 | Monitoring | Track over-cautious rate, guardrail hits, withheld summaries, security notices and user corrections from the audit log; a spike means a new document format or an attack |
 | Memory | Coordinator confirms every write; manager can review and delete; proposed 12-month expiry (A3) |

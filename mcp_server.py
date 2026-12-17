@@ -42,7 +42,7 @@ mcp = FastMCP(
     instructions="CargoClaim checks cargo damage claim documents against an insurer's checklist. It never decides "
                  "fault, coverage or payment. All tools are read-only.",
     token_verifier=mcp_auth.JWTVerifier(),
-    auth=AuthSettings(issuer_url=config.MCP_PUBLIC_URL, resource_server_url=mcp_auth.resource_url(),
+    auth=AuthSettings(issuer_url=mcp_auth.authorization_server(), resource_server_url=mcp_auth.resource_url(),
                       required_scopes=["kb:read"], validate_token_resource=True),
     host=config.MCP_HOST, port=config.MCP_PORT, max_request_body_size=config.MAX_BODY_BYTES,
     transport_security=_transport_security(),
@@ -54,11 +54,14 @@ def caller():
     """Who is calling: the verified bearer token over HTTP, else the local stdio identity."""
     t = get_access_token()
     if t is None: return dict(mcp_auth.LOCAL)
-    return {"sub": t.subject or t.client_id, "role": (t.claims or {}).get("role", "unknown"), "scopes": tuple(t.scopes)}
+    c = t.claims or {}
+    return {"sub": t.subject or t.client_id, "role": c.get("role", "unknown"), "scopes": tuple(t.scopes),
+            "username": c.get("username"), "client": c.get("client")}
 
 
 def _audit(name, who, result, raw_text=""):
-    audit.log_action(f"mcp_{name}", raw_text, who["sub"], who["role"], doc_id="-", tool=name, result=result)
+    extra = {k: who[k] for k in ("username", "client") if who.get(k)}       # who signed in, through which OAuth client
+    audit.log_action(f"mcp_{name}", raw_text, who["sub"], who["role"], doc_id="-", tool=name, result=result, **extra)
 
 
 def guarded(scope, audits_itself=False):
@@ -130,6 +133,8 @@ class ClaimCheck(TypedDict, total=False):
 class AuditRecord(TypedDict, total=False):
     ts: str
     actor: str
+    username: str
+    client: str
     role: str
     action: str
     result: str
@@ -279,7 +284,7 @@ def main(argv=None):
     p.add_argument("--http", action="store_true", help="serve streamable HTTP with bearer-token auth instead of stdio")
     a = p.parse_args(argv)
     if a.http:
-        mcp_auth.secret()                                 # fail closed: no signing secret, no HTTP server
+        mcp_auth.check_ready()                            # fail closed: no secret or no provider keys, no HTTP server
         mcp.run(transport="streamable-http")
     else:
         mcp.run()

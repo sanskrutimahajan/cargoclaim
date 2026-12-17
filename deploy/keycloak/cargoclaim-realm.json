@@ -1,0 +1,97 @@
+{
+  "realm": "cargoclaim",
+  "displayName": "CargoClaim (local demo identity provider)",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": false,
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "revokeRefreshToken": true,
+  "roles": {
+    "realm": [
+      {"name": "viewer", "description": "Read insurer checklists and guidance"},
+      {"name": "integration", "description": "Also run claim checks; sees only its own audit records"},
+      {"name": "coordinator", "description": "Also reads every MCP caller's audit records"}
+    ]
+  },
+  "clientScopes": [
+    {
+      "name": "cargoclaim-mcp",
+      "description": "Access tokens for the CargoClaim MCP server: audience, subject and realm roles",
+      "protocol": "openid-connect",
+      "attributes": {"include.in.token.scope": "false", "display.on.consent.screen": "false"},
+      "protocolMappers": [
+        {"name": "mcp audience", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper",
+         "config": {"included.custom.audience": "http://127.0.0.1:8100/mcp", "access.token.claim": "true", "id.token.claim": "false"}},
+        {"name": "subject", "protocol": "openid-connect", "protocolMapper": "oidc-sub-mapper",
+         "config": {"access.token.claim": "true", "introspection.token.claim": "true"}},
+        {"name": "username", "protocol": "openid-connect", "protocolMapper": "oidc-usermodel-property-mapper",
+         "config": {"user.attribute": "username", "claim.name": "preferred_username", "jsonType.label": "String",
+                    "access.token.claim": "true", "id.token.claim": "true"}},
+        {"name": "realm roles", "protocol": "openid-connect", "protocolMapper": "oidc-usermodel-realm-role-mapper",
+         "config": {"claim.name": "realm_access.roles", "multivalued": "true", "jsonType.label": "String",
+                    "access.token.claim": "true", "id.token.claim": "false"}}
+      ]
+    },
+    {"name": "kb:read", "description": "Read insurer checklists and guidance", "protocol": "openid-connect",
+     "attributes": {"include.in.token.scope": "true", "display.on.consent.screen": "true", "consent.screen.text": "Read insurer checklists and guidance"}},
+    {"name": "claims:check", "description": "Run claim document checks", "protocol": "openid-connect",
+     "attributes": {"include.in.token.scope": "true", "display.on.consent.screen": "true", "consent.screen.text": "Run claim document checks"}},
+    {"name": "audit:read", "description": "Read every caller's MCP audit records", "protocol": "openid-connect",
+     "attributes": {"include.in.token.scope": "true", "display.on.consent.screen": "true", "consent.screen.text": "Read the MCP audit log"}}
+  ],
+  "scopeMappings": [
+    {"clientScope": "cargoclaim-mcp", "roles": ["viewer", "integration", "coordinator"]}
+  ],
+  "defaultDefaultClientScopes": ["cargoclaim-mcp", "kb:read", "claims:check", "audit:read"],
+  "defaultOptionalClientScopes": [],
+  "clients": [
+    {
+      "clientId": "cargoclaim-cli",
+      "name": "CargoClaim demo command line client",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "consentRequired": false,
+      "fullScopeAllowed": false,
+      "redirectUris": ["http://127.0.0.1:8765/callback"],
+      "webOrigins": [],
+      "attributes": {"pkce.code.challenge.method": "S256", "post.logout.redirect.uris": "+"},
+      "defaultClientScopes": ["cargoclaim-mcp", "kb:read", "claims:check", "audit:read"],
+      "optionalClientScopes": []
+    }
+  ],
+  "users": [
+    {"username": "viewer1", "enabled": true, "email": "viewer1@example.com", "emailVerified": true,
+     "firstName": "Vera", "lastName": "Viewer", "realmRoles": ["viewer"],
+     "credentials": [{"type": "password", "value": "viewer-demo-pass", "temporary": false}]},
+    {"username": "integration1", "enabled": true, "email": "integration1@example.com", "emailVerified": true,
+     "firstName": "Ivan", "lastName": "Integration", "realmRoles": ["integration"],
+     "credentials": [{"type": "password", "value": "integration-demo-pass", "temporary": false}]},
+    {"username": "coordinator1", "enabled": true, "email": "coordinator1@example.com", "emailVerified": true,
+     "firstName": "Cora", "lastName": "Coordinator", "realmRoles": ["coordinator"],
+     "credentials": [{"type": "password", "value": "coordinator-demo-pass", "temporary": false}]}
+  ],
+  "components": {
+    "org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy": [
+      {"name": "Trusted Hosts", "providerId": "trusted-hosts", "subType": "anonymous",
+       "config": {"host-sending-registration-request-must-match": ["false"], "client-uris-must-match": ["true"],
+                  "trusted-hosts": ["localhost", "127.0.0.1"]}},
+      {"name": "Consent Required", "providerId": "consent-required", "subType": "anonymous", "config": {}},
+      {"name": "Full Scope Disabled", "providerId": "scope", "subType": "anonymous", "config": {}},
+      {"name": "Max Clients Limit", "providerId": "max-clients", "subType": "anonymous", "config": {"max-clients": ["50"]}},
+      {"name": "Allowed Client Scopes", "providerId": "allowed-client-templates", "subType": "anonymous",
+       "config": {"allow-default-scopes": ["true"]}},
+      {"name": "Allowed Protocol Mapper Types", "providerId": "allowed-protocol-mappers", "subType": "anonymous",
+       "config": {"allowed-protocol-mapper-types": ["oidc-sub-mapper", "oidc-usermodel-property-mapper",
+                  "oidc-usermodel-realm-role-mapper", "oidc-audience-mapper", "oidc-full-name-mapper"]}},
+      {"name": "Allowed Client Scopes", "providerId": "allowed-client-templates", "subType": "authenticated",
+       "config": {"allow-default-scopes": ["true"]}}
+    ]
+  }
+}

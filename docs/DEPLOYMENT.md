@@ -51,7 +51,7 @@ flowchart LR
 
 **Human decisions stay in the UI.** A coordinator can mark a flagged document as reviewed, or confirm or remove a document with another shipment ID (Assignment 5 update). Each is logged by document ID and bundle hash, listed on the claim summary, and counted in `/metrics`. The REST API never accepts these decisions, so an API client cannot clear a hold.
 
-**Entry points:** UI (`:8501`), REST API (`:8000`), MCP server (`:8100`, `mcp_server.py --http`, read-only tools behind bearer tokens with scopes; issue tokens with `mcp_auth.py issue`).
+**Entry points:** UI (`:8501`), REST API (`:8000`), MCP server (`:8100`, `mcp_server.py --http`, read-only tools behind OAuth access tokens from Keycloak on `:8180`, realm in `deploy/keycloak/`).
 
 ## 3. How to deploy
 
@@ -203,7 +203,7 @@ flowchart LR
 | REST API, logging, tracing, metrics, retries, breaker, feedback, report, load test | Built; exercised by tests and by a real HTTP load test on a single-core test machine |
 | Dockerfile and compose | Verified 12 Dec 2026 on Docker 28.1.1 (Apple M2): `docker compose up --build` builds the image; the UI passes `/_stcore/health`, the API passes `/readyz` and answers `/v1/check`; containers run as a non-root user with the `/data` volume |
 | CI workflow, Render blueprint, Cloud Run script, Hugging Face steps | Written to the platforms' documented formats; not yet run on those platforms. The CI steps were run locally and pass. Deploy once and fix any platform-specific detail |
-| LangGraph engine, Streamlit UI, MCP server, notebook | Verified 12 Dec 2026: every UI flow driven headlessly with no errors, MCP lists its 6 tools, the notebook runs top to bottom. On 17 Dec 2026 the desk assistant was switched to MCP and checked live: it discovered the 3 desk tools over MCP and answered through `tools/call`. Live Gemini calls (AI reader and desk assistant) were exercised with a free key on 13 Dec 2026; automated tests use test doubles so they need no key |
+| LangGraph engine, Streamlit UI, MCP server, notebook | Verified 12 Dec 2026: every UI flow driven headlessly with no errors, MCP lists its 6 tools, the notebook runs top to bottom. On 17 Dec 2026 the desk assistant was switched to MCP and checked live: it discovered the 3 desk tools over MCP and answered through `tools/call`. The same day the OAuth flow (`ops/oauth_demo.py`: dynamic registration, consent, authorization code with PKCE, RS256 token) was run against Keycloak 26.4 for all three roles, locally and in Docker Compose, with all containers healthy. Live Gemini calls (AI reader and desk assistant) were exercised with a free key on 13 Dec 2026; automated tests use test doubles so they need no key |
 | Authentication, RBAC, tenant isolation, TLS and encryption at rest | Design (see Assignment 5); TLS comes from the platform; API keys are built |
 | Postgres, Redis, async queue, Grafana dashboards, alert routing | Design for the next scale step; not built |
 | Extraction | Rule-based and English only; unfamiliar phrasing fails safe (asks), which is why the held-out rate is low but false "ready" is zero |

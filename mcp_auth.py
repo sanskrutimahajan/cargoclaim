@@ -1,17 +1,22 @@
 """Authentication, permissions and rate limiting for the CargoClaim MCP server over HTTP.
 
-JWT bearer auth with role based scopes, following the resource server side of the MCP authorization spec (this is not a
-full OAuth 2.1 deployment: there is no authorization server, login or consent). Every HTTP request must carry
-`Authorization: Bearer <token>`, and the server publishes protected-resource metadata (RFC 9728) so clients know how
-to authenticate. Tokens are JWTs signed with HS256 by CargoClaim's own small issuer (this module's CLI). There is no
-login page or third-party identity provider; an operator issues a token per client.
+The MCP server is an OAuth 2.1 protected resource (MCP authorization spec). Every HTTP request must carry
+`Authorization: Bearer <access token>`; a missing or bad token gets 401 pointing to the protected-resource metadata
+(RFC 9728), which names the authorization server. Two modes (CARGOCLAIM_MCP_AUTH):
 
-Roles and scopes (a token carries one role; its scopes are the role's scopes, never more):
+  oidc   The authorization server is a real OpenID Connect provider: Keycloak in docker-compose (realm in
+         deploy/keycloak/). Users sign in there (authorization code + PKCE, optional dynamic client registration), and
+         Keycloak signs short-lived RS256 access tokens. The server fetches the public keys from the provider's JWKS
+         endpoint (so keys rotate without a restart), pins RS256 and checks issuer, audience (this server) and expiry.
+         Revocation: access tokens live 5 minutes and refresh tokens are revoked in Keycloak.
+  local  For tests and offline use: HS256 tokens from this module's CLI (no login flow).
+
+Roles and scopes (the role comes from the token; its scopes are the role's scopes, never more):
   viewer       kb:read                          read insurer checklists and guidance only
   integration  kb:read claims:check              also run checks; sees only its own audit records
   coordinator  kb:read claims:check audit:read   also reads every MCP caller's audit records
 
-Issue a token:  CARGOCLAIM_MCP_JWT_SECRET=... python mcp_auth.py issue --sub acme-tms --role integration --ttl 3600
+Local mode token:  CARGOCLAIM_MCP_JWT_SECRET=... python mcp_auth.py issue --sub acme-tms --role integration --ttl 3600
 """
 import argparse, os, threading, time, uuid
 from collections import deque
@@ -26,7 +31,9 @@ ROLES = {
     "integration": ("kb:read", "claims:check"),
     "coordinator": ("kb:read", "claims:check", "audit:read"),
 }
-ALGORITHM = "HS256"                     # pinned: tokens signed with any other algorithm (including "none") are refused
+ALGORITHM = "HS256"                     # local mode, pinned: any other algorithm (including "none") is refused
+OIDC_ALGORITHM = "RS256"                # oidc mode, pinned: an HS256 token "signed" with the public key is refused
+RANK = ("coordinator", "integration", "viewer")     # a user with several roles acts with the strongest
 MAX_TTL_S = 24 * 3600                   # a token lives at most a day
 MIN_SECRET_BYTES = 32
 ISSUER = "cargoclaim-mcp"
@@ -75,10 +82,59 @@ def verify(token):
                        resource=resource_url(), claims={"role": role, "jti": c.get("jti")})
 
 
+_jwks = None
+
+def _jwk_client():
+    global _jwks
+    if _jwks is None:
+        _jwks = jwt.PyJWKClient(config.MCP_OIDC_JWKS_URL, cache_keys=True, lifespan=300, timeout=5)
+    return _jwks
+
+
+def verify_oidc(token):
+    """Validate an access token from the OpenID Connect provider. None for anything invalid: unknown signing key,
+    wrong algorithm, wrong issuer or audience (an ID token is for the client, not this server), expired, no known role."""
+    try:
+        key = _jwk_client().get_signing_key_from_jwt(token).key
+        c = jwt.decode(token, key, algorithms=[OIDC_ALGORITHM], audience=resource_url(), issuer=config.MCP_OIDC_ISSUER,
+                       options={"require": ["exp", "iat", "sub", "aud", "iss"]}, leeway=30)
+    except (jwt.PyJWTError, OSError, ValueError):
+        return None
+    roles = set((c.get("realm_access") or {}).get("roles") or [])
+    role = next((r for r in RANK if r in roles), None)
+    if role is None or c["exp"] - c["iat"] > MAX_TTL_S: return None
+    asked = set(str(c.get("scope", "")).split())
+    scopes = [s for s in ROLES[role] if s in asked]
+    return AccessToken(token=token, client_id=c.get("azp") or c["sub"], subject=c["sub"], scopes=scopes,
+                       expires_at=int(c["exp"]), resource=resource_url(),
+                       claims={"role": role, "username": c.get("preferred_username"), "client": c.get("azp"), "jti": c.get("jti")})
+
+
+def authorization_server():
+    """Where clients sign in, as published in the protected-resource metadata."""
+    return config.MCP_OIDC_ISSUER if config.MCP_AUTH == "oidc" else config.MCP_PUBLIC_URL
+
+
+def check_ready():
+    """Fail closed before serving HTTP: local mode needs the signing secret, oidc mode needs the provider's keys."""
+    if config.MCP_AUTH == "oidc":
+        try: keys = _jwk_client().get_signing_keys()
+        except Exception as e: raise AuthError(f"cannot load signing keys from {config.MCP_OIDC_JWKS_URL}: {type(e).__name__}")
+        if not any(getattr(k, "algorithm_name", None) == OIDC_ALGORITHM or k.key_type == "RSA" for k in keys):
+            raise AuthError("the provider publishes no RSA signing key")
+    elif config.MCP_AUTH == "local":
+        secret()
+    else:
+        raise AuthError(f"CARGOCLAIM_MCP_AUTH must be 'oidc' or 'local', not '{config.MCP_AUTH}'")
+
+
 class JWTVerifier:
-    """The MCP SDK's TokenVerifier protocol."""
+    """The MCP SDK's TokenVerifier protocol. The JWKS lookup may do network I/O, so it runs in a worker thread."""
     async def verify_token(self, token):
-        return verify(token)
+        if config.MCP_AUTH == "oidc":
+            import anyio
+            return await anyio.to_thread.run_sync(verify_oidc, token)
+        return verify(token) if config.MCP_AUTH == "local" else None
 
 
 # Identity of a local stdio client: the trust boundary is the operating-system user who started the process, so it

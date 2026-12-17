@@ -36,6 +36,11 @@ MCP_PORT = _int("CARGOCLAIM_MCP_PORT", 8100)
 MCP_PUBLIC_URL = os.environ.get("CARGOCLAIM_MCP_PUBLIC_URL", f"http://127.0.0.1:{MCP_PORT}")   # token audience = this + /mcp
 MCP_ALLOWED_HOSTS = [h.strip() for h in os.environ.get("CARGOCLAIM_MCP_ALLOWED_HOSTS", "").split(",") if h.strip()]
 MCP_RATE_LIMIT_PER_MIN = _int("CARGOCLAIM_MCP_RATE_LIMIT_PER_MIN", 60)   # per caller (token subject)
+#   local : HS256 tokens from `python mcp_auth.py issue` (needs CARGOCLAIM_MCP_JWT_SECRET)
+#   oidc  : RS256 access tokens from an OAuth 2.1 / OpenID Connect provider (Keycloak in docker-compose), keys from JWKS
+MCP_AUTH = os.environ.get("CARGOCLAIM_MCP_AUTH", "local").lower()
+MCP_OIDC_ISSUER = os.environ.get("CARGOCLAIM_MCP_OIDC_ISSUER", "http://localhost:8180/realms/cargoclaim")
+MCP_OIDC_JWKS_URL = os.environ.get("CARGOCLAIM_MCP_OIDC_JWKS_URL", MCP_OIDC_ISSUER.rstrip("/") + "/protocol/openid-connect/certs")
 
 # LLM (optional narrative summary). It is never on the critical path: failures degrade to the rule-based result.
 LLM_TIMEOUT_S = _float("CARGOCLAIM_LLM_TIMEOUT_S", 10)
