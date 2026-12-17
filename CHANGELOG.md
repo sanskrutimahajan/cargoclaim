@@ -5,7 +5,7 @@ Every release records what changed in the prompt, rules (knowledge base) and cod
 Code only (prompt and knowledge base unchanged). Gated by 227 tests, red team 16/16.
 - The desk assistant is now an MCP client. It connects in memory to a new desk MCP server (`mcp_server.desk_server`), discovers its three read-only tools with `tools/list` and runs every model call through `tools/call`. The Gemini function declarations are built from the MCP tool schemas.
 - All MCP tools carry the `readOnlyHint` annotation. Three new tests cover the MCP layer.
-- **Secured MCP server.** Streamable HTTP transport (`mcp_server.py --http`) with OAuth style bearer tokens: HS256 JWTs from `mcp_auth.py issue`, bound to the server URL, at most a day long, refused without a 32 byte secret. Roles viewer, integration and coordinator map to scopes checked on every tool and resource.
+- **Secured MCP server.** Streamable HTTP transport (`mcp_server.py --http`) with JWT bearer auth (resource server side of the MCP authorization spec): HS256 JWTs from `mcp_auth.py issue`, bound to the server URL, at most a day long, refused without a 32 byte secret. Roles viewer, integration and coordinator map to scopes checked on every tool and resource.
 - Every MCP tool and resource call is audited (caller, role, tool, result) and rate limited per caller. New tools `list_my_checks` (own records only) and `list_all_checks` (audit:read).
 - Tools declare output schemas; insurer checklists and guidance clauses are MCP resources. `run_claim_check` fields that did not run are null.
 - Docker Compose gains an `mcp` service on port 8100. Requirements: `mcp>=1.30`, `PyJWT`.

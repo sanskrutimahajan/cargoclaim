@@ -90,7 +90,7 @@ The insurer matters because the rules differ:
 | Retrieval | Exact checklist lookup and lexical ranking over a JSON knowledge base | Requirements must be exact; guidance citations must be explainable |
 | User interface | **Streamlit** 1.46+ | Rapid, accessible internal tooling with session state for multi step review |
 | REST API | **Flask** on **gunicorn** (threaded workers) | Small, well understood stack; API keys, rate limiting, response cache and health probes |
-| Agent interface | **MCP** Python SDK (FastMCP), streamable HTTP, **PyJWT** | Eight read only workflow tools and four resources behind OAuth style bearer tokens with scopes; three desk tools that the desk assistant uses as an MCP client |
+| Agent interface | **MCP** Python SDK (FastMCP), streamable HTTP, **PyJWT** | Eight read only workflow tools and four resources behind JWT bearer tokens with role based scopes; three desk tools that the desk assistant uses as an MCP client |
 | Observability | JSON logging, trace IDs, Prometheus text metrics | Works with any log collector and metrics scraper |
 | Testing and evaluation | **pytest**, a frozen 57 case evaluation set, red team and bias suites | Quality gates that run on every push |
 | Packaging and delivery | **Docker**, Docker Compose, **GitHub Actions**, Dependabot | One image for UI and API, reproducible builds, automated dependency updates |

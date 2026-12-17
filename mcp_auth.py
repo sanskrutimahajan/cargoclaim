@@ -1,6 +1,7 @@
 """Authentication, permissions and rate limiting for the CargoClaim MCP server over HTTP.
 
-The server is an OAuth 2.1 resource server in the sense of the MCP authorization spec: every HTTP request must carry
+JWT bearer auth with role based scopes, following the resource server side of the MCP authorization spec (this is not a
+full OAuth 2.1 deployment: there is no authorization server, login or consent). Every HTTP request must carry
 `Authorization: Bearer <token>`, and the server publishes protected-resource metadata (RFC 9728) so clients know how
 to authenticate. Tokens are JWTs signed with HS256 by CargoClaim's own small issuer (this module's CLI). There is no
 login page or third-party identity provider; an operator issues a token per client.
