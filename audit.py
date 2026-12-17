@@ -36,11 +36,11 @@ def log_run(out, raw_text, insurer, actor, role, latency_ms, action="claim_check
     return rec
 
 
-def log_action(action, raw_text, actor, role, doc_id):
+def log_action(action, raw_text, actor, role, doc_id, **extra):
     """A coordinator decision (security notice reviewed, mismatch confirmed, document removed). Only the document ID
     and a hash of the bundle are stored, never its text."""
     rec = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "actor": actor, "role": role, "action": action,
-           "doc_id": doc_id, "input_sha256": hashlib.sha256((raw_text or "").encode()).hexdigest()}
+           "doc_id": doc_id, "input_sha256": hashlib.sha256((raw_text or "").encode()).hexdigest(), **extra}
     try:
         LOG.parent.mkdir(parents=True, exist_ok=True)
         with LOG.open("a") as f: f.write(json.dumps(rec) + "\n")
@@ -49,3 +49,18 @@ def log_action(action, raw_text, actor, role, doc_id):
     METRICS.inc("cargoclaim_coordinator_actions_total", action=action)
     log_event("coordinator_action", action=action, doc_id=doc_id, actor=actor, role=role)      # ids only, never document text
     return rec
+
+
+def read_records(action_prefix="", actor=None, limit=50):
+    """The newest audit records, optionally only one actor's and only actions with a prefix. Records never hold
+    document text, only hashes, ids and counts."""
+    try: lines = LOG.read_text().splitlines()
+    except OSError: return []
+    out = []
+    for line in reversed(lines):
+        try: r = json.loads(line)
+        except ValueError: continue
+        if str(r.get("action", "")).startswith(action_prefix) and (actor is None or r.get("actor") == actor):
+            out.append(r)
+            if len(out) >= limit: break
+    return out

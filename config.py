@@ -30,6 +30,13 @@ RATE_LIMIT_PER_MIN = _int("CARGOCLAIM_RATE_LIMIT_PER_MIN", 60)         # per API
 MAX_BODY_BYTES = _int("CARGOCLAIM_MAX_BODY_BYTES", 400_000)            # above security.MAX_CHARS; rejected before parsing
 CACHE_SIZE = _int("CARGOCLAIM_CACHE_SIZE", 256)                        # identical bundle + insurer + profile => cached result
 
+# MCP server over HTTP (mcp_server.py --http). Tokens: mcp_auth.py. The JWT secret is only read from the environment.
+MCP_HOST = os.environ.get("CARGOCLAIM_MCP_HOST", "127.0.0.1")
+MCP_PORT = _int("CARGOCLAIM_MCP_PORT", 8100)
+MCP_PUBLIC_URL = os.environ.get("CARGOCLAIM_MCP_PUBLIC_URL", f"http://127.0.0.1:{MCP_PORT}")   # token audience = this + /mcp
+MCP_ALLOWED_HOSTS = [h.strip() for h in os.environ.get("CARGOCLAIM_MCP_ALLOWED_HOSTS", "").split(",") if h.strip()]
+MCP_RATE_LIMIT_PER_MIN = _int("CARGOCLAIM_MCP_RATE_LIMIT_PER_MIN", 60)   # per caller (token subject)
+
 # LLM (optional narrative summary). It is never on the critical path: failures degrade to the rule-based result.
 LLM_TIMEOUT_S = _float("CARGOCLAIM_LLM_TIMEOUT_S", 10)
 LLM_MAX_RETRIES = _int("CARGOCLAIM_LLM_MAX_RETRIES", 2)

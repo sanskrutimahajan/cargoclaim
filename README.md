@@ -21,6 +21,7 @@ CargoClaim reads the claim documents, checks them against the chosen insurer's c
 - **Human in the loop.** The coordinator confirms or removes suspect documents, reviews flagged text and decides what goes into shipper memory.
 - **Secure by design.** Input normalization, size limits, prompt injection screening and an output guardrail that blocks fault, coverage and payout wording.
 - **Three interfaces, one core.** A Streamlit console for people, a REST API for systems and an MCP server for AI agents, all running the same workflow.
+- **Secured MCP server.** Served over streamable HTTP with signed, expiring bearer tokens, role based scopes, a per caller rate limit and an audit record for every call; tools return typed results and checklists and guidance are readable as MCP resources.
 - **Production practices.** Structured logs with trace IDs, Prometheus metrics, an audit trail without document text, CI quality gates and container deployment.
 
 ## Who it is for
@@ -30,7 +31,7 @@ CargoClaim reads the claim documents, checks them against the chosen insurer's c
 | **Claims coordinators** at freight forwarders, importers, customs brokers and logistics providers | Check a claim before filing, send the drafted requests to the customer, and file only when the status reads *Ready to file* |
 | **Claims and operations managers** | See which claims are waiting on customers, which notice deadlines are close, and which shippers repeatedly miss the same documents |
 | **Internal systems** such as a TMS or claims portal | Call the REST API to check a document bundle and store the structured result |
-| **AI agents and assistants** | Use the MCP tools to look up insurer checklists, search guidance or run the full check |
+| **AI agents and assistants** | Connect to the MCP server with a scoped token to look up insurer checklists, search guidance or run the full check |
 
 ## How a claim is checked
 
@@ -56,7 +57,7 @@ The insurer matters because the rules differ:
 
 ### How the pieces fit together
 
-1. **Interfaces.** A claims coordinator works in the Streamlit console (`app.py`, `ui.py`). Other systems call the Flask REST API (`api.py`) served by gunicorn. AI agents connect to the MCP server (`mcp_server.py`). All three call the same workflow function, `graph.run()`.
+1. **Interfaces.** A claims coordinator works in the Streamlit console (`app.py`, `ui.py`). Other systems call the Flask REST API (`api.py`) served by gunicorn. AI agents connect to the MCP server (`mcp_server.py`) over streamable HTTP with a bearer token, or locally over stdio. All three call the same workflow function, `graph.run()`.
 2. **Input security.** Before any parsing, `security.py` applies Unicode NFKC normalization, enforces size limits (200,000 characters, 40 documents, 400 KB request body) and scans each document for text that reads like an instruction to the system. Flagged text is kept as data, shown to the coordinator and never followed.
 3. **Workflow core.** `graph.py` defines a LangGraph state graph of 10 nodes and 3 conditional routers. Each node calls one function in `tools.py` and appends a Thought, Action and Observation entry to the trace. If LangGraph is not installed, a small built in runner executes the same graph definition.
 4. **Knowledge.** Insurer checklists are fetched by exact lookup on the insurer ID, because completeness must never depend on a similarity score. Guidance clauses are ranked by lexical retrieval with an optional topic filter, and every finding and question cites the clause it used. The knowledge files ship with the code, so a rule change is a tested, versioned release.
@@ -89,7 +90,7 @@ The insurer matters because the rules differ:
 | Retrieval | Exact checklist lookup and lexical ranking over a JSON knowledge base | Requirements must be exact; guidance citations must be explainable |
 | User interface | **Streamlit** 1.46+ | Rapid, accessible internal tooling with session state for multi step review |
 | REST API | **Flask** on **gunicorn** (threaded workers) | Small, well understood stack; API keys, rate limiting, response cache and health probes |
-| Agent interface | **MCP** Python SDK (FastMCP) | Two servers: six read only workflow tools for any MCP client, and three read only desk tools that the desk assistant uses as an MCP client |
+| Agent interface | **MCP** Python SDK (FastMCP), streamable HTTP, **PyJWT** | Eight read only workflow tools and four resources behind OAuth style bearer tokens with scopes; three desk tools that the desk assistant uses as an MCP client |
 | Observability | JSON logging, trace IDs, Prometheus text metrics | Works with any log collector and metrics scraper |
 | Testing and evaluation | **pytest**, a frozen 57 case evaluation set, red team and bias suites | Quality gates that run on every push |
 | Packaging and delivery | **Docker**, Docker Compose, **GitHub Actions**, Dependabot | One image for UI and API, reproducible builds, automated dependency updates |
@@ -99,7 +100,7 @@ The insurer matters because the rules differ:
 
 | Measure | Result |
 |---|---|
-| Automated tests (`pytest`) | **214 passing** |
+| Automated tests (`pytest`) | **227 passing** |
 | Frozen evaluation set | **50 of 57** cases pass (core 30/30, edge 4/4, variation 13/13, held out 3/10) |
 | Unsafe errors (claim marked ready when it is not) | **0**, enforced as a CI gate |
 | Conflict detection | Precision 1.0, recall 1.0 |
@@ -143,7 +144,8 @@ CI fails the build if the p95 latency of the rule based path exceeds 50 ms.
 cargoclaim/
 ├── app.py, ui.py          Streamlit claims console and its components
 ├── api.py                 REST API: /v1/check, /v1/feedback, /healthz, /readyz, /version, /metrics
-├── mcp_server.py          MCP servers: 6 workflow tools (stdio) and 3 desk tools for the assistant
+├── mcp_server.py          MCP servers: 8 workflow tools and 4 resources (HTTP or stdio), 3 desk tools for the assistant
+├── mcp_auth.py            MCP bearer tokens: issuer CLI, verifier, roles and scopes, rate limiter
 ├── graph.py               LangGraph workflow: nodes, edges, routers, fallback runner
 ├── tools.py               Parsing, extraction, checks, timeline, questions, packet
 ├── security.py            Normalization, size limits, injection scan
@@ -210,11 +212,35 @@ In production, run it with `gunicorn -c deploy/gunicorn.conf.py api:app` and set
 
 **Run the MCP server**
 
+Locally over stdio, for a client on the same machine (identity `local-stdio`, integration role):
+
 ```bash
 python mcp_server.py
 ```
 
-Tools: `get_insurer_checklist`, `search_claim_guidance`, `check_completeness`, `check_consistency`, `build_timeline`, `run_claim_check`.
+Over streamable HTTP with authentication. Set a signing secret of at least 32 bytes, start the server, then issue a token per client:
+
+```bash
+export CARGOCLAIM_MCP_JWT_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+python mcp_server.py --http                      # http://127.0.0.1:8100/mcp
+python mcp_auth.py issue --sub acme-tms --role integration --ttl 3600
+```
+
+Connect Claude Code to it as an outside client:
+
+```bash
+claude mcp add --transport http cargoclaim http://127.0.0.1:8100/mcp --header "Authorization: Bearer <token>"
+```
+
+| Role | Scopes | Can do |
+|---|---|---|
+| `viewer` | `kb:read` | Read insurer checklists and guidance (tools and resources) |
+| `integration` | `kb:read claims:check` | Also run checks; `list_my_checks` shows only its own calls |
+| `coordinator` | `kb:read claims:check audit:read` | Also read every caller's calls with `list_all_checks` |
+
+Tools: `get_insurer_checklist`, `search_claim_guidance`, `check_completeness`, `check_consistency`, `build_timeline`, `run_claim_check`, `list_my_checks`, `list_all_checks`. Resources: `cargoclaim://insurers`, `cargoclaim://insurers/{insurer_id}/checklist`, `cargoclaim://guidance`, `cargoclaim://guidance/{clause_id}`.
+
+Tokens are HS256 JWTs bound to this server's URL (audience), with a lifetime of at most one day. A token's scopes come from its role, so a token cannot grant itself more. A missing or invalid token gets HTTP 401 with a pointer to the server's OAuth protected resource metadata (`/.well-known/oauth-protected-resource/mcp`). Every tool and resource call is rate limited per caller (60 a minute by default) and audited with the caller, role, tool and result, never document text.
 
 **Run everything in containers**
 
@@ -223,7 +249,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-The console is served on port 8501 and the API on port 8000, sharing one image and a persistent `/data` volume.
+The console is served on port 8501, the API on port 8000 and the MCP server on port 8100, sharing one image and a persistent `/data` volume. The MCP service needs `CARGOCLAIM_MCP_JWT_SECRET` in `.env`.
 
 ## Configuration
 
@@ -235,6 +261,11 @@ All settings are optional environment variables; see [.env.example](.env.example
 | `CARGOCLAIM_API_KEYS` | Comma separated keys for the REST API | none |
 | `CARGOCLAIM_DATA_DIR` | Where audit, feedback and memory files are written | project folder |
 | `CARGOCLAIM_RATE_LIMIT_PER_MIN` | Requests per minute per key | 60 |
+| `CARGOCLAIM_MCP_JWT_SECRET` | Signing secret for MCP tokens (32 bytes or more); the HTTP server will not start without it | not set |
+| `CARGOCLAIM_MCP_HOST`, `CARGOCLAIM_MCP_PORT` | Where the HTTP MCP server listens | `127.0.0.1`, `8100` |
+| `CARGOCLAIM_MCP_PUBLIC_URL` | The server's public base URL; tokens are issued for this URL plus `/mcp` | `http://127.0.0.1:8100` |
+| `CARGOCLAIM_MCP_ALLOWED_HOSTS` | Host headers accepted (DNS rebinding protection), comma separated | localhost only |
+| `CARGOCLAIM_MCP_RATE_LIMIT_PER_MIN` | MCP calls per minute per caller | 60 |
 | `GOOGLE_API_KEY` | Enables the AI reader, the desk assistant and the summary | not set |
 | `GEMINI_MODEL` | Gemini model for all three | `gemini-3.5-flash-lite` |
 | `CARGOCLAIM_READER` | `rules`, `hybrid` (rules first, Gemini for gaps) or `ai` | `hybrid` |
@@ -261,6 +292,7 @@ The public demo at [cargoclaim.streamlit.app](https://cargoclaim.streamlit.app) 
 - **Synthetic insurers and data.** The checklists and guidance are invented for demonstration, not taken from real policies.
 - **Single node state.** Rate limits, the response cache and metrics are kept per worker process; a shared store such as Redis would be needed at scale.
 - **Local memory file.** Shipper memory is a single JSON file without per user separation; production would use a database.
+- **MCP tokens are issued by an operator.** The MCP server checks OAuth style bearer tokens but has no login flow of its own, so clients that need a browser sign in (such as Claude Desktop connectors) cannot connect yet; a company identity provider would replace `mcp_auth.py issue`. Tokens cannot be revoked early, so their lifetime is capped at one day. The MCP server is not publicly hosted.
 
 ## Documentation
 

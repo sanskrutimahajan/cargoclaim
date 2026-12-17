@@ -1,4 +1,5 @@
 # Local production-like stack:  docker compose up --build        UI -> http://localhost:8501   API -> http://localhost:8000
+#                                                                 MCP -> http://localhost:8100/mcp (needs CARGOCLAIM_MCP_JWT_SECRET in .env)
 services:
   ui:
     build: { context: ., args: { BUILD_SHA: "${BUILD_SHA:-local}" } }
@@ -21,6 +22,19 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
+    restart: unless-stopped
+  mcp:
+    image: cargoclaim:latest
+    depends_on: [ui]
+    command: ["python", "mcp_server.py", "--http"]
+    ports: ["8100:8100"]
+    environment:
+      CARGOCLAIM_ENV: dev
+      CARGOCLAIM_MCP_HOST: 0.0.0.0
+      CARGOCLAIM_MCP_PUBLIC_URL: http://localhost:8100
+      CARGOCLAIM_MCP_ALLOWED_HOSTS: localhost:8100,127.0.0.1:8100
+    env_file: [{ path: .env, required: false }]
+    volumes: ["cargoclaim-data:/data"]
     restart: unless-stopped
 volumes:
   cargoclaim-data:

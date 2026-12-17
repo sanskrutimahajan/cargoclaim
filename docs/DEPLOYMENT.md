@@ -51,7 +51,7 @@ flowchart LR
 
 **Human decisions stay in the UI.** A coordinator can mark a flagged document as reviewed, or confirm or remove a document with another shipment ID (Assignment 5 update). Each is logged by document ID and bundle hash, listed on the claim summary, and counted in `/metrics`. The REST API never accepts these decisions, so an API client cannot clear a hold.
 
-**Entry points:** UI (`:8501`), REST API (`:8000`), MCP server (`mcp_server.py`, read-only tools, for agent clients).
+**Entry points:** UI (`:8501`), REST API (`:8000`), MCP server (`:8100`, `mcp_server.py --http`, read-only tools behind bearer tokens with scopes; issue tokens with `mcp_auth.py issue`).
 
 ## 3. How to deploy
 
@@ -137,7 +137,7 @@ The design rule: the decision logic never depends on anything that can fail at r
 | LLM model update (`GEMINI_MODEL`) | Different wording, new failure modes | Pin the version; run eval + red team with the new model on a staging copy; canary |
 | Code change | Regression | `pytest` (all tests, both engines), eval gate: zero false "ready", performance budget |
 | Dependency update | Behaviour change or vulnerability | Ranges pinned in requirements; weekly Dependabot PRs; CI on Python 3.10 and 3.12; rebuild image |
-| New integration (MCP/API client) | Data exposure | Read-only tools, scoped API key, rate limit, security tests |
+| New integration (MCP/API client) | Data exposure | Read-only tools; scoped, expiring MCP tokens or API keys; per caller rate limit; every MCP call audited; security tests |
 
 **Pipeline** (`.github/workflows/ci.yml`): pull request -> tests (including the red-team and evaluation cases), a safety gate that fails on any false "ready", a performance budget -> merge to main -> image built and tagged with the commit SHA -> deploy to staging -> smoke test (`/readyz`, one `/v1/check`) -> promote to production.
 **Rollback** = redeploy the previous image tag; no data migration is involved.
