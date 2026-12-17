@@ -1,6 +1,11 @@
 # Changelog
 Every release records what changed in the prompt, rules (knowledge base) and code, and which tests gated it.
 
+## Unreleased
+Code only (prompt and knowledge base unchanged). Gated by 214 tests, red team 16/16.
+- The desk assistant is now an MCP client. It connects in memory to a new desk MCP server (`mcp_server.desk_server`), discovers its three read-only tools with `tools/list` and runs every model call through `tools/call`. The Gemini function declarations are built from the MCP tool schemas.
+- All MCP tools carry the `readOnlyHint` annotation. Three new tests cover the MCP layer.
+
 ## 1.1.0
 AI features (Gemini, optional, all off without `GOOGLE_API_KEY`). Gated by 211 tests; eval 50/57 rules only with zero false "ready"; rules versus AI comparison recorded.
 - **AI reader** (`ai_reader.py`): Gemini reads fields the rules missed and must quote the document; code verifies and converts every value. Rules + AI pass 57/57, held out 10/10, unseen 10/10, zero false "ready". The first live run found the model filling a signature with a date; name fields now refuse dates and counts.

@@ -45,8 +45,28 @@ def test_tool_results_never_carry_document_text():
 
 def test_unknown_tool_and_bad_arguments_return_errors_not_exceptions():
     assert "unknown tool" in assistant.run_tool(DESK, "delete_claim", {})["error"]
-    assert assistant.run_tool(DESK, "list_claims", {"due_within_days": "soon"})["error"] == "ValueError"
+    assert "validation error" in assistant.run_tool(DESK, "list_claims", {"due_within_days": "soon"})["error"]
     assert assistant.run_tool(DESK, "find_claims", {"query": "ff", "drop_table": 1})["count"] == 1   # unknown args ignored
+    assert assistant.run_tool(DESK, "list_claims", {"status": "Deleted"})["error"]                  # outside the enum
+
+
+# ---------------------------------------------------------------- the MCP layer (assistant = MCP client)
+def test_desk_mcp_server_advertises_three_read_only_tools():
+    t = {x.name: x for x in assistant.list_tools(DESK)}
+    assert set(t) == {"find_claims", "get_claim_details", "list_claims"}
+    assert all(x.annotations.readOnlyHint and not x.annotations.destructiveHint for x in t.values())
+    assert t["list_claims"].inputSchema["properties"]["status"]["enum"][0] == "any"
+
+def test_tool_calls_go_through_mcp_and_match_the_direct_functions():
+    assert assistant.run_tool(DESK, "get_claim_details", {"claim": "FF-9120"}) == assistant.get_claim_details(DESK, "FF-9120")
+    assert assistant.run_tool(DESK, "list_claims", {"due_within_days": 7}) == assistant.list_claims(DESK, due_within_days=7)
+
+def test_gemini_declarations_are_built_from_mcp_tools_list():
+    d = {f["name"]: f for f in assistant._declarations(assistant.list_tools(DESK))[0]["functionDeclarations"]}
+    assert d["find_claims"]["parameters"] == {"type": "OBJECT", "properties": {"query": {"type": "STRING"}}, "required": ["query"]}
+    assert d["list_claims"]["parameters"]["properties"]["due_within_days"] == {"type": "INTEGER"}       # Optional[int] -> INTEGER
+    assert "Waiting on customer" in d["list_claims"]["parameters"]["properties"]["status"]["enum"]
+    assert d["get_claim_details"]["description"].startswith("Full status of one claim")
 
 
 # ---------------------------------------------------------------- the conversation (scripted fake model)
@@ -86,6 +106,8 @@ def test_answers_from_a_tool_result(model):
     assert second[1]["parts"][0]["thoughtSignature"] == "sig"                         # model turn sent back unchanged
     assert second[2]["parts"][0]["functionResponse"]["response"]["result"]["status"] == "Waiting on customer"
     assert "2026-04-08" in sent[0]["systemInstruction"]["parts"][0]["text"]
+    names = [f["name"] for f in sent[0]["tools"][0]["functionDeclarations"]]                  # discovered over MCP
+    assert sorted(names) == ["find_claims", "get_claim_details", "list_claims"]
 
 def test_fault_or_payment_wording_is_withheld(model):
     model(call("find_claims", query="BL-4471"), say("BL-4471 is a valid claim and the carrier is liable."))

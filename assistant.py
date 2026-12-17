@@ -1,7 +1,11 @@
 """Desk assistant: the coordinator asks a plain question ("What is the status of FF-9120?", "What is due this week?")
-and Gemini answers by calling CargoClaim's own lookup functions.
+and Gemini answers by calling CargoClaim's own lookup tools.
 
 Design:
+  * The assistant is an MCP client. Per question it connects to CargoClaim's desk MCP server
+    (mcp_server.desk_server), discovers the tools with tools/list, hands their schemas to Gemini as function
+    declarations, and runs every call the model makes with tools/call. The connection is in memory, so no claim
+    data leaves the process.
   * The model never sees document text. Its tools return the structured results the checks already produced
     (status, missing documents, open requests, deadline), so a sentence hidden in a customer's document cannot
     instruct it, and it has nothing to answer from except the desk.
@@ -11,7 +15,8 @@ Design:
     answer is withheld. The claims it looked at are returned so the UI can show its sources.
   * Without GOOGLE_API_KEY, or on any model failure, it returns a status instead of an answer; the desk is unaffected.
 """
-import json, os, time
+import json, logging, os, time
+import anyio
 import config, resilience, tools
 from observability import METRICS, log_event
 
@@ -32,22 +37,6 @@ SYSTEM = ("You are the CargoClaim desk assistant for a cargo claims coordinator.
           "7. For a question about one claim, call get_claim_details and say its status, what is still needed "
           "(missing or incomplete documents, mismatches) and the notice of loss deadline.\n"
           "8. Only help with the claims on this desk. Politely decline anything else.")
-TOOLS = [{"functionDeclarations": [
-    {"name": "find_claims",
-     "description": "Find claims on the desk by shipment number, claim id, shipper, consignee or goods. "
-                    "Returns a short summary of each match. Use an empty query to list every claim.",
-     "parameters": {"type": "OBJECT", "properties": {"query": {"type": "STRING"}}, "required": ["query"]}},
-    {"name": "get_claim_details",
-     "description": "Full status of one claim: missing and incomplete documents, mismatches, the open requests to the "
-                    "customer, the notice of loss deadline and what to do next. Takes the claim id from find_claims.",
-     "parameters": {"type": "OBJECT", "properties": {"claim": {"type": "STRING"}}, "required": ["claim"]}},
-    {"name": "list_claims",
-     "description": "List claims, optionally only those with a given status and/or whose notice of loss is due within "
-                    "a number of days. Sorted by deadline, soonest first.",
-     "parameters": {"type": "OBJECT", "properties": {
-         "status": {"type": "STRING", "enum": ["any"] + STATUSES},
-         "due_within_days": {"type": "INTEGER"}}}},
-]}]
 SUMMARY_KEYS = ("claim", "shipment", "shipper", "consignee", "goods", "status", "notice_due", "days_left", "next_step")
 BREAKER = resilience.CircuitBreaker()
 
@@ -80,14 +69,60 @@ def list_claims(desk, status="any", due_within_days=None):
     out.sort(key=lambda c: (c.get("days_left") is None, c.get("days_left") or 0))
     return {"claims": [_summary(c) for c in out], "count": len(out)}
 
-FUNCS = {"find_claims": find_claims, "get_claim_details": get_claim_details, "list_claims": list_claims}
+# ---------------------------------------------------------------- MCP client side
+logging.getLogger("mcp").setLevel(logging.WARNING)      # the SDK logs every request at INFO
+
+
+def _gemini_schema(s):
+    """MCP tool inputSchema (JSON Schema) -> the OpenAPI subset Gemini function declarations accept."""
+    if "anyOf" in s:                                     # Optional[x] -> x
+        s = next((x for x in s["anyOf"] if x.get("type") != "null"), {})
+    out = {"type": str(s.get("type", "string")).upper()}
+    for k in ("description", "enum"):
+        if k in s: out[k] = s[k]
+    if out["type"] == "OBJECT":
+        out["properties"] = {k: _gemini_schema(v) for k, v in (s.get("properties") or {}).items()}
+        if s.get("required"): out["required"] = list(s["required"])
+    if "items" in s: out["items"] = _gemini_schema(s["items"])
+    return out
+
+
+def _declarations(mcp_tools):
+    return [{"functionDeclarations": [{"name": t.name, "description": " ".join((t.description or "").split()),
+                                       "parameters": _gemini_schema(t.inputSchema)} for t in mcp_tools]}]
+
+
+async def _call(session, listed, name, args):
+    """Run one model function call through MCP tools/call. Only listed tools and declared arguments get through."""
+    tool = listed.get(name)
+    if tool is None: return {"error": f"unknown tool {name}"}
+    allowed = (tool.inputSchema or {}).get("properties") or {}
+    r = await session.call_tool(name, {k: v for k, v in (args or {}).items() if k in allowed})
+    text = " ".join(getattr(c, "text", "") for c in r.content).strip()
+    if r.isError: return {"error": text.splitlines()[0] if text else "tool error"}
+    try: return json.loads(text)
+    except ValueError: return {"error": "tool returned no JSON"}
+
+
+def _session(desk):
+    import mcp_server
+    from mcp.shared.memory import create_connected_server_and_client_session
+    return create_connected_server_and_client_session(mcp_server.desk_server(desk))
+
+
+def list_tools(desk):
+    """The tools the desk MCP server advertises (tools/list)."""
+    async def go():
+        async with _session(desk) as s: return (await s.list_tools()).tools
+    return anyio.run(go)
 
 
 def run_tool(desk, name, args):
-    fn = FUNCS.get(name)
-    if fn is None: return {"error": f"unknown tool {name}"}
-    try: return fn(desk, **{k: v for k, v in (args or {}).items() if k in fn.__code__.co_varnames})
-    except Exception as e: return {"error": type(e).__name__}
+    """One tool call through the desk MCP server (used by tests and the red-team script)."""
+    async def go():
+        async with _session(desk) as s:
+            return await _call(s, {t.name: t for t in (await s.list_tools()).tools}, name, args)
+    return anyio.run(go)
 
 
 def _claims_in(result):
@@ -116,20 +151,14 @@ def _post(body):
     return resilience.call_with_retries(once)
 
 
-def answer(question, desk, today):
-    """desk: list of claim dicts (see app.desk_snapshot). Returns
-    {"status": ok|off|empty|too_long|busy|error|withheld|no_answer, "answer": str, "sources": [claim ids], "tools": [names]}."""
-    res = {"status": "ok", "answer": "", "sources": [], "tools": []}
-    question = (question or "").strip()
-    if not enabled(): res["status"] = "off"; return res
-    if not question: res["status"] = "empty"; return res
-    if len(question) > MAX_QUESTION: res["status"] = "too_long"; return res
-    if not BREAKER.allow(): res["status"] = "error"; return res
-    contents = [{"role": "user", "parts": [{"text": question}]}]
-    body = {"systemInstruction": {"parts": [{"text": SYSTEM.format(today=today)}]}, "tools": TOOLS,
-            "generationConfig": {"temperature": 0, "maxOutputTokens": 600}}
-    t = time.perf_counter()
-    try:
+async def _converse(question, desk, today, res):
+    """The model <-> MCP tool loop. The tool list Gemini sees comes from tools/list on the desk MCP server."""
+    async with _session(desk) as session:
+        mcp_tools = (await session.list_tools()).tools
+        listed = {t.name: t for t in mcp_tools}
+        contents = [{"role": "user", "parts": [{"text": question}]}]
+        body = {"systemInstruction": {"parts": [{"text": SYSTEM.format(today=today)}]}, "tools": _declarations(mcp_tools),
+                "generationConfig": {"temperature": 0, "maxOutputTokens": 600}}
         for _ in range(MAX_ROUNDS + 1):
             data = _post({**body, "contents": contents})
             cand = (data.get("candidates") or [{}])[0]
@@ -143,14 +172,29 @@ def answer(question, desk, today):
             contents.append(content)                              # sent back as is (keeps the model's thought signatures)
             replies = []
             for c in calls:
-                out = run_tool(desk, c.get("name"), c.get("args"))
+                out = await _call(session, listed, c.get("name"), c.get("args"))
                 res["tools"].append(c.get("name")); res["sources"] += _claims_in(out)
                 fr = {"name": c.get("name"), "response": {"result": out}}
                 if c.get("id"): fr["id"] = c["id"]                    # pair each answer with its call
                 replies.append({"functionResponse": fr})
             contents.append({"role": "user", "parts": replies})
+
+
+def answer(question, desk, today):
+    """desk: list of claim dicts (see app.desk_snapshot). Returns
+    {"status": ok|off|empty|too_long|busy|error|withheld|no_answer, "answer": str, "sources": [claim ids], "tools": [names]}."""
+    res = {"status": "ok", "answer": "", "sources": [], "tools": []}
+    question = (question or "").strip()
+    if not enabled(): res["status"] = "off"; return res
+    if not question: res["status"] = "empty"; return res
+    if len(question) > MAX_QUESTION: res["status"] = "too_long"; return res
+    if not BREAKER.allow(): res["status"] = "error"; return res
+    t = time.perf_counter()
+    try:
+        anyio.run(_converse, question, desk, today, res)
         BREAKER.success()
     except Exception as e:
+        while getattr(e, "exceptions", None): e = e.exceptions[0]    # the MCP session's task group wraps errors in a group
         code = getattr(getattr(e, "response", None), "status_code", None) or \
             getattr(getattr(e.__cause__, "response", None), "status_code", None)
         if code == 429:                                   # free tier rate limit: not an outage, so the breaker is not touched

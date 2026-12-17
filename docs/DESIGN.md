@@ -107,7 +107,7 @@ Install `langgraph` before the demo so it reads "LangGraph".
 | **Short-term memory** (graph state + `st.session_state`) | carried between nodes; the bundle persists across UI reruns | "add a document later" re-runs the graph on the larger bundle |
 | **AI reader** (Gemini, optional) | `extract` node, after the rules | only the fields the rules missed, from documents with no unreviewed instruction-like text; every value is verified in code before it enters `docs[].fields` |
 | **LLM prompt** (optional) | `packet` node, only if the guardrail scan is clean | gets the packet, findings and questions (with KB citations) and is told to cite KB ids and never state fault, coverage, or payout |
-| **MCP** | `mcp_server.py` exposes 6 tools, including `search_claim_guidance` (RAG) and `run_claim_check` (full graph) | any MCP client |
+| **MCP** | `mcp_server.py` exposes 6 tools, including `search_claim_guidance` (RAG) and `run_claim_check` (full graph); `desk_server()` exposes 3 desk tools | any MCP client; the desk assistant (MCP client) |
 
 ## 6. Decision record: the AI reader (rules first, model second, code verifies)
 
@@ -125,12 +125,12 @@ Install `langgraph` before the demo so it reads "LangGraph".
 
 **Result.** On the 57 evaluation cases the rules pass 50, the model alone 53 and the combination 57; on held out wording 3, 9 and 10 of 10; on unseen wording 2, 10 and 10 of 10. No mode marks a claim ready wrongly after one fix: the first live run showed the model placing a delivery date in the signature field of two unsigned receipts, which the name check accepted. Name fields now refuse dates and counts. The model alone also missed two shipment ID mismatches the rules catch, which is why the app uses the combination.
 
-## 7. Decision record: the desk assistant (function calling over read only tools)
+## 7. Decision record: the desk assistant (an MCP client over read only tools)
 
 **Context.** Coordinators ask simple questions all day ("what is the status of FF-9120?", "what is due this week?"). The answers already exist in the check results.
 
-**Decision.** A round button in the bottom right corner of every page opens a chat panel. Gemini answers by calling three read only Python functions over the desk's check results (`find_claims`, `get_claim_details`, `list_claims`), for at most four rounds per question. Days left are computed in code and passed in. The answer passes the same fault, coverage and payment guardrail as the rest of the product, and the claims it looked at are shown as its sources.
+**Decision.** A round button in the bottom right corner of every page opens a chat panel. Gemini answers by calling three read only tools over the desk's check results (`find_claims`, `get_claim_details`, `list_claims`), for at most four rounds per question. The assistant reaches these tools as an MCP client: for each question it builds a desk MCP server over that session's desk snapshot, connects to it in memory, discovers the tools with `tools/list`, turns their JSON schemas into Gemini function declarations, and runs each call with `tools/call`. Only listed tools and declared arguments get through, and the server validates argument types. Days left are computed in code and passed in. The answer passes the same fault, coverage and payment guardrail as the rest of the product, and the claims it looked at are shown as its sources.
 
-**Alternatives considered.** *Give the model the documents and let it answer:* it could be instructed by text inside a customer document, and it would recompute what the checks already decided. *A fixed set of canned questions:* no language model needed, but it cannot handle how people actually phrase questions. *Retrieval over documents:* adds an index and still risks answers that disagree with the checks.
+**Alternatives considered.** *Give the model the documents and let it answer:* it could be instructed by text inside a customer document, and it would recompute what the checks already decided. *A fixed set of canned questions:* no language model needed, but it cannot handle how people actually phrase questions. *Retrieval over documents:* adds an index and still risks answers that disagree with the checks. *Plain Python function calls instead of MCP:* simpler, but the tools would be private to the assistant; through MCP the assistant uses the same protocol and annotations (read only) as any outside agent. *A hosted MCP server over HTTP:* would need a second service and would send claim data over the network; the in memory connection keeps it in the process.
 
 **Consequences.** The model never sees document text, cannot change anything, and cannot disagree with the checks because the checks are its only source. A shipment number shared by several claims is answered for each one rather than guessed. On the free tier a burst of questions hits the rate limit; the assistant then says it is busy, without tripping its circuit breaker.

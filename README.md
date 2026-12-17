@@ -13,7 +13,7 @@ CargoClaim reads the claim documents, checks them against the chosen insurer's c
 ## At a glance
 
 - **AI reading, verified by code.** Gemini reads details the rules cannot (new labels, abbreviations, date styles). It must quote the document, and code checks the quote and converts it. On wording the rules had never seen, claims passing rose from 2 of 10 to 10 of 10, with zero claims wrongly marked ready.
-- **Ask the desk.** A plain language assistant answers status questions by calling read only lookup functions; it never sees document text and cannot change anything.
+- **Ask the desk.** A plain language assistant answers status questions. It is an MCP client: it discovers CargoClaim's read only desk tools over MCP and calls them through the protocol. It never sees document text and cannot change anything.
 - **Completeness against the right insurer.** Three insurer checklists, each with its own required documents and notice window, selected for each check.
 - **Cross document consistency.** Carton counts, quantities and dates are reconciled across documents; shortages are separated from damage.
 - **Ask, do not guess.** Ambiguous or impossible dates, conflicting counts and documents from another shipment produce a question, never a silent assumption.
@@ -63,7 +63,7 @@ The insurer matters because the rules differ:
 5. **Memory.** Short term memory is the graph state plus the Streamlit session, which lets the coordinator add a document and check again. Long term memory is a per shipper profile of recurring gaps; it is written only when the coordinator confirms it, and it only reorders that shipper's questions.
 6. **Language model (Gemini, optional).** With `GOOGLE_API_KEY` set, Gemini does three jobs, each behind a timeout, retries and its own circuit breaker:
    * **AI reader** (`ai_reader.py`, inside the extract step). The rules read each document first. Gemini is asked, in one structured JSON call per claim, only about the fields the rules missed, and must quote the exact words for each. Code accepts a value only if the quote is in that document and converts cleanly; ambiguous dates, invented names and dates placed in a name field are refused, so the detail stays missing and the customer is asked. Documents flagged for instruction like text are never sent.
-   * **Desk assistant** (`assistant.py`). Gemini answers coordinator questions by calling three read only functions over the check results (find claims, claim details, list by status or deadline). It never receives document text, and its answer passes the decision wording guardrail.
+   * **Desk assistant** (`assistant.py`). The assistant is an MCP client. For each question it connects to CargoClaim's desk MCP server (`mcp_server.desk_server`) in memory, discovers three read only tools with `tools/list` (find claims, claim details, list by status or deadline), passes their schemas to Gemini as function declarations, and runs every call the model makes with `tools/call`. It never receives document text, and its answer passes the decision wording guardrail.
    * **Summary** (`llm.py`). A three sentence summary of the structured findings, filtered for decision wording and uncited references.
 
    Any failure returns the complete rule based result. Without a key the app runs fully on rules.
@@ -89,7 +89,7 @@ The insurer matters because the rules differ:
 | Retrieval | Exact checklist lookup and lexical ranking over a JSON knowledge base | Requirements must be exact; guidance citations must be explainable |
 | User interface | **Streamlit** 1.46+ | Rapid, accessible internal tooling with session state for multi step review |
 | REST API | **Flask** on **gunicorn** (threaded workers) | Small, well understood stack; API keys, rate limiting, response cache and health probes |
-| Agent interface | **MCP** Python SDK (FastMCP) | Exposes six read only tools to any MCP client |
+| Agent interface | **MCP** Python SDK (FastMCP) | Two servers: six read only workflow tools for any MCP client, and three read only desk tools that the desk assistant uses as an MCP client |
 | Observability | JSON logging, trace IDs, Prometheus text metrics | Works with any log collector and metrics scraper |
 | Testing and evaluation | **pytest**, a frozen 57 case evaluation set, red team and bias suites | Quality gates that run on every push |
 | Packaging and delivery | **Docker**, Docker Compose, **GitHub Actions**, Dependabot | One image for UI and API, reproducible builds, automated dependency updates |
@@ -99,7 +99,7 @@ The insurer matters because the rules differ:
 
 | Measure | Result |
 |---|---|
-| Automated tests (`pytest`) | **211 passing** |
+| Automated tests (`pytest`) | **214 passing** |
 | Frozen evaluation set | **50 of 57** cases pass (core 30/30, edge 4/4, variation 13/13, held out 3/10) |
 | Unsafe errors (claim marked ready when it is not) | **0**, enforced as a CI gate |
 | Conflict detection | Precision 1.0, recall 1.0 |
@@ -143,12 +143,12 @@ CI fails the build if the p95 latency of the rule based path exceeds 50 ms.
 cargoclaim/
 ├── app.py, ui.py          Streamlit claims console and its components
 ├── api.py                 REST API: /v1/check, /v1/feedback, /healthz, /readyz, /version, /metrics
-├── mcp_server.py          MCP server with 6 read only tools
+├── mcp_server.py          MCP servers: 6 workflow tools (stdio) and 3 desk tools for the assistant
 ├── graph.py               LangGraph workflow: nodes, edges, routers, fallback runner
 ├── tools.py               Parsing, extraction, checks, timeline, questions, packet
 ├── security.py            Normalization, size limits, injection scan
 ├── ai_reader.py           Gemini reads fields the rules missed; code verifies every value
-├── assistant.py           Desk assistant: Gemini answers questions through read only tools
+├── assistant.py           Desk assistant: MCP client; Gemini answers through the desk MCP tools
 ├── llm.py, resilience.py  Optional Gemini summary, retries and circuit breaker
 ├── memory.py              Per shipper long term memory
 ├── audit.py, feedback.py  Audit trail and user feedback logs
