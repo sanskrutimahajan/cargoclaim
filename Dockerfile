@@ -1,5 +1,5 @@
 # One image, three entry points: the Streamlit UI (default), the REST API and the MCP server (command overrides). See docker-compose.yml.
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
     CARGOCLAIM_DATA_DIR=/data CARGOCLAIM_ENV=prod
